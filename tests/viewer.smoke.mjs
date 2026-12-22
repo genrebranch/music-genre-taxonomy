@@ -557,7 +557,24 @@ async function run(name, type) {
     const xb = await m.locator('#card .x').boundingBox();
     ok(xb.height >= 43.5 && xb.width >= 43.5, 'mobile: close button is 44 px');
     ok(await noOverflow(), 'mobile: no horizontal overflow with the card open');
+    const fz = await m.evaluate(() => ['q', 'hue', 'fs', 'sort', 'font', 'space', 'motion'].map((id) => [id, parseFloat(getComputedStyle(document.getElementById(id)).fontSize)]));
+    ok(fz.every(([, v]) => v >= 16), `mobile: fields are 16 px or larger, so iOS Safari does not zoom on focus${fz.filter(([, v]) => v < 16).map(String).join(' ')}`);
+    const jl = await m.locator('#card .jump').evaluateAll((bs) => bs.map((b) => { const r = document.createRange(); r.selectNodeContents(b.firstChild); return getComputedStyle(b).display === 'flex' ? 9 : r.getClientRects().length; }));   // a flex box breaks a name in the middle of a word in Safari
+    ok(jl.length > 0 && jl.every((n) => n === 1), `mobile: each genre name in a card link is on one line (${jl.join(',')})`);
+    const fh = await m.locator('.foot a').evaluateAll((as) => as.map((a) => a.getBoundingClientRect().height));
+    ok(fh.length > 0 && fh.every((h) => h >= 24), `mobile: footer links are at least 24 px high (${Math.round(Math.min(...fh))})`);
     await mctx.close();
+    { // phone on its side: the open key stays inside the canvas and its button stays in reach
+      const sctx = await browser.newContext({ viewport: { width: 750, height: 342 }, hasTouch: true, isMobile: true, deviceScaleFactor: 2 });
+      const sp = await newPage(sctx, errs);
+      await sp.goto(BASE + '/'); await ready(sp);
+      await sp.tap('#keyBtn');
+      const kg = await sp.evaluate(() => { const c = document.querySelector('.canvas').getBoundingClientRect(), l = document.getElementById('legend').getBoundingClientRect(), k = document.getElementById('keyBtn').getBoundingClientRect(); return { in: l.top >= c.top - 0.5 && l.bottom <= c.bottom + 0.5, btn: k.top >= c.top - 0.5 && k.bottom <= c.bottom + 0.5, open: !document.getElementById('keyBody').hidden }; });
+      ok(kg.open && kg.in && kg.btn, `short window: the open key and its button are inside the canvas ${JSON.stringify(kg)}`);
+      await sp.tap('#keyBtn', { timeout: 5000 });
+      ok(await sp.evaluate(() => document.getElementById('keyBody').hidden), 'short window: a second tap closes the key');
+      await sctx.close();
+    }
 
     { // search from a deep genre to a far branch: the journey shows the root, then goes down; depths come from the page
       const jp = await browser.newPage({ viewport: { width: 1280, height: 800 } });

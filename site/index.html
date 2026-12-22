@@ -188,9 +188,9 @@ button,select{cursor:pointer}
 .tools button + button{border-left:1px solid var(--line)}
 :where(:root:not([data-calm])) .tools button:hover{background:var(--bg)}
 /* ---- key: what the marks mean, and how to move ---- */
-.legend{position:absolute;left:max(16px,env(safe-area-inset-left));bottom:12px;z-index:3;max-width:min(360px,calc(100% - 32px));font-size:13px;color:var(--muted);
+.legend{position:absolute;left:max(16px,env(safe-area-inset-left));bottom:12px;z-index:3;max-width:min(360px,calc(100% - 32px));max-height:calc(100% - 24px);overflow:auto;font-size:13px;color:var(--muted);
   background:var(--panel);border:1px solid var(--line);border-radius:10px}
-#keyBtn{display:flex;align-items:center;gap:6px;width:100%;border:0;background:none;color:var(--text);font-weight:600;padding:4px 10px}
+#keyBtn{position:sticky;top:0;z-index:1;display:flex;align-items:center;gap:6px;width:100%;border:0;background:var(--panel);color:var(--text);font-weight:600;padding:4px 10px}
 #keyBtn .chev{margin-left:auto;transition:transform .15s}
 #keyBtn[aria-expanded="true"] .chev{transform:rotate(180deg)}
 #keyBody{padding:2px 12px 10px;border-top:1px solid var(--line)}
@@ -229,10 +229,12 @@ body[data-mode="tree"] .only-cloud,body[data-mode="cloud"] .only-tree{display:no
 @media (max-width:640px),(pointer:coarse){
   input,button,select{min-height:44px}
   select{height:44px}
+  input,select{font-size:max(16px,1em)} /* iOS Safari zooms the page on focus below 16px */
   .tools button{min-width:44px}
   .tipbar button{min-height:36px}
   #card .links a{display:inline-flex;align-items:center;min-height:44px}
-  #card .jump{min-height:44px;display:flex;align-items:center}
+  #card .jump{min-height:44px;padding:11px 0}
+  .foot a{display:inline-block;padding:6px 0}
   #card .x{width:44px;height:44px;top:2px;right:2px}
   #hits button{min-height:44px;align-items:center}
   .fine{display:none}.coarse{display:inline}
@@ -253,6 +255,12 @@ body[data-mode="tree"] .only-cloud,body[data-mode="cloud"] .only-tree{display:no
   .crumbs{padding:0 10px}
   .crumbs button,.crumbs b{padding:13px 6px}
   .foot{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;scrollbar-width:none;font-size:12px;padding-left:10px;padding-right:10px}
+  .foot::-webkit-scrollbar{display:none}
+}
+/* Short window (phone on its side): icon-only tools and a one-line footer leave room for the tree. */
+@media (max-height:480px){
+  .tools .t{display:none}
+  .foot{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
   .foot::-webkit-scrollbar{display:none}
 }
 @media (prefers-reduced-motion:reduce){:root:not([data-motion=full]) *{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
@@ -786,7 +794,7 @@ function start(D){
        a long name gets a smaller size so it fits on 80% of the upper half. famVis hides a name that is too small to read. */
     CB = {x:h.x - h.r, y:h.y - h.r, width:2 * h.r, height:2 * h.r};
     var fams = groups.filter(function(d){ return d.depth === 1; });
-    fams.forEach(function(d, i){ d.fi = i; d.fs = Math.min(FAM_MAX, d.r * 0.3, 0.8 * Math.PI * (d.r + FAM_GAP) / (0.58 * d.data.name.length)); });
+    fams.forEach(function(d, i){ d.fi = i; d.fs = Math.min(FAM_MAX, d.r * 0.3, FAM_ARC * Math.PI * (d.r + FAM_GAP) / (0.58 * d.data.name.length)); });
     gc.selectAll('path.arc').data(fams).join('path').attr('class', 'arc').attr('id', function(d){ return 'fam' + d.fi; })
       .attr('d', function(d){ var R = d.r + FAM_GAP; return 'M' + (d.x - R) + ',' + d.y + 'A' + R + ',' + R + ' 0 0 1 ' + (d.x + R) + ',' + d.y; });
     gc.selectAll('text.fam').data(fams).join('text').attr('class', 'fam').attr('font-size', function(d){ return d.fs; })
@@ -794,7 +802,7 @@ function start(D){
     famVis(d3.zoomTransform(svg.node()).k);
     gc.append('text').attr('class', 'pick').attr('font-size', 30);
   }
-  var FAM_MAX = 44, FAM_GAP = 5, FAM_MIN_PX = 9;   /* largest name size and gap to the circle, in cloud units (the space between two families is 46); smallest size on screen */
+  var FAM_MAX = 44, FAM_GAP = 5, FAM_MIN_PX = 9, FAM_ARC = 0.65;   /* largest name size and gap to the circle, in cloud units (the space between two families is 46); smallest size on screen; widest name arc as a part of the half circle, so a long name stays clear of the next circle */
   var CB = null;   /* box of the packed circles; fit uses it so the names do not move the centre */
   function famVis(k){ gc.selectAll('text.fam').classed('tiny', function(d){ return d.fs * k < FAM_MIN_PX; }); }
   function markCloud(){

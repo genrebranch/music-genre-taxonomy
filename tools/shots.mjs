@@ -11,7 +11,7 @@ try {
   async function shot(w, h, hue, file, scale) {
     const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: scale, reducedMotion: 'reduce' });
     const page = await ctx.newPage();
-    await page.addInitScript((v) => localStorage.setItem('hue', v), hue);
+    await page.addInitScript((v) => { localStorage.setItem('hue', v); localStorage.setItem('tip', '1'); }, hue);
     await page.goto(server.url + '/?g=acid-techno');
     await page.waitForFunction(() => window.__tree && window.__tree.ready);
     await page.click('#lvl');

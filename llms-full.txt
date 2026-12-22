@@ -795,12 +795,19 @@ All notable changes to the data, schema, documents and tools. The format follows
 - **Shift+Escape:** closes each open genre that does not lead to the selected genre.
 - **Arrow Left:** the key goes to the parent and no longer closes a level.
 - **Empty area:** a click on an empty part of the tree or the cloud clears the selection.
+- **Images:** `site/og.png` and `docs/viewer.png` show the new mark. `tools/shots.mjs` hides the first-use tip in both.
+- **Genre descriptions:** a genre that was added by hand says "Added by hand." and "Parent links from hand edits".
+- **Point cloud names:** a long name uses a shorter arc, so it stays clear of the next circle.
 - **Selected genre position:** on a wide screen the selected genre sits at one third of the width from the left, so the detail card does not cover its sub-genres.
 - **Path colour:** the lines from the top of the tree to the selected genre use the highlight colour.
 - **Logo:** the header shows the new Genre Branch mark, an open branch with one coloured node. The site has icon files for browser tabs and home screens.
 
 ### Fixed
 
+- **Phone, field zoom:** the search box and the Options menus use 16 px text on a touch screen. iOS Safari no longer zooms the page when a field gets the focus.
+- **Phone, detail card:** a genre name in a parent link no longer breaks in the middle of a word.
+- **Short window:** on a phone on its side, the open key scrolls inside the canvas and its button stays in view. The tools show icons only and the footer is one line.
+- **Footer:** the footer links are 29 px high on a touch screen.
 - **Genre pages:** a parent or a sub-genre showed once for each source. Each genre now shows once, and every source for the link is a line under it.
 - **Viewer:** the branch "No parent and no child" held 5 genres that have sub-genres in the data. The tree draws those sub-genres under another parent. These genres are now top-level entries, and the detail card has a row "Also parent of" for sub-genres that the tree draws elsewhere.
 

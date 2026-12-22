@@ -388,7 +388,8 @@ def genre_desc(n: dict, nodes: dict, ps: list, ks: list, ak: list) -> str:
         head_ += " Parent genre" + ("s" if len(pk) > 1 else "") + ": " + ", ".join(nodes[k]["name"] for k in pk[:3]) + (" and more" if len(pk) > 3 else "") + "."
     else:
         head_ += " It has no parent genre."
-    src = lambda xs: names_list([SRC_NAMES.get(x, x) for x in dict.fromkeys(xs)])
+    # "hand" is not a source with a name: write "hand edits" in a list, and "Added by hand." for a hand-only listing
+    src = lambda xs: names_list(["hand edits" if x == "hand" else SRC_NAMES.get(x, x) for x in dict.fromkeys(xs)])
     opt = []
     if ks:
         opt.append(f"{len(ks)} subgenre" + ("s" if len(ks) != 1 else "") + ".")
@@ -396,8 +397,11 @@ def genre_desc(n: dict, nodes: dict, ps: list, ks: list, ak: list) -> str:
         opt.append("Also known as " + names_list(ak[:2]) + ".")
     if ps:
         opt.append("Parent links from " + src(l["source"] for l in ps) + ".")
-    if n.get("seen_in"):
-        opt.append("Listed in " + src(n["seen_in"]) + ".")
+    listed = [x for x in n.get("seen_in") or [] if x != "hand"]
+    if listed:
+        opt.append("Listed in " + src(listed) + ".")
+    elif n.get("seen_in"):
+        opt.append("Added by hand.")
     opt.append(f"Part of {SITE_NAME}, an open music genre map.")
     out = head_
     for o in opt:
