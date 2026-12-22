@@ -549,7 +549,7 @@ The tree is one tab stop. Press Tab to reach it, then use these keys.
 - **Hollow dot:** a genre that is not tag level. It is broader or narrower than a usual file tag.
 - **Large dot with a plus sign:** the genre has sub-genres and is closed. The number after the name is the count of genres below it.
 - **Large dot with a minus sign:** the genre has sub-genres and is open.
-- **Small dot after a name:** the genre is open. A thin line runs from its marker to this dot at the end of the column, and the lines to its sub-genres start at the dot.
+- **Small dot after a name:** the genre is open. A thin line runs from its marker to this dot at the end of the column. One vertical line starts at the dot, and each sub-genre has its own short branch from that line. No two lines overlap.
 - **Ring:** the selected genre. The path to it and the genres below it stay in the full text colour. Other names are muted.
 - **Solid line:** the parent comes from Wikidata or MusicBrainz. **Dashed line:** the parent comes from Discogs co-occurrence.
 - **One place per genre:** the tree shows each genre once, under its most confident parent: Wikidata, then MusicBrainz, then two-step Wikidata, then Discogs. The detail card lists every parent with its confidence.
@@ -757,7 +757,7 @@ All notable changes to the data, schema, documents and tools. The format follows
 - **Keyboard:** the tree is one tab stop. Arrow keys move between genres.
 - **Order:** an Options menu sets the order of the genres in each level: Standard, A to Z, Z to A, Largest first or Tag level first.
 - **Motion:** a genre opens in two steps. The genres on the page move to make the space, then the sub-genres fade in. A close runs the other way. The move to a selected genre uses the same clock. Reduced-motion users get no animation.
-- **Lines:** an open genre has a thin stem to a small dot at the end of its column. The lines to its sub-genres start at that dot. All lines are thinner.
+- **Lines:** an open genre has a thin stem to a small dot at the end of its column. One vertical line starts at that dot, and each sub-genre has its own short branch, so no two lines overlap. All lines are thinner.
 - **New home:** the viewer is at [genrebranch.com](https://genrebranch.com/) and the repository is at `github.com/genrebranch/music-genre-taxonomy`. GitHub redirects the old repository address. The schema `$id` and the `$schema` value in the data keep the old address until the next data version.
 
 ## [1.2.0] - 2026-11-16

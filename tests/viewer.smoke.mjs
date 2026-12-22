@@ -89,6 +89,10 @@ async function run(name, type) {
         off: Array.from(document.querySelectorAll('#nodes g.node')).filter((g) => { const d = d3.select(g).datum(); const m = g.getAttribute('transform').match(/-?[\d.]+/g).map(Number); return Math.abs(m[0] - d.y) > 0.01 || Math.abs(m[1] - d.x) > 0.01; }).length }));
       ok(mid > 3 && end.n === n0 + mid, `open: ${mid} new sub-genres start hidden while the space opens`);
       ok(end.hidden === 0 && end.off === 0, 'open: at the end every genre is shown and is at its layout place');
+      const fan = await p6.evaluate(() => { const d = d3.select('#nodes g.node.sel').datum(), ids = new Set(d.children.map((c) => c.data.id));
+        const st = d3.selectAll('#links path:not(.out)').filter((l) => ids.has(l.target.data.id)).nodes().map((n) => n.getAttribute('d').match(/^M(-?[\d.]+),(-?[\d.]+)/).slice(1).map(Number));
+        return { n: ids.size, xs: new Set(st.map((a) => a[0])).size, ys: new Set(st.map((a) => a[1])).size, spine: (document.querySelector('#nodes g.node.sel path.spine').getAttribute('d') || '').length }; });
+      ok(fan.xs === 1 && fan.ys === fan.n && fan.spine > 10, `lines: ${fan.n} sub-genres leave one spine at ${fan.ys} different heights, so no two lines overlap`);
       await p6.locator('#nodes g.node.sel').dispatchEvent('click'); await p6.waitForTimeout(1200);
       ok((await p6.locator('#nodes g.node').count()) === n0, 'close: the sub-genres leave the page');
       await p6.close();

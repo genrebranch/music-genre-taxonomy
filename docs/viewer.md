@@ -44,7 +44,7 @@ The tree is one tab stop. Press Tab to reach it, then use these keys.
 - **Hollow dot:** a genre that is not tag level. It is broader or narrower than a usual file tag.
 - **Large dot with a plus sign:** the genre has sub-genres and is closed. The number after the name is the count of genres below it.
 - **Large dot with a minus sign:** the genre has sub-genres and is open.
-- **Small dot after a name:** the genre is open. A thin line runs from its marker to this dot at the end of the column, and the lines to its sub-genres start at the dot.
+- **Small dot after a name:** the genre is open. A thin line runs from its marker to this dot at the end of the column. One vertical line starts at the dot, and each sub-genre has its own short branch from that line. No two lines overlap.
 - **Ring:** the selected genre. The path to it and the genres below it stay in the full text colour. Other names are muted.
 - **Solid line:** the parent comes from Wikidata or MusicBrainz. **Dashed line:** the parent comes from Discogs co-occurrence.
 - **One place per genre:** the tree shows each genre once, under its most confident parent: Wikidata, then MusicBrainz, then two-step Wikidata, then Discogs. The detail card lists every parent with its confidence.

@@ -126,11 +126,11 @@ button:hover,select:hover{border-color:var(--muted)}
 .node{cursor:pointer;outline:none}
 .node .hit{fill:transparent}
 /* Stem and port: shown when the sub-genres of the genre are on the page. The plate keeps the stem behind the name. */
-.node .stem,.node .port{display:none}
-.node.fan .stem,.node.fan .port{display:block}
-.node .stem{stroke:var(--muted);stroke-width:.8;opacity:.55}
+.node .stem,.node .port,.node .spine{display:none}
+.node.fan .stem,.node.fan .port,.node.fan .spine{display:block}
+.node .stem,.node .spine{fill:none;stroke:var(--muted);stroke-width:.8;opacity:.55}
 .node .port{fill:var(--bg);stroke:var(--muted);stroke-width:1.1}
-.node.hot .stem{stroke:var(--text);opacity:.9}
+.node.hot .stem,.node.hot .spine{stroke:var(--text);opacity:.9}
 .node.hot .port{stroke:var(--text)}
 .node .plate{fill:var(--bg)}
 .node circle.m{fill:var(--bg);stroke:var(--muted);stroke-width:1.4}
@@ -459,8 +459,20 @@ function start(D){
     all.forEach(function(d){ d.y = off[d.depth]; d.ye = d.y + TX + mw[d.depth] + 10; });
   }
   var curve = d3.linkHorizontal();
-  /* A parent has a stem from its marker to a port at the end of its column. The lines to its sub-genres leave from the port. */
-  function linkPath(l){ var s = l.source, t = l.target; return curve({source:[s.ye + 3, s.x], target:[t.y - 9, t.x]}); }
+  /* A parent has a stem from its marker to a port at the end of its column. One spine runs up and down from the port.
+     Each sub-genre has its own short tick from the spine, so no two lines share a path. The first and the last tick have a round corner. */
+  var SP = 15, RC = 6;   /* port to spine, corner radius */
+  function linkPath(l){
+    var s = l.source, t = l.target, k = s.children || [], sx = s.ye + SP, dy = t.x - s.x;
+    var r = (t === k[0] || t === k[k.length - 1]) && Math.abs(dy) >= RC ? RC : 0;
+    return 'M' + sx + ',' + (t.x - (dy > 0 ? r : -r)) + 'Q' + sx + ',' + t.x + ' ' + (sx + r) + ',' + t.x + 'H' + (t.y - 9);
+  }
+  /* Spine in the parent's own frame: port to spine, then from the first tick to the last. */
+  function spineD(d){
+    var k = d.children; if (!k) return '';
+    var px = d.ye - d.y + 3, sx = d.ye - d.y + SP, top = k[0].x - d.x, bot = k[k.length - 1].x - d.x;
+    return 'M' + px + ',0H' + sx + 'M' + sx + ',' + (top + (Math.abs(top) >= RC ? RC : 0)) + 'V' + (bot - (Math.abs(bot) >= RC ? RC : 0));
+  }
   var sel = null;
   /* Order of the genres in one level. "No parent and no child" stays last at the top level in every order. */
   var byNm = function(a, b){ return a.data.name.localeCompare(b.data.name); };
@@ -502,6 +514,7 @@ function start(D){
       .on('keydown', keys);
     en.append('rect').attr('class', 'hit').attr('x', -10);
     en.append('line').attr('class', 'stem').attr('x1', 7);
+    en.append('path').attr('class', 'spine');
     en.append('rect').attr('class', 'plate').attr('x', TX - 3);
     en.append('circle').attr('class', 'm');
     en.append('circle').attr('class', 'halo').attr('r', 10);
@@ -526,6 +539,12 @@ function start(D){
       if (!d.children && d._kids) t.append('tspan').attr('class', 'cnt').attr('dx', 6).text('+' + d.size);
     });
     g.select('title').text(function(d){ return d._kids ? (d.children ? 'Click to close' : 'Click to open') : d.data.name; });
+    g.select('path.spine').each(function(d){
+      var e = d3.select(this), nd = spineD(d), od = e.attr('d') || '';
+      if (!anim || !nd) e.interrupt().attr('d', nd).style('opacity', null);
+      else if (!od) e.attr('d', nd).style('opacity', 0).transition().delay(dE).duration(T2).style('opacity', null);   /* a new spine comes in with its sub-genres */
+      else e.transition().delay(dU).duration(T).ease(d3.easeCubicInOut).attr('d', nd).style('opacity', null);
+    });
     var lu = gl.selectAll('path:not(.out)').data(root.links(), function(d){ return d.target.data.id; });
     lu.exit().classed('out', true).interrupt().transition().duration(dU).style('opacity', 0).remove();
     var le = lu.enter().append('path').attr('d', linkPath);
