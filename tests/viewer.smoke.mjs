@@ -452,6 +452,53 @@ async function run(name, type) {
       }
       await ip.close();
     }
+    { // meta data: one page of each type has its own title and description, the live canonical, JSON-LD that parses
+      const LIVE = 'https://genrebranch.com';
+      const DATA = JSON.parse(readFileSync(new URL('../data/taxonomy.json', import.meta.url), 'utf8'));
+      const types = { viewer: '/', genre: '/genre/techno.html', 'a-z': '/genre/', about: '/about.html', method: '/method.html', licence: '/licence.html', privacy: '/privacy.html', accessibility: '/accessibility.html' };
+      const mp = await browser.newPage();
+      const seen = { title: new Map(), description: new Map() };
+      for (const [type, path] of Object.entries(types)) {
+        await mp.goto(BASE + path);
+        const m = await mp.evaluate(() => {
+          const c = (q) => document.querySelector(q)?.getAttribute('content') ?? null;
+          return { title: document.title, description: c('meta[name=description]'), canon: document.querySelector('link[rel=canonical]')?.href, lang: document.documentElement.lang,
+            h1: document.querySelectorAll('h1').length, ogUrl: c('meta[property="og:url"]'), ogTitle: c('meta[property="og:title"]'), ogDesc: c('meta[property="og:description"]'),
+            ogImage: c('meta[property="og:image"]'), ogAlt: c('meta[property="og:image:alt"]'), ogLocale: c('meta[property="og:locale"]'), card: c('meta[name="twitter:card"]'),
+            alt: [...document.querySelectorAll('link[rel=alternate][type="application/json"]')].map((l) => l.href),
+            imgNoAlt: [...document.querySelectorAll('img')].filter((i) => !i.alt).length,
+            svgOpen: [...document.querySelectorAll('svg')].filter((v) => v.getAttribute('aria-hidden') !== 'true' && !v.getAttribute('role')).length,
+            ld: [...document.querySelectorAll('script[type="application/ld+json"]')].map((x) => x.textContent) };
+        });
+        ok(m.title && m.title.length <= 60 && m.description && m.description.length >= 110 && m.description.length <= 160, `${type}: title (${m.title?.length}) and description (${m.description?.length}) have a sane length`);
+        for (const k of ['title', 'description']) { const prev = seen[k].get(m[k]); ok(!prev, `${type}: ${k} differs from ${prev || 'the other types'}`); seen[k].set(m[k], type); }
+        ok(m.canon === LIVE + path, `${type}: canonical is ${LIVE + path} (got ${m.canon})`);
+        ok(m.ogUrl === LIVE + path && m.ogTitle && m.ogDesc && (type === 'viewer' || (m.ogTitle === m.title && m.ogDesc === m.description)) && m.ogImage === LIVE + '/og.png' && m.ogAlt && m.ogLocale && m.card && m.lang === 'en' && m.h1 === 1, `${type}: lang, one h1, Open Graph and Twitter tags are complete`);
+        ok(m.alt.includes(LIVE + '/data/taxonomy.json'), `${type}: head links the JSON data file`);
+        ok(m.imgNoAlt === 0 && m.svgOpen === 0, `${type}: images have alt text, decorative SVG is aria-hidden`);
+        let parsed = [];
+        try { parsed = m.ld.map((t) => JSON.parse(t)); } catch (e) { fail(`${type}: JSON-LD does not parse: ${e.message}`); }
+        ok(parsed.length >= 1 && parsed.every((j) => j['@context'] === 'https://schema.org' && j['@type']), `${type}: ${parsed.length} JSON-LD block(s) parse (${parsed.map((j) => j['@type']).join(', ')})`);
+        if (type === 'viewer') {
+          const ds = parsed.find((j) => j['@type'] === 'Dataset');
+          ok(parsed.some((j) => j['@type'] === 'WebSite' && j.name === 'Genre Branch'), 'viewer: JSON-LD has a WebSite block');
+          ok(ds && ds.version === DATA.version && ds.license === 'https://creativecommons.org/licenses/by/4.0/' && ds.creator.name === 'Genre Branch contributors' && ds.sameAs.length >= 1, 'viewer: Dataset version equals the data file version, with licence, creator and repository');
+          ok(ds && ds.description.includes(DATA.nodes.length.toLocaleString('en-US')) && ds.distribution.some((d) => d.encodingFormat === 'application/json') && ds.distribution.filter((d) => d.encodingFormat === 'text/csv').length >= 3, 'viewer: Dataset names the genre count and has JSON and CSV downloads');
+          for (const d of ds.distribution) ok((await mp.request.get(d.contentUrl.replace(LIVE, BASE))).status() === 200, `viewer: Dataset download ${d.contentUrl} gives a file`);
+        }
+        if (type === 'genre') ok(parsed.some((j) => j['@type'] === 'DefinedTerm' && j.inDefinedTermSet && j.sameAs?.length) && parsed.some((j) => j['@type'] === 'BreadcrumbList'), 'genre: DefinedTerm with a term set and sameAs, and BreadcrumbList');
+        if (INFO.includes(type)) ok(parsed[0].isPartOf && parsed[0].isPartOf['@id'].startsWith(LIVE), `${type}: JSON-LD page is part of the WebSite`);
+      }
+      for (const f of ['/llms.txt', '/llms-full.txt', '/sitemap.xml', '/robots.txt', '/schema/taxonomy.schema.json']) ok((await mp.request.get(BASE + f)).status() === 200, `${f} returns 200`);
+      const robots = await (await mp.request.get(BASE + '/robots.txt')).text();
+      ok(robots.includes('Sitemap: ' + LIVE + '/sitemap.xml'), 'robots.txt names the sitemap');
+      const sm = await (await mp.request.get(BASE + '/sitemap.xml')).text();
+      const locs = [...sm.matchAll(/<loc>(.*?)<\/loc>/g)].map((x) => x[1]);
+      ok(locs.length === DATA.nodes.length + 2 + INFO.length && new Set(locs).size === locs.length && locs.every((u) => u.startsWith(LIVE + '/')) && !locs.some((u) => u.includes('404')), `sitemap: ${locs.length} unique absolute addresses (genres from the data, home, A to Z, information pages), no 404`);
+      const lms = [...sm.matchAll(/<lastmod>(.*?)<\/lastmod>/g)].map((x) => x[1]);
+      ok(lms.every((d) => /^\d{4}-\d\d-\d\d$/.test(d)) && lms.length === DATA.nodes.length + 1, `sitemap: ${lms.length} lastmod values, each a date, on the genre pages and the A to Z page`);
+      await mp.close();
+    }
     ok(errs.length === 0, `no console errors, page errors or external requests${errs.length ? ': ' + errs.join(' | ') : ''}`);
   } catch (e) {
     fail(`${name}: ${e.message}`);

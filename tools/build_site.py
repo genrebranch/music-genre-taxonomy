@@ -2,8 +2,9 @@
 """Build the static site into _site/ (git-ignored).
 
 Usage: python tools/build_site.py [--out DIR]
-Copies site/, data/ and schema/. Writes one page per genre, the A to Z index,
-five information pages, site.css, sitemap.xml, robots.txt, 404.html and .nojekyll.
+Copies site/, data/, schema/, llms.txt and llms-full.txt. Writes one page per genre, the A to Z index,
+five information pages, site.css, sitemap.xml, robots.txt, 404.html and .nojekyll. Writes the JSON-LD of the
+viewer from the data. Fails on a duplicate title or description.
 The theme colours come from site/index.html (one home); site.css copies them at build time. Stdlib only. Output is
 deterministic: same input, same bytes.
 """
@@ -26,6 +27,12 @@ REPO = "https://github.com/genrebranch/music-genre-taxonomy"
 NOT_AFFILIATED = "Not affiliated with Discogs, MetaBrainz, MusicBrainz or the Wikimedia Foundation."
 SITE_NAME = "Genre Branch"
 TAGLINE = "Music Genre Taxonomy"
+LICENCE_URL = "https://creativecommons.org/licenses/by/4.0/"
+CREATOR = "Genre Branch contributors"
+OG_ALT = "The genre tree with the Techno branch open, on a dark background."   # describes og.png; the viewer source must say the same
+OG_SIZE = (1280, 640)
+SITE_ID, SET_ID, DATA_ID = BASE + "#website", BASE + "genre/#termset", BASE + "#dataset"
+PAGES: list = []   # (title, description, address) of each page written; main() checks them for duplicates
 SRC_NAMES = {"discogs": "Discogs", "musicbrainz": "MusicBrainz", "wikidata": "Wikidata", "hand": "Hand-added"}
 
 CSS = """\
@@ -155,7 +162,18 @@ def top(rel: str, cur: str) -> str:
             '<nav class="main" aria-label="Main"><ul>' + "".join(li) + "</ul></nav>\n</header>\n")
 
 
+def alternates() -> str:
+    """Machine-readable routes, in the head of every page."""
+    return (f"<link rel=\"alternate\" type=\"application/json\" href=\"{BASE}data/taxonomy.json\" title=\"{SITE_NAME} data (JSON)\">\n"
+            f"<link rel=\"alternate\" type=\"text/plain\" href=\"{BASE}llms.txt\" title=\"llms.txt\">\n")
+
+
+def ld_script(obj) -> str:
+    return f"<script type=\"application/ld+json\">\n{jld(obj)}\n</script>\n"
+
+
 def head(title: str, desc: str, canon: str, extra: str = "", css: str = "../site.css", noindex: bool = False) -> str:
+    PAGES.append((title, desc, canon))
     return (
         "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n"
         "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n"
@@ -168,16 +186,20 @@ def head(title: str, desc: str, canon: str, extra: str = "", css: str = "../site
         f"<meta property=\"og:title\" content=\"{escape(title, quote=True)}\">\n"
         f"<meta property=\"og:description\" content=\"{escape(desc, quote=True)}\">\n"
         f"<meta property=\"og:url\" content=\"{escape(canon, quote=True)}\">\n"
+        f"<meta property=\"og:locale\" content=\"en_GB\">\n"
         f"<meta property=\"og:image\" content=\"{BASE}og.png\">\n"
+        f"<meta property=\"og:image:width\" content=\"{OG_SIZE[0]}\">\n<meta property=\"og:image:height\" content=\"{OG_SIZE[1]}\">\n"
+        f"<meta property=\"og:image:alt\" content=\"{escape(OG_ALT, quote=True)}\">\n"
         "<meta name=\"twitter:card\" content=\"summary_large_image\">\n"
         f"<meta name=\"twitter:title\" content=\"{escape(title, quote=True)}\">\n"
         f"<meta name=\"twitter:description\" content=\"{escape(desc, quote=True)}\">\n"
         f"<meta name=\"twitter:image\" content=\"{BASE}og.png\">\n"
+        f"<meta name=\"twitter:image:alt\" content=\"{escape(OG_ALT, quote=True)}\">\n"
         "<link rel=\"icon\" href=\"/favicon.ico\" sizes=\"32x32\">\n"
         "<link rel=\"icon\" href=\"/favicon.svg\" type=\"image/svg+xml\">\n"
         "<link rel=\"icon\" href=\"/favicon-32.png\" sizes=\"32x32\" type=\"image/png\">\n"
         "<link rel=\"apple-touch-icon\" href=\"/apple-touch-icon.png\">\n"
-        f"{LOOK}<link rel=\"stylesheet\" href=\"{css}\">\n{extra}</head>\n"
+        f"{LOOK}<link rel=\"stylesheet\" href=\"{css}\">\n{alternates()}{extra}</head>\n"
     )
 
 
@@ -190,8 +212,8 @@ def foot(rel: str) -> str:
     )
 
 
-def page(title: str, desc: str, canon: str, cur: str, rel: str, h1: str, body: str, css: str, noindex: bool = False) -> str:
-    return (head(title, desc, canon, css=css, noindex=noindex) + "<body>\n" + top(rel, cur)
+def page(title: str, desc: str, canon: str, cur: str, rel: str, h1: str, body: str, css: str, noindex: bool = False, ld=None) -> str:
+    return (head(title, desc, canon, css=css, noindex=noindex, extra=ld_script(ld) if ld else "") + "<body>\n" + top(rel, cur)
             + f"<main id=\"main\">\n<h1>{h1}</h1>\n{body}</main>\n{foot(rel)}</body>\n</html>\n")
 
 
@@ -206,25 +228,31 @@ def info_pages(doc: dict, nodes: dict, parents, kids) -> dict:
     a = lambda href, t: f'<a href="{href}">{t}</a>'
     sug = REPO + "/issues/new?template=suggest-link.yml"
     P = {}
-    P["about"] = ("About", f"What Genre Branch is: an open map of {f(nn)} music genres with sourced parent links.", "About Genre Branch", f"""\
+    P["about"] = ("About: an open map of music genres", f"Genre Branch is an open map of {f(nn)} music genres with {f(nl)} parent links. Each link names its source. Data as JSON and CSV, CC BY 4.0.", "About Genre Branch", f"""\
 <p>Genre Branch is an open map of {f(nn)} music genres and subgenres. It holds {f(nl)} parent links. Each link names its source. A genre can have more than one parent.</p>
 <h2>Who it is for</h2>
 <ul class="plain">
 <li><strong>People who tag music:</strong> find a genre name and see the genres above and below it. {f(tag)} genres are marked as main genres. A main genre is a good value for a file's genre tag.</li>
 <li><strong>Developers:</strong> take the data as JSON or CSV. A JSON Schema describes the file.</li>
-<li><strong>LLM tools:</strong> {a(REPO + "/blob/main/llms.txt", "llms.txt")} and {a(REPO + "/blob/main/llms-full.txt", "llms-full.txt")} give a model the whole project.</li>
+<li><strong>LLM tools:</strong> {a("llms.txt", "llms.txt")} and {a("llms-full.txt", "llms-full.txt")} give a model the whole project.</li>
 </ul>
 <h2>What you can do</h2>
 <ul class="plain">
 <li>{a("./", "Explore the tree")} in the viewer.</li>
 <li>Open a genre page from the {a("genre/", "A to Z list")}.</li>
-<li>Download the {a("data/taxonomy.json", "data file (JSON)")} and the {a("schema/taxonomy.schema.json", "schema")}.</li>
+<li>Download the data files. The list is below.</li>
 <li>{a(sug, "Suggest a link")}. You need a GitHub account.</li>
+</ul>
+<h2>Data files</h2>
+<ul class="plain">
+<li>{a("data/taxonomy.json", "taxonomy.json")}: the full data (JSON). {a("schema/taxonomy.schema.json", "taxonomy.schema.json")} is its JSON Schema.</li>
+<li>CSV: {a("data/nodes.csv", "nodes.csv")}, {a("data/links.csv", "links.csv")}, {a("data/aliases.csv", "aliases.csv")} and {a("data/proposals.csv", "proposals.csv")}.</li>
+<li>For LLM tools: {a("llms.txt", "llms.txt")} and {a("llms-full.txt", "llms-full.txt")}.</li>
 </ul>
 <h2>Open source</h2>
 <p>The data, the code and the history are in the {a(REPO, "GitHub repository")}. Read the {a("method.html", "method")} to see where the links come from.</p>
 """)
-    P["method"] = ("Method", "Where the genres and parent links come from, what sourced and confidence mean, and the known limits.", "Method", f"""\
+    P["method"] = ("Method: sources, links and confidence", "Where the genres and parent links of Genre Branch come from, what sourced, derived and confidence mean, and the known limits.", "Method", f"""\
 <h2>Where the data comes from</h2>
 <ul class="plain">
 <li><strong>Names:</strong> genres from MusicBrainz, genres and styles from Discogs. A genre in both lists is one node.</li>
@@ -252,7 +280,7 @@ def info_pages(doc: dict, nodes: dict, parents, kids) -> dict:
 </ul>
 <p>Details: {a(REPO + "/blob/main/docs/sources.md", "Sources")} and {a(REPO + "/blob/main/docs/data-guide.md", "Data guide")}.</p>
 """)
-    P["licence"] = ("Licence", "Licence of the Genre Branch data and code, how to give credit, and the licences of the source data.", "Licence", f"""\
+    P["licence"] = ("Licence: CC BY 4.0 data, MIT code", "Genre Branch data is CC BY 4.0 and the code is MIT. How to give credit, and the licences of the MusicBrainz, Discogs and Wikidata source data.", "Licence", f"""\
 <p>© 2026 Genre Branch contributors</p>
 <ul class="plain">
 <li><strong>Data, schema and documents:</strong> {a("https://creativecommons.org/licenses/by/4.0/", "CC BY 4.0")}.</li>
@@ -270,7 +298,7 @@ def info_pages(doc: dict, nodes: dict, parents, kids) -> dict:
 </ul>
 <p>CC0 asks for no credit. This project gives credit anyway. Details: {a(REPO + "/blob/main/docs/sources.md", "Sources")}.</p>
 """)
-    P["privacy"] = ("Privacy", "Genre Branch uses no analytics, no tracker and no cookies. The look options stay in your browser.", "Privacy", f"""\
+    P["privacy"] = ("Privacy: no analytics, no cookies", "Genre Branch uses no analytics, no tracker, no cookies and no account. The viewer keeps your look options in your browser only.", "Privacy", f"""\
 <ul class="plain">
 <li>No analytics.</li>
 <li>No tracker.</li>
@@ -292,7 +320,7 @@ def info_pages(doc: dict, nodes: dict, parents, kids) -> dict:
 <h2>Suggest a link</h2>
 <p>The "Suggest a link" route opens a public GitHub issue. Everyone can read it. Write no personal data in it.</p>
 """)
-    P["accessibility"] = ("Accessibility", "What works and what is not checked for keyboard, touch and screen reader use on Genre Branch.", "Accessibility", f"""\
+    P["accessibility"] = ("Accessibility statement", "An honest accessibility statement for Genre Branch: what the tests check for keyboard and touch use, and what is not checked for screen readers.", "Accessibility", f"""\
 <p>This is an honest statement, not a claim of conformance.</p>
 <h2>What the tests check</h2>
 <p>An automated browser test ({a(REPO + "/blob/main/tests/viewer.smoke.mjs", "tests/viewer.smoke.mjs")}) checks these:</p>
@@ -321,6 +349,37 @@ def info_pages(doc: dict, nodes: dict, parents, kids) -> dict:
     return P
 
 
+def names_list(xs: list) -> str:
+    return xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " and " + xs[-1]
+
+
+def genre_desc(n: dict, nodes: dict, ps: list, ks: list, ak: list) -> str:
+    """110 to 160 characters, built from the data: kind, parents, subgenre count, aliases, link sources, listings."""
+    name = n["name"]
+    head_ = f"{name} is a main genre of music." if n["tag_level"] else f"{name} is a music genre."
+    if ps:
+        pk = list(dict.fromkeys(l["parent"] for l in ps))
+        head_ += " Parent genre" + ("s" if len(pk) > 1 else "") + ": " + ", ".join(nodes[k]["name"] for k in pk[:3]) + (" and more" if len(pk) > 3 else "") + "."
+    else:
+        head_ += " It has no parent genre."
+    src = lambda xs: names_list([SRC_NAMES.get(x, x) for x in dict.fromkeys(xs)])
+    opt = []
+    if ks:
+        opt.append(f"{len(ks)} subgenre" + ("s" if len(ks) != 1 else "") + ".")
+    if ak:
+        opt.append("Also known as " + names_list(ak[:2]) + ".")
+    if ps:
+        opt.append("Parent links from " + src(l["source"] for l in ps) + ".")
+    if n.get("seen_in"):
+        opt.append("Listed in " + src(n["seen_in"]) + ".")
+    opt.append(f"Part of {SITE_NAME}, an open music genre map.")
+    out = head_
+    for o in opt:
+        if len(out) + 1 + len(o) <= 160:
+            out += " " + o
+    return cut(out, 160)
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=str(ROOT / "_site"))
@@ -333,7 +392,8 @@ def main() -> int:
 
     # The page and its JSON-LD must match the data.
     index_src = (ROOT / "site" / "index.html").read_text(encoding="utf-8")
-    for needle in (f"{len(nodes):,} music genres", f'"version": "{doc["version"]}"'):
+    for needle in (f"{len(nodes):,} music genres", "<!--seo-->", f'<link rel="canonical" href="{BASE}">',
+                   f'<meta property="og:url" content="{BASE}">', f'content="{OG_ALT}"'):
         if needle not in index_src:
             sys.exit(f"error: site/index.html is out of date with the data (missing: {needle})")
 
@@ -389,6 +449,8 @@ def main() -> int:
     copytree(ROOT / "site", out)
     copytree(ROOT / "data", out / "data")
     copytree(ROOT / "schema", out / "schema")
+    for f in ("llms.txt", "llms-full.txt"):
+        shutil.copyfile(ROOT / f, out / f)
     (out / ".nojekyll").write_text("", encoding="utf-8")
     (out / "robots.txt").write_text(ROBOTS, encoding="utf-8")
     global LOOK
@@ -398,6 +460,34 @@ def main() -> int:
     (out / "site.css").write_text(sitecss, encoding="utf-8")
 
     n_tag = sum(1 for n in nodes.values() if n["tag_level"])
+    # Date of the data version: the release heading in CHANGELOG.md. None if there is none; then no date is written.
+    m = re.search(r"^## \[" + re.escape(doc["version"]) + r"\] - (\d{4}-\d\d-\d\d)", (ROOT / "CHANGELOG.md").read_text(encoding="utf-8"), re.M)
+    dmod = m.group(1) if m else None
+    website = {"@type": "WebSite", "@id": SITE_ID, "name": SITE_NAME, "alternateName": TAGLINE, "url": BASE, "inLanguage": "en"}
+    ref_site = {"@id": SITE_ID}
+    csvs = sorted((ROOT / "data").glob("*.csv"))
+    dataset = {"@type": "Dataset", "@id": DATA_ID, "name": doc["name"],
+               "description": f"A taxonomy of {len(nodes):,} music genres and subgenres with {len(doc['links']):,} sourced parent links, "
+                              f"{len(doc['aliases']):,} aliases and links to Discogs, MusicBrainz and Wikidata.",
+               "url": BASE, "version": doc["version"], "license": LICENCE_URL, "isAccessibleForFree": True, "inLanguage": "en",
+               "keywords": ["music genres", "subgenres", "taxonomy", "genre tree", "music metadata", "Discogs", "MusicBrainz", "Wikidata", "open data"],
+               "creator": {"@type": "Organization", "name": CREATOR, "url": REPO}, "sameAs": [REPO], "isPartOf": ref_site,
+               "isBasedOn": [{"@type": "Dataset", "name": "Discogs data dumps (genres and styles)", "url": "https://data.discogs.com/"},
+                             {"@type": "Dataset", "name": "MusicBrainz genres", "url": "https://musicbrainz.org/genres"},
+                             {"@type": "Dataset", "name": "Wikidata", "url": "https://www.wikidata.org/"}],
+               "distribution": [{"@type": "DataDownload", "name": "taxonomy.json", "encodingFormat": "application/json", "contentUrl": BASE + "data/taxonomy.json"}]
+                               + [{"@type": "DataDownload", "name": c.name, "encodingFormat": "text/csv", "contentUrl": BASE + "data/" + c.name} for c in csvs]}
+    if dmod:
+        dataset["dateModified"] = dmod
+    # SearchAction left out: the viewer address ?g=<key> takes a genre key, not free text.
+    seo = ("<link rel=\"alternate\" type=\"application/json\" href=\"" + BASE + "data/taxonomy.json\" title=\"" + SITE_NAME + " data (JSON)\">\n"
+           "<link rel=\"alternate\" type=\"text/plain\" href=\"" + BASE + "llms.txt\" title=\"llms.txt\">\n"
+           "<meta property=\"og:locale\" content=\"en_GB\">\n"
+           + ld_script({"@context": "https://schema.org", **website}) + ld_script({"@context": "https://schema.org", **dataset}))
+    (out / "index.html").write_text(index_src.replace("<!--seo-->\n", seo), encoding="utf-8")
+    vt = re.search(r"<title>(.*?)</title>", index_src, re.S).group(1)
+    vd = re.search(r'<meta name="description" content="(.*?)">', index_src).group(1)
+    PAGES.append((vt, vd, BASE))
     ordered = sorted(nodes.values(), key=lambda n: (fold(n["name"]), n["key"]))
 
     # ---- genre pages ----
@@ -407,24 +497,13 @@ def main() -> int:
         path = crumb_path(key)
         canon = page_url(key)
 
-        # description
-        bits = [f"{name} is a {'main ' if n['tag_level'] else ''}music genre."]
-        if ps:
-            pk = list(dict.fromkeys(l["parent"] for l in ps))   # distinct parents, best source first
-            names = [nodes[k]["name"] for k in pk[:3]]
-            bits.append("Parent genre" + ("s" if len(pk) > 1 else "") + ": " + ", ".join(names) + (" and more" if len(pk) > 3 else "") + ".")
-        else:
-            bits.append("It has no parent genre.")
-        if ks:
-            bits.append(f"{len(ks)} subgenre" + ("s" if len(ks) != 1 else "") + ".")
-        if ak:
-            bits.append("Also known as " + ", ".join(ak[:2]) + ".")
-        desc = cut(" ".join(bits), 158)
-        title = f"{name}: subgenres, parent genres and aliases | {SITE_NAME}"
+        desc = genre_desc(n, nodes, ps, ks, ak)
+        title = next((t for t in (f"{name}: genre, parents and subgenres | {SITE_NAME}", f"{name} | {SITE_NAME}") if len(t) <= 60),
+                     f"{name} | {SITE_NAME}")
 
-        same = [u for t, u in ext_links(n) if t in ("Wikidata", "MusicBrainz")]
-        term = {"@context": "https://schema.org", "@type": "DefinedTerm", "name": name, "identifier": key, "url": canon,
-                "inDefinedTermSet": BASE}
+        same = [u for t, u in ext_links(n) if t in ("Wikidata", "MusicBrainz", "Discogs")]
+        term = {"@context": "https://schema.org", "@type": "DefinedTerm", "name": name, "identifier": key, "url": canon, "description": desc,
+                "inDefinedTermSet": {"@type": "DefinedTermSet", "@id": SET_ID, "name": doc["name"], "url": BASE + "genre/"}}
         if ak:
             term["alternateName"] = ak
         if same:
@@ -432,8 +511,7 @@ def main() -> int:
         crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement":
                   [{"@type": "ListItem", "position": 1, "name": SITE_NAME, "item": BASE}] +
                   [{"@type": "ListItem", "position": i + 2, "name": nodes[k]["name"], "item": page_url(k)} for i, k in enumerate(path)]}
-        extra = (f"<script type=\"application/ld+json\">\n{jld(term)}\n</script>\n"
-                 f"<script type=\"application/ld+json\">\n{jld(crumbs)}\n</script>\n")
+        extra = ld_script(term) + ld_script(crumbs)
 
         h = [head(title, desc, canon, extra), "<body>\n", top("../", "az-sub"), "<main id=\"main\">\n",
              "<nav class=\"crumbs\" aria-label=\"Breadcrumb\"><ol>\n<li><a href=\"../\">Home</a></li>\n"]
@@ -493,8 +571,13 @@ def main() -> int:
         c = fold(n["name"])[:1].upper()
         groups[c if c.isalpha() else "#"].append(n)
     letters = sorted(groups, key=lambda c: (c == "#", c))
-    idx_desc = f"All {len(nodes):,} music genres and subgenres in the Music Genre Taxonomy, from A to Z. {n_tag} are main genres."
-    h = [head(f"All {len(nodes):,} music genres A to Z | {SITE_NAME}", idx_desc, BASE + "genre/"),
+    idx_desc = (f"All {len(nodes):,} music genres and subgenres in {SITE_NAME}, from A to Z. {n_tag} are main genres. "
+                "Each page lists parents, subgenres, aliases and sources.")
+    # CollectionPage: the page is a list. Its main entity is the term set that each genre page names in inDefinedTermSet.
+    az_ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": f"All {len(nodes):,} music genres, A to Z", "description": idx_desc,
+             "url": BASE + "genre/", "isPartOf": ref_site, "inLanguage": "en",
+             "mainEntity": {"@type": "DefinedTermSet", "@id": SET_ID, "name": doc["name"], "url": BASE + "genre/"}}
+    h = [head(f"All {len(nodes):,} music genres A to Z | {SITE_NAME}", idx_desc, BASE + "genre/", ld_script(az_ld)),
          "<body>\n", top("../", "az"), "<main id=\"main\">\n",
          f"<h1>All {len(nodes):,} music genres, A to Z</h1>\n<p>Main genres are marked <span class=\"pill\">main</span>. "
          "Open a genre for its parents, subgenres and links, or use the <a href=\"../\">tree viewer</a>.</p>\n",
@@ -510,18 +593,35 @@ def main() -> int:
 
     # ---- information pages ----
     for pid, (t, d, h1, body) in info_pages(doc, nodes, parents, kids).items():
-        (out / f"{pid}.html").write_text(page(f"{t} | {SITE_NAME}", d, BASE + f"{pid}.html", pid, "", h1, body, "site.css"), encoding="utf-8")
+        ld = {"@context": "https://schema.org", "@type": "AboutPage" if pid == "about" else "WebPage", "name": f"{t} | {SITE_NAME}",
+              "description": d, "url": BASE + f"{pid}.html", "isPartOf": ref_site, "inLanguage": "en"}
+        (out / f"{pid}.html").write_text(page(f"{t} | {SITE_NAME}", d, BASE + f"{pid}.html", pid, "", h1, body, "site.css", ld=ld), encoding="utf-8")
 
     # ---- 404 (any depth: absolute paths) ----
-    nf = page(f"Page not found | {SITE_NAME}", "This page does not exist.", BASE + "404.html", "", "/", "Page not found",
+    nf = page(f"Page not found | {SITE_NAME}", "This page does not exist. Use the tree viewer or the A to Z list to find a music genre on Genre Branch.", BASE + "404.html", "", "/", "Page not found",
               f"<p>This page does not exist. Try the <a href=\"/\">tree viewer</a> or the <a href=\"/genre/\">A to Z list of genres</a>.</p>\n",
               "/site.css", noindex=True)
     (out / "404.html").write_text(nf, encoding="utf-8")
-    # ---- sitemap ----
+    # ---- sitemap: lastmod only where the data version has a date and the page comes from the data ----
+    from_data = {BASE + "genre/"} | {page_url(n["key"]) for n in ordered}
     urls = [BASE, BASE + "genre/"] + [BASE + p + ".html" for p in ("about", "method", "licence", "privacy", "accessibility")] + [page_url(n["key"]) for n in ordered]
+    lm = lambda u: f"<lastmod>{dmod}</lastmod>" if dmod and u in from_data else ""
     (out / "sitemap.xml").write_text(
         "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n"
-        + "".join(f"<url><loc>{escape(u)}</loc></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
+        + "".join(f"<url><loc>{escape(u)}</loc>{lm(u)}</url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
+
+    # ---- no two pages may share a title or a description ----
+    bad = []
+    for i, label in ((0, "title"), (1, "description")):
+        seen = {}
+        for rec in PAGES:
+            if rec[i] in seen:
+                bad.append(f"duplicate {label}: {rec[2]} and {seen[rec[i]]}: {rec[i]}")
+            seen[rec[i]] = rec[2]
+    if len({u for u in urls}) != len(urls) or len({r[2] for r in PAGES}) != len(PAGES):
+        bad.append("duplicate page address")
+    if bad:
+        sys.exit("error: " + "\n".join(bad[:20]) + (f"\n... {len(bad)} in all" if len(bad) > 20 else ""))
 
     files = [p for p in out.rglob("*") if p.is_file()]
     size = sum(p.stat().st_size for p in files)

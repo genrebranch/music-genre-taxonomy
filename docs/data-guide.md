@@ -232,7 +232,16 @@ The data file is not SKOS. SKOS cannot hold the source, licence, basis and evide
 | Link `subgenre_of` (child to parent) | `skos:broader` |
 | `external` ids | `skos:exactMatch` |
 
-The website emits `Dataset` and `DefinedTerm` JSON-LD for search engines. The data file is not schema.org. `DefinedTermSet` has no parent relation and no per-link provenance.
+The website emits JSON-LD for search engines. The build writes it from the data file, so version and counts are never typed by hand.
+
+| Page | JSON-LD |
+| --- | --- |
+| Viewer | `Dataset` (name, version, `dateModified`, licence, creator, one download for the JSON file and for each CSV file, sources, repository) and `WebSite` |
+| Genre page | `DefinedTerm` (aliases as `alternateName`, Wikidata, MusicBrainz and Discogs addresses as `sameAs`, `inDefinedTermSet`) and `BreadcrumbList` |
+| A to Z | `CollectionPage` with the `DefinedTermSet` as main entity |
+| Information pages | `WebPage`, or `AboutPage` for About, part of the `WebSite` |
+
+`dateModified` and `<lastmod>` in `sitemap.xml` come from the date of the data version in `CHANGELOG.md`. A page with no true date has no `lastmod`. The data file is not schema.org. `DefinedTermSet` has no parent relation and no per-link provenance.
 
 ## Versions and pinning
 

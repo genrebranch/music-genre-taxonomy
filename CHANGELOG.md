@@ -6,6 +6,10 @@ All notable changes to the data, schema, documents and tools. The format follows
 
 ### Added
 
+- **Meta data:** every page has its own title and description, `og:locale`, `og:image:alt`, a Twitter image alt and links to the JSON data file and `llms.txt`. Genre descriptions come from the data (parents, subgenres, aliases, link sources). The build fails on a duplicate title or description.
+- **Structured data:** the viewer has `Dataset` (version, date, licence, creator, downloads for JSON and CSV) and `WebSite`, both written from the data at build time. Genre pages add `sameAs` for Discogs and a `DefinedTermSet`. The A to Z page has `CollectionPage`. Information pages have `WebPage` or `AboutPage`.
+- **Sitemap:** `<lastmod>` on genre pages and the A to Z page, from the date of the data version in this file.
+- **LLM route:** the site serves `llms.txt` and `llms-full.txt` at its root. The About page lists the data files, the schema and both files.
 - **Information pages:** the site has About, Method, Licence, Privacy and Accessibility pages. The build writes them from the data, so each count is current. They are in `sitemap.xml`.
 - **Six themes:** Press, Acid, Cobalt, Grove, Orchid and Mono join the Theme menu of the viewer.
 - **Tests:** the browser test checks the new pages, the shared menu, the ten themes and the stored theme on a genre page and an information page.

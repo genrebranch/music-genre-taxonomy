@@ -401,7 +401,16 @@ The data file is not SKOS. SKOS cannot hold the source, licence, basis and evide
 | Link `subgenre_of` (child to parent) | `skos:broader` |
 | `external` ids | `skos:exactMatch` |
 
-The website emits `Dataset` and `DefinedTerm` JSON-LD for search engines. The data file is not schema.org. `DefinedTermSet` has no parent relation and no per-link provenance.
+The website emits JSON-LD for search engines. The build writes it from the data file, so version and counts are never typed by hand.
+
+| Page | JSON-LD |
+| --- | --- |
+| Viewer | `Dataset` (name, version, `dateModified`, licence, creator, one download for the JSON file and for each CSV file, sources, repository) and `WebSite` |
+| Genre page | `DefinedTerm` (aliases as `alternateName`, Wikidata, MusicBrainz and Discogs addresses as `sameAs`, `inDefinedTermSet`) and `BreadcrumbList` |
+| A to Z | `CollectionPage` with the `DefinedTermSet` as main entity |
+| Information pages | `WebPage`, or `AboutPage` for About, part of the `WebSite` |
+
+`dateModified` and `<lastmod>` in `sitemap.xml` come from the date of the data version in `CHANGELOG.md`. A page with no true date has no `lastmod`. The data file is not schema.org. `DefinedTermSet` has no parent relation and no per-link provenance.
 
 ## Versions and pinning
 
@@ -755,6 +764,10 @@ All notable changes to the data, schema, documents and tools. The format follows
 
 ### Added
 
+- **Meta data:** every page has its own title and description, `og:locale`, `og:image:alt`, a Twitter image alt and links to the JSON data file and `llms.txt`. Genre descriptions come from the data (parents, subgenres, aliases, link sources). The build fails on a duplicate title or description.
+- **Structured data:** the viewer has `Dataset` (version, date, licence, creator, downloads for JSON and CSV) and `WebSite`, both written from the data at build time. Genre pages add `sameAs` for Discogs and a `DefinedTermSet`. The A to Z page has `CollectionPage`. Information pages have `WebPage` or `AboutPage`.
+- **Sitemap:** `<lastmod>` on genre pages and the A to Z page, from the date of the data version in this file.
+- **LLM route:** the site serves `llms.txt` and `llms-full.txt` at its root. The About page lists the data files, the schema and both files.
 - **Information pages:** the site has About, Method, Licence, Privacy and Accessibility pages. The build writes them from the data, so each count is current. They are in `sitemap.xml`.
 - **Six themes:** Press, Acid, Cobalt, Grove, Orchid and Mono join the Theme menu of the viewer.
 - **Tests:** the browser test checks the new pages, the shared menu, the ten themes and the stored theme on a genre page and an information page.
