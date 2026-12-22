@@ -10,20 +10,40 @@ The viewer is a web page that draws the genre tree. Open it at [genrebranch.com]
 | Scroll or pinch | Zoom |
 | Click a name | Open or close its branch and show its detail card |
 | Type in the search box | Find a genre, open the path to it and zoom to it |
-| Theme menu | Change the colour theme (light or dark) |
-| View menu | Change between the tree and the point cloud. The point cloud shows each genre as one dot. A circle holds a genre and its sub-genres, and each large circle is one top genre. Names appear as you zoom in. Click a dot to show its detail card. Add `view=cloud` to the address to open it at the start |
-| Show root genres box | Point cloud only. The top genres show as circle names. Tick the box to show their own dots too |
-| Follow selection box | On at the start. The view moves to each genre that you select |
-| Zoom slider | Shows when Follow selection is on. It sets the zoom for the selected genre: 0.5x to 3x in the tree, 0.8x to 6x in the point cloud |
-| Breadcrumb bar | Shows the drawn path from "All genres" to the selected genre. Click a step to go to it |
+| Tree and Cloud buttons | Change between the tree and the point cloud. The point cloud shows each genre as one dot. A circle holds a genre and its sub-genres, and each large circle is one top genre. Names appear as you zoom in. Click a dot to show its detail card. Add `view=cloud` to the address to open it at the start |
+| Options button | Opens a panel with the theme, the text size, Follow and Zoom |
+| Theme menu | In Options. Change the colour theme (light or dark) |
+| Text size menu | In Options. Normal, Large or Largest names in the tree |
+| Follow the selected genre box | In Options. On at the start. The view moves to each genre that you select |
+| Zoom slider | In Options. Shows when Follow is on. It sets the zoom for the selected genre: 0.5x to 3x in the tree, 0.8x to 6x in the point cloud |
+| Show root genres box | In Options, point cloud only. The top genres show as circle names. Tick the box to show their own dots too |
+| Path row | Shows the drawn path from "All genres" to the selected genre. Click a step to go to it |
+| Key and help | Shows the meaning of each mark and how to move. It opens and closes, and the page keeps your choice |
+| Plus and minus buttons | Zoom in and out |
 | Fit | Fit the whole tree in the window |
-| Open one more level | Open the next level of branches |
-| Close all | Close every branch |
+| Open one more level | Tree only. Open the next level of branches |
+| Close all | Tree only. Close every branch |
+
+## Keyboard
+
+The tree is one tab stop. Press Tab to reach it, then use these keys.
+
+| Key | Result |
+| --- | --- |
+| Arrow Up, Arrow Down | Go to the genre above or below in the same column |
+| Arrow Right | Open the genre. If it is open, go to its first sub-genre |
+| Arrow Left | Close the genre. If it is closed, go to its parent |
+| Home, End | Go to the first or last genre in the column |
+| Enter or Space | Select the genre and show its detail card |
+| Escape | Close the Options panel or the search list |
 
 ## Reading the tree
 
 - **Filled dot:** a tag-level genre. It is a good value for a file's genre tag.
 - **Hollow dot:** a genre that is not tag level. It is broader or narrower than a usual file tag.
+- **Large dot with a plus sign:** the genre has sub-genres and is closed. The number after the name is the count of genres below it.
+- **Large dot with a minus sign:** the genre has sub-genres and is open.
+- **Ring:** the selected genre. The path to it and the genres below it stay in the full text colour. Other names are muted.
 - **Solid line:** the parent comes from Wikidata or MusicBrainz. **Dashed line:** the parent comes from Discogs co-occurrence.
 - **One place per genre:** the tree shows each genre once, under its most confident parent: Wikidata, then MusicBrainz, then two-step Wikidata, then Discogs. The detail card lists every parent with its confidence.
 

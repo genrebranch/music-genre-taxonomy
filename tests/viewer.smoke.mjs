@@ -43,6 +43,27 @@ async function run(name, type) {
     await page.click('#shut');
     ok((await page.locator('#nodes g.node').count()) < labels, '"Close all" shrinks the tree');
 
+    { // shell: key, first-use tip, text size, keyboard
+      const p5 = await ctx.newPage();
+      await p5.goto(BASE + '/'); await p5.waitForFunction(() => window.__tree && window.__tree.ready);
+      ok(await p5.isVisible('#tip') && !(await p5.isVisible('#keyBody')), 'first visit: the tip shows and the key is closed');
+      await p5.click('#keyBtn');
+      ok(await p5.isVisible('#keyBody') && (await p5.locator('#keyBody li.only-tree:visible').count()) === 7 && (await p5.locator('#keyBody li.only-cloud:visible').count()) === 0, 'the key opens and lists the 7 tree marks');
+      await p5.click('#tipOk'); await p5.reload(); await p5.waitForFunction(() => window.__tree && window.__tree.ready);
+      ok(!(await p5.isVisible('#tip')) && await p5.isVisible('#keyBody'), 'the closed tip and the open key are kept after a reload');
+      const fs = () => p5.evaluate(() => parseFloat(getComputedStyle(document.querySelector('#nodes g.node:not(.sel):not(.open) text')).fontSize));
+      const f0 = await fs(); await p5.click('#opts'); await p5.selectOption('#fs', '17'); await p5.keyboard.press('Escape');
+      ok(f0 === 13 && (await fs()) === 17, `text size option changes the names from ${f0} to 17 px`);
+      ok((await p5.locator('#nodes g.node[tabindex="0"]').count()) === 1, 'the tree is one tab stop');
+      await p5.locator('#nodes g.node.sel').focus();
+      const lab = () => p5.evaluate(() => document.activeElement.getAttribute('aria-label'));
+      const a0 = await lab(); await p5.keyboard.press('ArrowDown'); const a1 = await lab(); await p5.keyboard.press('ArrowUp');
+      ok(a1 !== a0 && (await lab()) === a0, `Arrow Down and Up move the focus in the column (${a0} > ${a1})`);
+      await p5.keyboard.press('ArrowLeft'); await p5.keyboard.press('ArrowLeft');
+      ok((await lab()).startsWith('All genres'), 'Arrow Left closes the genre, then goes to the parent');
+      await p5.close();
+    }
+
     // search, then CLICK a result
     for (const [typed, want] of [['K Pop', 'K-pop'], ['kpop', 'K-pop'], ['drum & bass', 'Drum n Bass'], ['Drum and Bass', 'Drum n Bass'], ['ye ye', 'Yé-Yé'], ['r&b', 'R&b']]) {
       await page.fill('#q', typed);
@@ -100,7 +121,7 @@ async function run(name, type) {
       const rx = await p2.evaluate(() => { const r = document.querySelector('#nodes g.node[aria-label^="All genres"] circle').getBoundingClientRect(); return (r.left + r.right) / 2 / window.innerWidth; });
       ok(Math.abs(rx - 1 / 3) < 0.01, `tree root is at one third of the width (${rx.toFixed(3)})`);
       ok((await cardName(p2)) === 'Pop', 'default genre is Pop');
-      await p2.selectOption('#mode', 'cloud'); await p2.waitForTimeout(900);
+      await p2.click('#modeCloud'); await p2.waitForTimeout(900);
       const c = await p2.evaluate(() => { const b = document.querySelector('#cloud').getBoundingClientRect(), s = document.querySelector('#svg').getBoundingClientRect();
         return { n: document.querySelectorAll('#cloud circle.dot').length, dx: (b.left + b.right) / 2 - (s.left + s.right) / 2, dy: (b.top + b.bottom) / 2 - (s.top + s.bottom) / 2,
           treeHidden: getComputedStyle(document.querySelector('#nodes')).display === 'none', sel: document.querySelectorAll('#cloud circle.dot.sel').length }; });
@@ -109,17 +130,17 @@ async function run(name, type) {
       ok(c.sel === 1, 'point cloud marks the selected genre');
       const vis = () => p2.evaluate(() => Array.from(document.querySelectorAll('#cloud circle.dot.root')).filter((e) => getComputedStyle(e).display !== 'none').length);
       ok((await vis()) === 1, 'root genres are hidden at the start; the selected root (Pop) still shows');
-      await p2.check('#roots'); await p2.waitForTimeout(500);
+      await p2.click('#opts'); await p2.check('#roots'); await p2.waitForTimeout(500);
       { const v = await vis(); ok(v > 20 && v < 100, `the "Show root genres" box shows the root genres that have sub-genres (${v})`); }
-      await p2.uncheck('#roots'); await p2.waitForTimeout(500);
+      await p2.uncheck('#roots'); await p2.click('#opts'); await p2.waitForTimeout(500);
       await p2.fill('#q', 'K Pop'); await p2.locator('#hits button').first().click(); await p2.waitForTimeout(800);
       ok((await cardName(p2)) === 'K-pop' && (await p2.locator('#cloud text.lab.sel').textContent()) === 'K-pop', 'search works in the point cloud');
       await p2.locator('#cloud circle.dot.tag:not(.root):not(.sel)').first().dispatchEvent('click');
       ok((await cardName(p2)) !== 'K-pop', 'a click on a dot opens its card');
       ok(p2.url().includes('view=cloud'), 'the address keeps view=cloud');
       await p2.goto(BASE + '/?g=techno&view=cloud'); await p2.waitForFunction(() => window.__tree && window.__tree.ready); await p2.waitForTimeout(700);
-      ok((await p2.inputValue('#mode')) === 'cloud' && (await cardName(p2)) === 'Techno', '?g=techno&view=cloud opens the cloud on Techno');
-      await p2.selectOption('#mode', 'tree');
+      ok((await p2.getAttribute('#modeCloud', 'aria-pressed')) === 'true' && (await cardName(p2)) === 'Techno', '?g=techno&view=cloud opens the cloud on Techno');
+      await p2.click('#modeTree');
       ok(await p2.evaluate(() => getComputedStyle(document.querySelector('#nodes')).display !== 'none' && getComputedStyle(document.querySelector('#cloud')).display === 'none'), 'tree view comes back');
       await p2.close();
     }
@@ -128,6 +149,7 @@ async function run(name, type) {
       await p3.goto(BASE + '/'); await p3.waitForFunction(() => window.__tree && window.__tree.ready);
       const K = () => p3.evaluate(() => d3.zoomTransform(document.querySelector('#svg')).k);
       const X = () => p3.evaluate(() => { const t = d3.zoomTransform(document.querySelector('#svg')); return Math.round(t.x) + ',' + Math.round(t.y); });
+      await p3.click('#opts');   // the options panel holds Follow and Zoom
       ok((await p3.isChecked('#follow')) && (await p3.isVisible('#zoomLvl')), 'Follow selection is on at the start and the zoom slider shows');
       await p3.fill('#q', 'techno'); await p3.locator('#hits button').first().click(); await p3.waitForTimeout(900);
       let k = await K(); ok(Math.abs(k - 1.29) < 0.05, `follow zooms to the slider default (${k.toFixed(2)}x)`);
@@ -136,7 +158,7 @@ async function run(name, type) {
       const before = await X();
       await p3.locator('#nodes g.node', { hasText: 'Moombahton' }).first().dispatchEvent('click'); await p3.waitForTimeout(600);
       ok((await cardName(p3)) === 'Moombahton' && (await X()) !== before, 'a click on a genre moves the view to it');
-      await p3.uncheck('#follow');
+      await p3.click('#opts'); await p3.uncheck('#follow');
       ok(!(await p3.isVisible('#zoomLvl')), 'Follow off hides the slider');
       const still = await X();
       await p3.locator('#nodes g.node', { hasText: 'Nortec' }).first().dispatchEvent('click'); await p3.waitForTimeout(600);
@@ -146,6 +168,7 @@ async function run(name, type) {
     // hues (start in dark so Auto = Slate and every pick differs from the last)
     await page.emulateMedia({ colorScheme: 'dark' });
     let last = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+    await page.click('#opts');   // the theme menu is in the options panel
     for (const [h, bg] of Object.entries(HUES)) {
       await page.selectOption('#hue', h);
       const now = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
@@ -153,6 +176,7 @@ async function run(name, type) {
       last = now;
     }
     await page.selectOption('#hue', '');
+    await page.keyboard.press('Escape');
     await page.emulateMedia({ colorScheme: 'light' });
     ok((await page.evaluate(() => getComputedStyle(document.body).backgroundColor)) === HUES.chalk, 'Auto in light = Chalk');
     await page.emulateMedia({ colorScheme: 'dark' });
@@ -182,9 +206,9 @@ async function run(name, type) {
     await page.waitForTimeout(300);
     const t1 = await page.locator('#view').getAttribute('transform');
     ok(t0 !== t1, 'wheel changes the zoom transform');
-    await page.mouse.move(300, 500);
+    await page.mouse.move(560, 300);   // clear of the key (bottom left) and the card (top right)
     await page.mouse.down();
-    await page.mouse.move(380, 540, { steps: 5 });
+    await page.mouse.move(640, 340, { steps: 5 });
     await page.mouse.up();
     ok((await page.locator('#view').getAttribute('transform')) !== t1, 'mouse drag pans the tree');
 
@@ -231,7 +255,8 @@ async function run(name, type) {
     await ready(m);
     const noOverflow = () => m.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth && document.body.scrollWidth <= window.innerWidth);
     ok(await noOverflow(), 'mobile: no horizontal overflow');
-    for (const sel of ['#q', '#hue', '#fit', '#lvl', '#shut']) {
+    await m.tap('#opts');   // the theme menu is in the options panel
+    for (const sel of ['#q', '#hue', '#opts', '#modeTree', '#modeCloud', '#fit', '#lvl', '#shut', '#zin', '#zout']) {
       const b = await m.locator(sel).boundingBox();
       ok(b && b.height >= 43.5 && b.x >= 0 && b.x + b.width <= 390.5, `mobile: ${sel} is ${Math.round(b.height)} px high and inside the screen`);
     }

@@ -10,6 +10,10 @@ All notable changes to the data, schema, documents and tools. The format follows
 
 ### Changed
 
+- **Viewer layout:** the site name is Genre Branch. The top bar is one row: search, Tree and Cloud buttons, and an Options panel (theme, text size, Follow, Zoom). The tools are on the canvas. On a phone the bar is about 60 px high.
+- **Tree text:** names are larger. Each column is as wide as its longest name, so no line crosses a name. A plus or minus sign marks a genre with sub-genres. The selected genre, its path and the genres below it stand out.
+- **Key and help:** one panel explains each mark and how to move. A tip shows on the first visit.
+- **Keyboard:** the tree is one tab stop. Arrow keys move between genres.
 - **New home:** the viewer is at [genrebranch.com](https://genrebranch.com/) and the repository is at `github.com/genrebranch/music-genre-taxonomy`. GitHub redirects the old repository address. The schema `$id` and the `$schema` value in the data keep the old address until the next data version.
 
 ## [1.2.0] - 2026-11-16
