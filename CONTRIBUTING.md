@@ -6,9 +6,9 @@ You can report a wrong link or a missing genre without writing code. This page s
 
 Use an issue form:
 
-- [Suggest a link](https://github.com/UniversalSyntropy/music-genre-taxonomy/issues/new?template=suggest-link.yml): add or remove one parent link for one genre. Each genre page and the viewer link to this form with the genre key filled in.
-- [Wrong link](https://github.com/UniversalSyntropy/music-genre-taxonomy/issues/new?template=wrong-link.yml): a genre has a parent that is wrong, or lacks one, and the case is not one parent link.
-- [Missing genre](https://github.com/UniversalSyntropy/music-genre-taxonomy/issues/new?template=missing-genre.yml): a genre or a name spelling is not in the data.
+- [Suggest a link](https://github.com/genrebranch/music-genre-taxonomy/issues/new?template=suggest-link.yml): add or remove one parent link for one genre. Each genre page and the viewer link to this form with the genre key filled in.
+- [Wrong link](https://github.com/genrebranch/music-genre-taxonomy/issues/new?template=wrong-link.yml): a genre has a parent that is wrong, or lacks one, and the case is not one parent link.
+- [Missing genre](https://github.com/genrebranch/music-genre-taxonomy/issues/new?template=missing-genre.yml): a genre or a name spelling is not in the data.
 
 ## What happens to a suggestion
 

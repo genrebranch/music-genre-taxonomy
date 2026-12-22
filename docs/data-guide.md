@@ -246,8 +246,8 @@ Keys are stable and never reused. A key you store today still names the same gen
 
 To pin a version, read the file at a git tag and compare `tree_version`. Both URLs below give version 1.0.0.
 
-- `https://cdn.jsdelivr.net/gh/UniversalSyntropy/music-genre-taxonomy@v1.0.0/data/taxonomy.json`
-- `https://raw.githubusercontent.com/UniversalSyntropy/music-genre-taxonomy/v1.0.0/data/taxonomy.json`
+- `https://cdn.jsdelivr.net/gh/genrebranch/music-genre-taxonomy@v1.0.0/data/taxonomy.json`
+- `https://raw.githubusercontent.com/genrebranch/music-genre-taxonomy/v1.0.0/data/taxonomy.json`
 
 ## Changelog rule
 

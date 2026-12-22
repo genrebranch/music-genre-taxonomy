@@ -1,6 +1,6 @@
 # Viewer guide
 
-The viewer is a web page that draws the genre tree. Open it at [universalsyntropy.github.io/music-genre-taxonomy](https://universalsyntropy.github.io/music-genre-taxonomy/).
+The viewer is a web page that draws the genre tree. Open it at [genrebranch.com](https://genrebranch.com/).
 
 ## Controls
 

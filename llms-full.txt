@@ -1,6 +1,6 @@
 # Music Genre Taxonomy: full text
 
-This file joins the documents of https://github.com/UniversalSyntropy/music-genre-taxonomy in one text. Relative links point to files in that repo. The index is llms.txt.
+This file joins the documents of https://github.com/genrebranch/music-genre-taxonomy in one text. Relative links point to files in that repo. The index is llms.txt.
 
 ---
 
@@ -10,26 +10,26 @@ FILE: README.md
 
 An open music genre taxonomy: <!--count:nodes-->2,453<!--/count--> genres and subgenres in a hierarchy (a directed graph, not a strict tree). It ships as JSON and CSV with MusicBrainz, Discogs and Wikidata ids, and every parent link names its source, licence and evidence.
 
-[![CI](https://github.com/UniversalSyntropy/music-genre-taxonomy/actions/workflows/ci.yml/badge.svg)](https://github.com/UniversalSyntropy/music-genre-taxonomy/actions/workflows/ci.yml)
+[![CI](https://github.com/genrebranch/music-genre-taxonomy/actions/workflows/ci.yml/badge.svg)](https://github.com/genrebranch/music-genre-taxonomy/actions/workflows/ci.yml)
 [![Data licence: CC BY 4.0](https://img.shields.io/badge/data-CC%20BY%204.0-blue)](LICENSE-docs)
 [![Code licence: MIT](https://img.shields.io/badge/code-MIT-green)](LICENSE)
-[![Latest release](https://img.shields.io/github/v/release/UniversalSyntropy/music-genre-taxonomy)](https://github.com/UniversalSyntropy/music-genre-taxonomy/releases)
+[![Latest release](https://img.shields.io/github/v/release/genrebranch/music-genre-taxonomy)](https://github.com/genrebranch/music-genre-taxonomy/releases)
 
-[![Screenshot of the genre viewer: a zoomable tree of music genres with a detail card for one genre.](docs/viewer.png)](https://universalsyntropy.github.io/music-genre-taxonomy/)
+[![Screenshot of the genre viewer: a zoomable tree of music genres with a detail card for one genre.](docs/viewer.png)](https://genrebranch.com/)
 
-Open the [live viewer](https://universalsyntropy.github.io/music-genre-taxonomy/) to explore the genre tree in your browser.
+Open the [live viewer](https://genrebranch.com/) to explore the genre tree in your browser.
 
 ## Start here
 
 | I want to | Go to |
 | --- | --- |
-| Explore the genre tree | [Live viewer](https://universalsyntropy.github.io/music-genre-taxonomy/) and the [viewer guide](docs/viewer.md) |
+| Explore the genre tree | [Live viewer](https://genrebranch.com/) and the [viewer guide](docs/viewer.md) |
 | Load the data in code | [`data/taxonomy.json`](data/taxonomy.json) and the [data guide](docs/data-guide.md) |
 | Open the data in a spreadsheet | [`nodes.csv`](data/nodes.csv), [`links.csv`](data/links.csv), [`aliases.csv`](data/aliases.csv), [`proposals.csv`](data/proposals.csv) (review list) |
 | Validate the file | [JSON Schema](schema/taxonomy.schema.json) |
 | Check sources and licences | [Sources](docs/sources.md) |
 | Give an LLM the whole project | [`llms.txt`](llms.txt) or [`llms-full.txt`](llms-full.txt) |
-| Report a wrong link | [Open an issue](https://github.com/UniversalSyntropy/music-genre-taxonomy/issues/new/choose) |
+| Report a wrong link | [Open an issue](https://github.com/genrebranch/music-genre-taxonomy/issues/new/choose) |
 
 ## Use the data
 
@@ -41,7 +41,7 @@ Python (standard library only): find the parents of `acid-house`, then walk up t
 import json, urllib.request
 from collections import deque
 
-URL = "https://raw.githubusercontent.com/UniversalSyntropy/music-genre-taxonomy/main/data/taxonomy.json"
+URL = "https://raw.githubusercontent.com/genrebranch/music-genre-taxonomy/main/data/taxonomy.json"
 data = json.load(urllib.request.urlopen(URL))
 
 nodes = {n["key"]: n for n in data["nodes"]}
@@ -69,7 +69,7 @@ print("Tag-level ancestor of 2-step:", tag_level_ancestor("2-step"))
 JavaScript (Node 18 or later, or a browser): resolve the tag spelling "Drum n Bass" to a genre.
 
 ```javascript
-const URL = "https://raw.githubusercontent.com/UniversalSyntropy/music-genre-taxonomy/main/data/taxonomy.json";
+const URL = "https://raw.githubusercontent.com/genrebranch/music-genre-taxonomy/main/data/taxonomy.json";
 
 const normal = (s) =>
   [...s.normalize("NFKC").toLowerCase().replaceAll("&", " and ")]
@@ -85,7 +85,7 @@ console.log(key, data.nodes.find((n) => n.key === key).name);
 `curl` and `jq`: list the parents of `acid-house` with the source and evidence of each link.
 
 ```bash
-curl -s https://raw.githubusercontent.com/UniversalSyntropy/music-genre-taxonomy/main/data/taxonomy.json | jq -r '.links[] | select(.child == "acid-house") | [.parent, .source, .evidence] | @tsv'
+curl -s https://raw.githubusercontent.com/genrebranch/music-genre-taxonomy/main/data/taxonomy.json | jq -r '.links[] | select(.child == "acid-house") | [.parent, .source, .evidence] | @tsv'
 ```
 
 More recipes (children, all ancestors, alias lookup rules) are in the [data guide](docs/data-guide.md).
@@ -415,8 +415,8 @@ Keys are stable and never reused. A key you store today still names the same gen
 
 To pin a version, read the file at a git tag and compare `tree_version`. Both URLs below give version 1.0.0.
 
-- `https://cdn.jsdelivr.net/gh/UniversalSyntropy/music-genre-taxonomy@v1.0.0/data/taxonomy.json`
-- `https://raw.githubusercontent.com/UniversalSyntropy/music-genre-taxonomy/v1.0.0/data/taxonomy.json`
+- `https://cdn.jsdelivr.net/gh/genrebranch/music-genre-taxonomy@v1.0.0/data/taxonomy.json`
+- `https://raw.githubusercontent.com/genrebranch/music-genre-taxonomy/v1.0.0/data/taxonomy.json`
 
 ## Changelog rule
 
@@ -450,7 +450,7 @@ What each licence page says (read on 2026-11-15):
 
 CC0 asks for no credit. This repo gives credit anyway. If you reuse this data, use this line:
 
-> Genre data from [music-genre-taxonomy](https://github.com/UniversalSyntropy/music-genre-taxonomy) by music-genre-taxonomy contributors, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Built from MusicBrainz, Discogs and Wikidata (CC0).
+> Genre data from [music-genre-taxonomy](https://github.com/genrebranch/music-genre-taxonomy) by music-genre-taxonomy contributors, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Built from MusicBrainz, Discogs and Wikidata (CC0).
 
 ## How the tree is built
 
@@ -493,8 +493,8 @@ Everything else is computed from the three sources.
 
 ## Report a wrong link
 
-1. Open the genre in the [viewer](https://universalsyntropy.github.io/music-genre-taxonomy/) and copy its key.
-2. Open the [wrong-link form](https://github.com/UniversalSyntropy/music-genre-taxonomy/issues/new?template=wrong-link.yml).
+1. Open the genre in the [viewer](https://genrebranch.com/) and copy its key.
+2. Open the [wrong-link form](https://github.com/genrebranch/music-genre-taxonomy/issues/new?template=wrong-link.yml).
 3. Name the link, say what is wrong and give a public source.
 
 If the link comes from Wikidata, fix it in Wikidata first. The next build then takes the fix. See [CONTRIBUTING.md](../CONTRIBUTING.md).
@@ -505,7 +505,7 @@ FILE: docs/viewer.md
 
 # Viewer guide
 
-The viewer is a web page that draws the genre tree. Open it at [universalsyntropy.github.io/music-genre-taxonomy](https://universalsyntropy.github.io/music-genre-taxonomy/).
+The viewer is a web page that draws the genre tree. Open it at [genrebranch.com](https://genrebranch.com/).
 
 ## Controls
 
@@ -612,9 +612,9 @@ You can report a wrong link or a missing genre without writing code. This page s
 
 Use an issue form:
 
-- [Suggest a link](https://github.com/UniversalSyntropy/music-genre-taxonomy/issues/new?template=suggest-link.yml): add or remove one parent link for one genre. Each genre page and the viewer link to this form with the genre key filled in.
-- [Wrong link](https://github.com/UniversalSyntropy/music-genre-taxonomy/issues/new?template=wrong-link.yml): a genre has a parent that is wrong, or lacks one, and the case is not one parent link.
-- [Missing genre](https://github.com/UniversalSyntropy/music-genre-taxonomy/issues/new?template=missing-genre.yml): a genre or a name spelling is not in the data.
+- [Suggest a link](https://github.com/genrebranch/music-genre-taxonomy/issues/new?template=suggest-link.yml): add or remove one parent link for one genre. Each genre page and the viewer link to this form with the genre key filled in.
+- [Wrong link](https://github.com/genrebranch/music-genre-taxonomy/issues/new?template=wrong-link.yml): a genre has a parent that is wrong, or lacks one, and the case is not one parent link.
+- [Missing genre](https://github.com/genrebranch/music-genre-taxonomy/issues/new?template=missing-genre.yml): a genre or a name spelling is not in the data.
 
 ## What happens to a suggestion
 
@@ -727,6 +727,10 @@ All notable changes to the data, schema, documents and tools. The format follows
 
 - **Suggest route:** each genre page and the viewer link to a prefilled issue form, "Suggest a link". A GitHub Action checks the issue and opens a pull request that edits `contrib/hand-links.yaml`. A maintainer decides. The data version does not change.
 
+### Changed
+
+- **New home:** the viewer is at [genrebranch.com](https://genrebranch.com/) and the repository is at `github.com/genrebranch/music-genre-taxonomy`. GitHub redirects the old repository address. The schema `$id` and the `$schema` value in the data keep the old address until the next data version.
+
 ## [1.2.0] - 2026-11-16
 
 ### Added
@@ -791,7 +795,7 @@ First public release.
 
 `schema_version` 1.0.0, `version` 1.0.0, `tree_version` `47461e523d86`.
 
-[1.2.0]: https://github.com/UniversalSyntropy/music-genre-taxonomy/releases/tag/v1.2.0
-[1.1.1]: https://github.com/UniversalSyntropy/music-genre-taxonomy/releases/tag/v1.1.1
-[1.1.0]: https://github.com/UniversalSyntropy/music-genre-taxonomy/releases/tag/v1.1.0
-[1.0.0]: https://github.com/UniversalSyntropy/music-genre-taxonomy/releases/tag/v1.0.0
+[1.2.0]: https://github.com/genrebranch/music-genre-taxonomy/releases/tag/v1.2.0
+[1.1.1]: https://github.com/genrebranch/music-genre-taxonomy/releases/tag/v1.1.1
+[1.1.0]: https://github.com/genrebranch/music-genre-taxonomy/releases/tag/v1.1.0
+[1.0.0]: https://github.com/genrebranch/music-genre-taxonomy/releases/tag/v1.0.0

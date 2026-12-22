@@ -5,22 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Music Genre Taxonomy: interactive tree of 2,453 music genres and subgenres</title>
 <meta name="description" content="Explore 2,453 music genres and subgenres in a zoomable tree. Every parent link names its source. Open data from Discogs, MusicBrainz and Wikidata, CC BY 4.0.">
-<link rel="canonical" href="https://universalsyntropy.github.io/music-genre-taxonomy/">
+<link rel="canonical" href="https://genrebranch.com/">
 <meta name="theme-color" content="#f4f2ec" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#19191a" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Music Genre Taxonomy">
 <meta property="og:title" content="Music Genre Taxonomy: interactive tree of 2,453 music genres">
 <meta property="og:description" content="Zoomable tree of 2,453 music genres and subgenres with sourced parent links. Open data, CC BY 4.0.">
-<meta property="og:url" content="https://universalsyntropy.github.io/music-genre-taxonomy/">
-<meta property="og:image" content="https://universalsyntropy.github.io/music-genre-taxonomy/og.png">
+<meta property="og:url" content="https://genrebranch.com/">
+<meta property="og:image" content="https://genrebranch.com/og.png">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="640">
 <meta property="og:image:alt" content="The genre tree with the Techno branch open, on a dark background.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Music Genre Taxonomy: interactive tree of 2,453 music genres">
 <meta name="twitter:description" content="Zoomable tree of 2,453 music genres and subgenres with sourced parent links. Open data, CC BY 4.0.">
-<meta name="twitter:image" content="https://universalsyntropy.github.io/music-genre-taxonomy/og.png">
+<meta name="twitter:image" content="https://genrebranch.com/og.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2319191a'/%3E%3Cpath d='M7 16h8M15 16l8-7M15 16l8 7' stroke='%23ebeae6' stroke-width='2' fill='none'/%3E%3Ccircle cx='7' cy='16' r='3' fill='%23ff5a1f'/%3E%3Ccircle cx='24' cy='9' r='3' fill='%23ebeae6'/%3E%3Ccircle cx='24' cy='23' r='3' fill='%23ebeae6'/%3E%3C/svg%3E">
 <script type="application/ld+json">
 {
@@ -28,7 +28,7 @@
   "@type": "Dataset",
   "name": "Music Genre Taxonomy",
   "description": "A taxonomy of 2,453 music genres and subgenres with sourced parent links, aliases and links to Discogs, MusicBrainz and Wikidata.",
-  "url": "https://universalsyntropy.github.io/music-genre-taxonomy/",
+  "url": "https://genrebranch.com/",
   "version": "1.2.0",
   "license": "https://creativecommons.org/licenses/by/4.0/",
   "isAccessibleForFree": true,
@@ -40,10 +40,10 @@
     {"@type": "Dataset", "name": "Wikidata", "url": "https://www.wikidata.org/"}
   ],
   "distribution": [
-    {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://universalsyntropy.github.io/music-genre-taxonomy/data/taxonomy.json"},
-    {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://universalsyntropy.github.io/music-genre-taxonomy/data/nodes.csv"},
-    {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://universalsyntropy.github.io/music-genre-taxonomy/data/links.csv"},
-    {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://universalsyntropy.github.io/music-genre-taxonomy/data/aliases.csv"}
+    {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://genrebranch.com/data/taxonomy.json"},
+    {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://genrebranch.com/data/nodes.csv"},
+    {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://genrebranch.com/data/links.csv"},
+    {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://genrebranch.com/data/aliases.csv"}
   ]
 }
 </script>
@@ -229,7 +229,7 @@ svg.cloud #links,svg.cloud #nodes,svg:not(.cloud) #cloud{display:none}
 </main>
 <footer class="foot">
   <a href="genre/">All genres A to Z</a>
-  <a href="https://github.com/UniversalSyntropy/music-genre-taxonomy">GitHub repository</a>
+  <a href="https://github.com/genrebranch/music-genre-taxonomy">GitHub repository</a>
   <a href="data/taxonomy.json">Data file (JSON)</a>
   <a href="https://creativecommons.org/licenses/by/4.0/">Licence: CC BY 4.0</a>
   <span>Not affiliated with Discogs, MetaBrainz, MusicBrainz or the Wikimedia Foundation.</span>
@@ -479,7 +479,7 @@ function start(D){
     L.forEach(function(p){ var a = el('a', p[0] + ' ↗'); a.href = p[1]; a.target = '_blank'; a.rel = 'noopener noreferrer'; box.append(a); });
     card.append(box, el('p', 'Each link opens in a new tab.', 'note'));
     var pg = el('a', 'Open the page for this genre', 'page'); pg.href = 'genre/' + encodeURIComponent(n.key) + '.html'; card.append(pg);
-    var sg = el('a', 'Suggest a change', 'sug'); sg.href = 'https://github.com/UniversalSyntropy/music-genre-taxonomy/issues/new?template=suggest-link.yml&change=' + encodeURIComponent('Add a parent') + '&child=' + encodeURIComponent(n.key) + '&title=' + encodeURIComponent('Suggest: ' + n.name);
+    var sg = el('a', 'Suggest a change', 'sug'); sg.href = 'https://github.com/genrebranch/music-genre-taxonomy/issues/new?template=suggest-link.yml&change=' + encodeURIComponent('Add a parent') + '&child=' + encodeURIComponent(n.key) + '&title=' + encodeURIComponent('Suggest: ' + n.name);
     sg.target = '_blank'; sg.rel = 'noopener noreferrer'; sg.title = 'Opens in a new tab'; card.append(sg);
     setUrl(n.key);
   }

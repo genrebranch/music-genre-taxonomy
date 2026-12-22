@@ -19,8 +19,8 @@ from pathlib import Path
 from urllib.parse import quote, urlencode
 
 ROOT = Path(__file__).resolve().parent.parent
-BASE = "https://universalsyntropy.github.io/music-genre-taxonomy/"
-REPO = "https://github.com/UniversalSyntropy/music-genre-taxonomy"
+BASE = "https://genrebranch.com/"
+REPO = "https://github.com/genrebranch/music-genre-taxonomy"
 NOT_AFFILIATED = "Not affiliated with Discogs, MetaBrainz, MusicBrainz or the Wikimedia Foundation."
 SITE_NAME = "Music Genre Taxonomy"
 SRC_NAMES = {"discogs": "Discogs", "musicbrainz": "MusicBrainz", "wikidata": "Wikidata", "hand": "Hand-added"}

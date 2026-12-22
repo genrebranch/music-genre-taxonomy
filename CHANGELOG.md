@@ -8,6 +8,10 @@ All notable changes to the data, schema, documents and tools. The format follows
 
 - **Suggest route:** each genre page and the viewer link to a prefilled issue form, "Suggest a link". A GitHub Action checks the issue and opens a pull request that edits `contrib/hand-links.yaml`. A maintainer decides. The data version does not change.
 
+### Changed
+
+- **New home:** the viewer is at [genrebranch.com](https://genrebranch.com/) and the repository is at `github.com/genrebranch/music-genre-taxonomy`. GitHub redirects the old repository address. The schema `$id` and the `$schema` value in the data keep the old address until the next data version.
+
 ## [1.2.0] - 2026-11-16
 
 ### Added
@@ -72,7 +76,7 @@ First public release.
 
 `schema_version` 1.0.0, `version` 1.0.0, `tree_version` `47461e523d86`.
 
-[1.2.0]: https://github.com/UniversalSyntropy/music-genre-taxonomy/releases/tag/v1.2.0
-[1.1.1]: https://github.com/UniversalSyntropy/music-genre-taxonomy/releases/tag/v1.1.1
-[1.1.0]: https://github.com/UniversalSyntropy/music-genre-taxonomy/releases/tag/v1.1.0
-[1.0.0]: https://github.com/UniversalSyntropy/music-genre-taxonomy/releases/tag/v1.0.0
+[1.2.0]: https://github.com/genrebranch/music-genre-taxonomy/releases/tag/v1.2.0
+[1.1.1]: https://github.com/genrebranch/music-genre-taxonomy/releases/tag/v1.1.1
+[1.1.0]: https://github.com/genrebranch/music-genre-taxonomy/releases/tag/v1.1.0
+[1.0.0]: https://github.com/genrebranch/music-genre-taxonomy/releases/tag/v1.0.0

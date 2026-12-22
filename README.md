@@ -2,26 +2,26 @@
 
 An open music genre taxonomy: <!--count:nodes-->2,453<!--/count--> genres and subgenres in a hierarchy (a directed graph, not a strict tree). It ships as JSON and CSV with MusicBrainz, Discogs and Wikidata ids, and every parent link names its source, licence and evidence.
 
-[![CI](https://github.com/UniversalSyntropy/music-genre-taxonomy/actions/workflows/ci.yml/badge.svg)](https://github.com/UniversalSyntropy/music-genre-taxonomy/actions/workflows/ci.yml)
+[![CI](https://github.com/genrebranch/music-genre-taxonomy/actions/workflows/ci.yml/badge.svg)](https://github.com/genrebranch/music-genre-taxonomy/actions/workflows/ci.yml)
 [![Data licence: CC BY 4.0](https://img.shields.io/badge/data-CC%20BY%204.0-blue)](LICENSE-docs)
 [![Code licence: MIT](https://img.shields.io/badge/code-MIT-green)](LICENSE)
-[![Latest release](https://img.shields.io/github/v/release/UniversalSyntropy/music-genre-taxonomy)](https://github.com/UniversalSyntropy/music-genre-taxonomy/releases)
+[![Latest release](https://img.shields.io/github/v/release/genrebranch/music-genre-taxonomy)](https://github.com/genrebranch/music-genre-taxonomy/releases)
 
-[![Screenshot of the genre viewer: a zoomable tree of music genres with a detail card for one genre.](docs/viewer.png)](https://universalsyntropy.github.io/music-genre-taxonomy/)
+[![Screenshot of the genre viewer: a zoomable tree of music genres with a detail card for one genre.](docs/viewer.png)](https://genrebranch.com/)
 
-Open the [live viewer](https://universalsyntropy.github.io/music-genre-taxonomy/) to explore the genre tree in your browser.
+Open the [live viewer](https://genrebranch.com/) to explore the genre tree in your browser.
 
 ## Start here
 
 | I want to | Go to |
 | --- | --- |
-| Explore the genre tree | [Live viewer](https://universalsyntropy.github.io/music-genre-taxonomy/) and the [viewer guide](docs/viewer.md) |
+| Explore the genre tree | [Live viewer](https://genrebranch.com/) and the [viewer guide](docs/viewer.md) |
 | Load the data in code | [`data/taxonomy.json`](data/taxonomy.json) and the [data guide](docs/data-guide.md) |
 | Open the data in a spreadsheet | [`nodes.csv`](data/nodes.csv), [`links.csv`](data/links.csv), [`aliases.csv`](data/aliases.csv), [`proposals.csv`](data/proposals.csv) (review list) |
 | Validate the file | [JSON Schema](schema/taxonomy.schema.json) |
 | Check sources and licences | [Sources](docs/sources.md) |
 | Give an LLM the whole project | [`llms.txt`](llms.txt) or [`llms-full.txt`](llms-full.txt) |
-| Report a wrong link | [Open an issue](https://github.com/UniversalSyntropy/music-genre-taxonomy/issues/new/choose) |
+| Report a wrong link | [Open an issue](https://github.com/genrebranch/music-genre-taxonomy/issues/new/choose) |
 
 ## Use the data
 
@@ -33,7 +33,7 @@ Python (standard library only): find the parents of `acid-house`, then walk up t
 import json, urllib.request
 from collections import deque
 
-URL = "https://raw.githubusercontent.com/UniversalSyntropy/music-genre-taxonomy/main/data/taxonomy.json"
+URL = "https://raw.githubusercontent.com/genrebranch/music-genre-taxonomy/main/data/taxonomy.json"
 data = json.load(urllib.request.urlopen(URL))
 
 nodes = {n["key"]: n for n in data["nodes"]}
@@ -61,7 +61,7 @@ print("Tag-level ancestor of 2-step:", tag_level_ancestor("2-step"))
 JavaScript (Node 18 or later, or a browser): resolve the tag spelling "Drum n Bass" to a genre.
 
 ```javascript
-const URL = "https://raw.githubusercontent.com/UniversalSyntropy/music-genre-taxonomy/main/data/taxonomy.json";
+const URL = "https://raw.githubusercontent.com/genrebranch/music-genre-taxonomy/main/data/taxonomy.json";
 
 const normal = (s) =>
   [...s.normalize("NFKC").toLowerCase().replaceAll("&", " and ")]
@@ -77,7 +77,7 @@ console.log(key, data.nodes.find((n) => n.key === key).name);
 `curl` and `jq`: list the parents of `acid-house` with the source and evidence of each link.
 
 ```bash
-curl -s https://raw.githubusercontent.com/UniversalSyntropy/music-genre-taxonomy/main/data/taxonomy.json | jq -r '.links[] | select(.child == "acid-house") | [.parent, .source, .evidence] | @tsv'
+curl -s https://raw.githubusercontent.com/genrebranch/music-genre-taxonomy/main/data/taxonomy.json | jq -r '.links[] | select(.child == "acid-house") | [.parent, .source, .evidence] | @tsv'
 ```
 
 More recipes (children, all ancestors, alias lookup rules) are in the [data guide](docs/data-guide.md).

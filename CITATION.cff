@@ -5,8 +5,8 @@ title: "Music Genre Taxonomy"
 version: 1.2.0
 date-released: 2026-11-16
 license: CC-BY-4.0
-repository-code: "https://github.com/UniversalSyntropy/music-genre-taxonomy"
-url: "https://universalsyntropy.github.io/music-genre-taxonomy/"
+repository-code: "https://github.com/genrebranch/music-genre-taxonomy"
+url: "https://genrebranch.com/"
 abstract: "An open music genre taxonomy: genres and subgenres in a hierarchy (a directed acyclic graph) as JSON and CSV. It joins MusicBrainz, Discogs and Wikidata. Every parent link names its source, licence and evidence. Genres carry MusicBrainz and Wikidata ids and Discogs names, plus name aliases for tag matching. A versioned JSON Schema and a web viewer are included."
 keywords:
   - music genres

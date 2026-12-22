@@ -22,7 +22,7 @@ What each licence page says (read on 2026-11-15):
 
 CC0 asks for no credit. This repo gives credit anyway. If you reuse this data, use this line:
 
-> Genre data from [music-genre-taxonomy](https://github.com/UniversalSyntropy/music-genre-taxonomy) by music-genre-taxonomy contributors, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Built from MusicBrainz, Discogs and Wikidata (CC0).
+> Genre data from [music-genre-taxonomy](https://github.com/genrebranch/music-genre-taxonomy) by music-genre-taxonomy contributors, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Built from MusicBrainz, Discogs and Wikidata (CC0).
 
 ## How the tree is built
 
@@ -65,8 +65,8 @@ Everything else is computed from the three sources.
 
 ## Report a wrong link
 
-1. Open the genre in the [viewer](https://universalsyntropy.github.io/music-genre-taxonomy/) and copy its key.
-2. Open the [wrong-link form](https://github.com/UniversalSyntropy/music-genre-taxonomy/issues/new?template=wrong-link.yml).
+1. Open the genre in the [viewer](https://genrebranch.com/) and copy its key.
+2. Open the [wrong-link form](https://github.com/genrebranch/music-genre-taxonomy/issues/new?template=wrong-link.yml).
 3. Name the link, say what is wrong and give a public source.
 
 If the link comes from Wikidata, fix it in Wikidata first. The next build then takes the fix. See [CONTRIBUTING.md](../CONTRIBUTING.md).

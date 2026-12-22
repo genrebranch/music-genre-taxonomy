@@ -27,7 +27,7 @@ OUT = ROOT / "llms-full.txt"
 def build() -> str:
     parts = [
         "# Music Genre Taxonomy: full text\n\n"
-        "This file joins the documents of https://github.com/UniversalSyntropy/music-genre-taxonomy "
+        "This file joins the documents of https://github.com/genrebranch/music-genre-taxonomy "
         "in one text. Relative links point to files in that repo. The index is llms.txt.\n"
     ]
     for rel in FILES:
