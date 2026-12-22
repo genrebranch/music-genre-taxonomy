@@ -12,7 +12,9 @@ let failures = 0;
 const fail = (m) => { failures++; console.log('  FAIL ' + m); };
 const ok = (c, m) => { if (!c) fail(m); else console.log('  ok   ' + m); };
 
-const HUES = { chalk: 'rgb(244, 242, 236)', frost: 'rgb(232, 240, 247)', slate: 'rgb(25, 25, 26)', dusk: 'rgb(16, 22, 42)' };
+const HUES = { chalk: 'rgb(244, 242, 236)', frost: 'rgb(232, 240, 247)', slate: 'rgb(25, 25, 26)', dusk: 'rgb(16, 22, 42)',
+  press: 'rgb(255, 249, 236)', acid: 'rgb(17, 19, 15)', cobalt: 'rgb(16, 42, 195)', grove: 'rgb(237, 246, 235)', orchid: 'rgb(40, 25, 46)', mono: 'rgb(255, 255, 255)' };
+const INFO = ['about', 'method', 'licence', 'privacy', 'accessibility'];
 const HOSTS = { Wikipedia: 'www.wikidata.org', Wikidata: 'www.wikidata.org', MusicBrainz: 'musicbrainz.org', Discogs: 'www.discogs.com', 'Beatport search': 'www.beatport.com' };
 
 // A page that records console errors, page errors and non-local requests.
@@ -62,8 +64,35 @@ async function run(name, type) {
       const lab = () => p5.evaluate(() => document.activeElement.getAttribute('aria-label'));
       const a0 = await lab(); await p5.keyboard.press('ArrowDown'); const a1 = await lab(); await p5.keyboard.press('ArrowUp');
       ok(a1 !== a0 && (await lab()) === a0, `Arrow Down and Up move the focus in the column (${a0} > ${a1})`);
-      await p5.keyboard.press('ArrowLeft'); await p5.keyboard.press('ArrowLeft');
-      ok((await lab()).startsWith('All genres'), 'Arrow Left closes the genre, then goes to the parent');
+      const openN = () => p5.evaluate(() => d3.selectAll('#nodes g.node:not(.out)').data().filter(d => d.depth && d.children).length);
+      const o0 = await openN(); await p5.keyboard.press('ArrowLeft');
+      ok((await lab()).startsWith('All genres') && (await openN()) === o0 && o0 > 0, 'Arrow Left goes to the parent and closes no level');
+      { // Escape closes the deepest open level for each press, then clears the selection; depths come from the page
+        await p5.goto(BASE + '/?g=acid-techno'); await p5.waitForFunction(() => window.__tree && window.__tree.ready); await p5.waitForTimeout(300);
+        const st = () => p5.evaluate(() => { const o = d3.selectAll('#nodes g.node:not(.out)').data().filter(d => d.depth && d.children), s = d3.select('#nodes g.node.sel');
+          return { deep: o.length ? Math.max(...o.map(d => d.depth)) : 0, sel: s.empty() ? -1 : s.datum().depth }; });
+        const s0 = await st(); let good = s0.deep >= 3 && s0.sel === s0.deep + 1, n = 0, s1 = s0;
+        while (s1.deep > 0 && n < 12) { await p5.locator('#svg').focus().catch(() => {}); await p5.keyboard.press('Escape'); await p5.waitForTimeout(700); const s2 = await st(); good = good && s2.deep === s1.deep - 1 && s2.sel === Math.min(s1.sel, s1.deep); s1 = s2; n++; }
+        ok(good && n === s0.deep, `Escape closes one level for each press (${n} presses from level ${s0.deep}) and the selection moves up`);
+        await p5.keyboard.press('Escape'); await p5.waitForTimeout(500);
+        ok((await st()).sel === -1 && await p5.locator('#card').isHidden(), 'Escape with no open level clears the selection');
+      }
+      { // Shift+Escape closes the open genres that do not lead to the selected genre
+        await p5.goto(BASE + '/?g=acid-techno'); await p5.waitForFunction(() => window.__tree && window.__tree.ready); await p5.waitForTimeout(300);
+        const off = () => p5.evaluate(() => { const s = d3.select('#nodes g.node.sel').datum(), keep = new Set(s.ancestors().concat(s.descendants()));
+          const o = d3.selectAll('#nodes g.node:not(.out)').data().filter(d => d.depth && d.children); return { other: o.filter(d => !keep.has(d)).length, path: o.filter(d => keep.has(d)).length }; });
+        const b0 = await off(); await p5.keyboard.press('Shift+Escape'); await p5.waitForTimeout(700); const b1 = await off();
+        ok(b0.other > 0 && b1.other === 0 && b1.path === b0.path && b1.path > 0, `Shift+Escape closes the other open genres (${b0.other}) and keeps the path (${b1.path})`);
+      }
+      { // a click on an empty area clears the selection; a click on a genre does not
+        await p5.goto(BASE + '/?g=techno'); await p5.waitForFunction(() => window.__tree && window.__tree.ready); await p5.waitForTimeout(900);
+        const had = await p5.locator('#nodes g.node.sel').count();
+        const pt = await p5.evaluate(() => { const r = document.querySelector('#svg').getBoundingClientRect();   // a point where the tree area itself is on top
+          for (let y = r.top + 20; y < r.bottom - 20; y += 24) for (let x = r.left + 12; x < r.right - 12; x += 24) if (document.elementFromPoint(x, y).id === 'svg') return [x, y];
+          return null; });
+        await p5.mouse.click(pt[0], pt[1]); await p5.waitForTimeout(500);
+        ok(had === 1 && (await p5.locator('#nodes g.node.sel').count()) === 0 && await p5.locator('#card').isHidden(), 'a click on an empty area clears the selection');
+      }
       await p5.close();
     }
 
@@ -320,7 +349,39 @@ async function run(name, type) {
     // sitemap
     const sm = await (await fetch(BASE + '/sitemap.xml')).text();
     const n = (sm.match(/<loc>/g) || []).length;
-    ok(n === GENRES + 2, `sitemap.xml holds ${n} URLs: one per genre, the home page and the A to Z page`);
+    ok(n === GENRES + 2 + INFO.length, `sitemap.xml holds ${n} URLs: one per genre, the home page, the A to Z page and ${INFO.length} information pages`);
+    ok(INFO.every((i) => sm.includes(`<loc>https://genrebranch.com/${i}.html</loc>`)), 'sitemap.xml lists each information page');
+
+    { // information pages: one h1, shared nav, no external request, stored theme
+      const bg = (pg) => pg.evaluate(() => getComputedStyle(document.body).backgroundColor);
+      for (const i of INFO.concat(['404'])) {
+        const r = await page.goto(BASE + `/${i}.html`);
+        const info = await page.evaluate(() => ({ h1: document.querySelectorAll('h1').length,
+          cur: document.querySelectorAll('nav[aria-label="Main"] a[aria-current="page"]').length, links: document.querySelectorAll('nav[aria-label="Main"] a').length,
+          skip: !!document.querySelector('a.skip[href="#main"]') && !!document.querySelector('main#main'), brand: document.querySelector('.site').innerText.startsWith('Genre Branch'),
+          noindex: !!document.querySelector('meta[name="robots"][content="noindex"]') }));
+        ok(r.status() === 200 && info.h1 === 1 && info.links === 7 && info.skip && info.brand, `${i}.html: 200, one h1, 7 nav links, skip link, brand`);
+        ok(i === '404' ? info.cur === 0 && info.noindex : info.cur === 1 && !info.noindex, `${i}.html: aria-current ${i === '404' ? 'absent, noindex' : 'on the current page'}`);
+      }
+      await page.goto(BASE + '/licence.html');
+      ok((await page.locator('main').innerText()).includes('© 2026 Genre Branch contributors'), 'licence page holds the copyright line');
+      // the Theme menu holds the ten themes; the same stored choice gives the same background on every page type
+      await page.goto(BASE + '/'); await ready(page);
+      const vals = await page.$$eval('#hue option', (o) => o.map((x) => x.value).filter(Boolean));
+      ok(JSON.stringify(vals) === JSON.stringify(Object.keys(HUES)), `Theme menu lists ${vals.length} themes: ${vals.join(' ')}`);
+      for (const h of ['dusk', 'cobalt']) {
+        await page.evaluate((v) => localStorage.setItem('hue', v), h);
+        await page.goto(BASE + '/'); await ready(page);
+        const vb = await bg(page);
+        const seen = [];
+        for (const u of ['/genre/techno.html', '/genre/', '/about.html']) { await page.goto(BASE + u); seen.push(await bg(page)); }
+        ok(vb === HUES[h] && seen.every((x) => x === vb), `stored theme ${h}: viewer and generated pages share ${vb}`);
+      }
+      await page.evaluate(() => localStorage.setItem('fs', '17'));
+      await page.goto(BASE + '/about.html');
+      ok((await page.evaluate(() => parseFloat(getComputedStyle(document.body).fontSize))) > 20, 'stored text size Largest enlarges a generated page');
+      await page.evaluate(() => { localStorage.removeItem('hue'); localStorage.removeItem('fs'); });
+    }
 
     // data failure message (its own errors are expected)
     const bad = await ctx.newPage();
@@ -359,6 +420,27 @@ async function run(name, type) {
     ok(await noOverflow(), 'mobile: no horizontal overflow with the card open');
     await mctx.close();
 
+    { // search from a deep genre to a far branch: the journey shows the root, then goes down; depths come from the page
+      const jp = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+      await jp.goto(BASE + '/?g=acid-techno'); await jp.waitForFunction(() => window.__tree && window.__tree.ready);
+      const from = await jp.evaluate(() => d3.select('#nodes g.node.sel').datum().depth);
+      await jp.fill('#q', 'k-pop'); const t0 = Date.now(); await jp.locator('#hits button').first().click();
+      const st = await jp.evaluate(() => ({ on: window.travelling, sel: document.querySelectorAll('#nodes g.node.sel').length, step: window.SEARCH_STEP_MS, max: window.SEARCH_UP_MAX }));
+      await jp.waitForFunction(() => !window.travelling, null, { timeout: 60000 });
+      const took = Date.now() - t0, to = await jp.evaluate(() => d3.select('#nodes g.node.sel').datum().depth);
+      ok(from > st.max + 1 && st.on && st.sel === 0, `a search far up the tree starts at the root (from level ${from}, no genre selected at the start)`);
+      ok(Math.abs(took - (to + 1) * st.step) < 900, `the journey from the root takes one step for the root and one for each of ${to} levels (${took} ms)`);
+      await jp.close();
+    }
+    { // the tagline under the name is as wide as the name, in the viewer and in a generated page
+      const tp = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+      for (const path of ['/', '/about.html']) {
+        await tp.goto(BASE + path); await tp.waitForTimeout(200);
+        const w = await tp.evaluate(() => ({ n: document.querySelector('.nm').getBoundingClientRect().width, t: document.querySelector('.tag').getBoundingClientRect().width }));
+        ok(w.n > 20 && Math.abs(w.n - w.t) < 1.5, `${path}: the tagline is as wide as the name (${w.n.toFixed(1)} and ${w.t.toFixed(1)} px)`);
+      }
+      await tp.close();
+    }
     { // the icon files: each link in the viewer and in a genre page gives a file
       const ip = await browser.newPage();
       for (const path of ['/', '/genre/techno.html']) {
@@ -366,7 +448,7 @@ async function run(name, type) {
         const hrefs = await ip.evaluate(() => [...document.querySelectorAll('link[rel~="icon"], link[rel="apple-touch-icon"]')].map(l => l.href));
         const bad = [];
         for (const h of hrefs) { const r = await ip.request.get(h); if (r.status() !== 200) bad.push(h); }
-        ok(hrefs.length === 3 && bad.length === 0, `${path} has 3 icon links and each gives a file${bad.length ? ': ' + bad.join(' ') : ''}`);
+        ok(hrefs.length === 4 && bad.length === 0, `${path} has 4 icon links and each gives a file${bad.length ? ': ' + bad.join(' ') : ''}`);
       }
       await ip.close();
     }

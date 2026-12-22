@@ -33,10 +33,11 @@ The tree is one tab stop. Press Tab to reach it, then use these keys.
 | --- | --- |
 | Arrow Up, Arrow Down | Go to the genre above or below in the same column |
 | Arrow Right | Open the genre. If it is open, go to its first sub-genre |
-| Arrow Left | Close the genre. If it is closed, go to its parent |
+| Arrow Left | Go to the parent. The open levels stay open |
 | Home, End | Go to the first or last genre in the column |
 | Enter or Space | Select the genre and show its detail card |
-| Escape | Close the Options panel or the search list |
+| Escape | Close the Options panel or the search list. In the tree, close the deepest open level. Each press closes one more level. With no open level, clear the selection |
+| Shift+Escape | Close each open genre that does not lead to the selected genre |
 
 ## Reading the tree
 
@@ -70,13 +71,20 @@ The Beatport link is a search for the genre name. The viewer does not know if Be
 | Light theme: Frost (cool blue) | Pale blue |
 | Dark theme: Slate (grey) | Dark grey |
 | Dark theme: Dusk (navy) | Dark navy |
+| Light theme: Press (paper and red) | Cream paper, red accent |
+| Dark theme: Acid (lime) | Near black, lime accent |
+| Dark theme: Cobalt (deep blue) | Deep blue, white text |
+| Light theme: Grove (green) | Pale green |
+| Dark theme: Orchid (plum) | Dark plum, pink accent |
+| Light theme: Mono (black and white) | White, black text |
 
-The viewer remembers your choice in the local storage of your browser.
+The viewer remembers your choice in the local storage of your browser. The genre pages, the A to Z page and the information pages read the same stored theme and text size. The colour values live in `site/index.html`. The build copies them into `site.css`.
 
 ## Deep links and genre pages
 
 - **Deep link:** add `?g=<key>` to the viewer address. The viewer opens that genre. Example: `?g=acid-house`.
 - **Genre page:** each genre has one static page at `genre/<key>.html`. These pages give search engines one address per genre.
+- **Information pages:** `about.html`, `method.html`, `licence.html`, `privacy.html` and `accessibility.html`. The viewer footer and the menu on every generated page link to them.
 
 ## Privacy
 

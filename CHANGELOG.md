@@ -4,9 +4,22 @@ All notable changes to the data, schema, documents and tools. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- **Information pages:** the site has About, Method, Licence, Privacy and Accessibility pages. The build writes them from the data, so each count is current. They are in `sitemap.xml`.
+- **Six themes:** Press, Acid, Cobalt, Grove, Orchid and Mono join the Theme menu of the viewer.
+- **Tests:** the browser test checks the new pages, the shared menu, the ten themes and the stored theme on a genre page and an information page.
+
 ### Changed
 
-- **Search journey:** a search result no longer jumps to the genre. The view zooms out, the focus goes up to the shared parent and down to the found genre, and each level takes 1.2 seconds. Then the view zooms in and opens three levels below the genre. A new selection stops the journey. Reduced-motion users and the point cloud get one direct move.
+- **Shared look:** all generated pages (genre pages, A to Z, 404 and the new pages) share one header with the Genre Branch mark, a menu, a skip link and one footer. They apply the theme and text size that the visitor chose in the viewer. The theme colours have one home, `site/index.html`; the build copies them into `site.css`.
+- **Name:** generated pages and `og:site_name` say "Genre Branch". The viewer footer links to the new pages.
+
+- **Search journey:** a search result no longer jumps to the genre. The view zooms out, the focus goes up to the shared parent and down to the found genre, and each level takes 1.2 seconds. Then the view zooms in and opens three levels below the genre. When the shared parent is more than two levels up, the view shows the top of the tree and the journey goes down from there. A new selection stops the journey. Reduced-motion users and the point cloud get one direct move.
+- **Escape key:** in the tree, each press closes the deepest open level. A selection below that level moves up. With no open level, Escape clears the selection.
+- **Shift+Escape:** closes each open genre that does not lead to the selected genre.
+- **Arrow Left:** the key goes to the parent and no longer closes a level.
+- **Empty area:** a click on an empty part of the tree or the cloud clears the selection.
 - **Selected genre position:** on a wide screen the selected genre sits at one third of the width from the left, so the detail card does not cover its sub-genres.
 - **Path colour:** the lines from the top of the tree to the selected genre use the highlight colour.
 - **Logo:** the header shows the new Genre Branch mark, an open branch with one coloured node. The site has icon files for browser tabs and home screens.

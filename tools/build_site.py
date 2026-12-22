@@ -3,13 +3,15 @@
 
 Usage: python tools/build_site.py [--out DIR]
 Copies site/, data/ and schema/. Writes one page per genre, the A to Z index,
-sitemap.xml, robots.txt, 404.html and .nojekyll. Stdlib only. Output is
+five information pages, site.css, sitemap.xml, robots.txt, 404.html and .nojekyll.
+The theme colours come from site/index.html (one home); site.css copies them at build time. Stdlib only. Output is
 deterministic: same input, same bytes.
 """
 from __future__ import annotations
 
 import argparse
 import json
+import re
 import shutil
 import sys
 import unicodedata
@@ -22,20 +24,28 @@ ROOT = Path(__file__).resolve().parent.parent
 BASE = "https://genrebranch.com/"
 REPO = "https://github.com/genrebranch/music-genre-taxonomy"
 NOT_AFFILIATED = "Not affiliated with Discogs, MetaBrainz, MusicBrainz or the Wikimedia Foundation."
-SITE_NAME = "Music Genre Taxonomy"
+SITE_NAME = "Genre Branch"
+TAGLINE = "Music Genre Taxonomy"
 SRC_NAMES = {"discogs": "Discogs", "musicbrainz": "MusicBrainz", "wikidata": "Wikidata", "hand": "Hand-added"}
 
 CSS = """\
-:root{--bg:#f4f2ec;--panel:#e9e6de;--line:#d6d2c8;--text:#161616;--muted:#5f5c56;--ink:#b43a08;color-scheme:light}
-@media (prefers-color-scheme:dark){:root{--bg:#19191a;--panel:#222224;--line:#303033;--text:#ebeae6;--muted:#908d86;--ink:#ff5a1f;color-scheme:dark}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+body{margin:0;background:var(--bg);color:var(--text);font:calc(var(--fs,13px)*16/13)/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
 a{color:var(--ink)}
 :focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 header,main,footer{max-width:46rem;margin:0 auto;padding:0 16px}
-header{padding-top:16px;padding-bottom:8px}
-.site{font-weight:650;text-decoration:none;color:var(--text)}
-nav.crumbs{color:var(--muted);font-size:14px;margin:8px 0 0}
+header{padding-top:12px;padding-bottom:8px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px}
+.site{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-weight:700;text-decoration:none;color:var(--text)}
+.site .mark{width:30px;height:30px;flex:none;color:var(--text)}
+.site>span{display:block;line-height:1.15}
+.site small{display:block;width:max-content;font-weight:400;color:var(--muted);font-size:.6em}   /* start value; the script fits it to the name width */
+nav.main ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:0 4px}
+nav.main a{display:inline-flex;align-items:center;min-height:44px;padding:0 8px;color:var(--text);text-decoration:none;border-bottom:2px solid transparent}
+nav.main a:hover{border-bottom-color:var(--line)}
+nav.main a[aria-current]{border-bottom-color:var(--ink);font-weight:650}
+.skip{position:absolute;left:8px;top:-60px;z-index:10;background:var(--panel);color:var(--text);padding:10px 14px;border:1px solid var(--ink);border-radius:6px}
+.skip:focus{top:8px}
+nav.crumbs{color:var(--muted);font-size:14px;margin:4px 0 0}
 nav.crumbs ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:2px 6px}
 nav.crumbs li+li::before{content:"/";margin-right:6px;color:var(--muted)}
 h1{font-size:2rem;line-height:1.2;margin:16px 0 4px;overflow-wrap:anywhere}
@@ -55,9 +65,13 @@ ul.ev li{margin:2px 0;overflow-wrap:anywhere}
 .az a{display:inline-block;min-width:44px;min-height:44px;line-height:42px;text-align:center;border:1px solid var(--line);border-radius:6px;text-decoration:none}
 footer{margin-top:40px;padding-top:16px;padding-bottom:32px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
 footer p{margin:4px 0}
+footer a{display:inline-block;padding:10px 4px}
+main p,main li{max-width:40rem}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 """
 
+# Sets the tagline font size so the tagline is as wide as the name. The viewer has the same script.
+TAG_FIT = "(function(){function fit(){var n=document.querySelector('.nm'),s=document.querySelector('.tag');if(!n||!s)return;s.style.fontSize='';var a=n.getBoundingClientRect().width,b=s.getBoundingClientRect().width;if(a>20&&b>20)s.style.fontSize=(parseFloat(getComputedStyle(s).fontSize)*a/b).toFixed(2)+'px';}fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);addEventListener('resize',fit);})();"
 ROBOTS = "User-agent: *\nAllow: /\n\nSitemap: " + BASE + "sitemap.xml\n"
 
 
@@ -103,14 +117,52 @@ def cut(s: str, n: int) -> str:
     return s + "…"
 
 
-def head(title: str, desc: str, canon: str, extra: str = "", css: str = "genre.css") -> str:
+def theme_css(index_src: str) -> str:
+    """Colour sets of the viewer: the one home is site/index.html."""
+    m = re.search(r"/\* Colour sets.*?(?=\n\*\{box-sizing)", index_src, re.S)
+    if not m or 'data-hue="' not in m.group(0):
+        sys.exit("error: theme CSS block not found in site/index.html")
+    return m.group(0) + "\n"
+
+
+def look_script(css: str) -> str:
+    """Apply the viewer's stored theme and text size before first paint. Same keys as the viewer: hue, fs."""
+    hues = re.findall(r'data-hue="(\w+)"\]\{', css)
+    return ("<script>try{var d=document.documentElement,h=localStorage.getItem('hue'),f=+localStorage.getItem('fs');"
+            f"if({json.dumps(hues)}.indexOf(h)>=0)d.setAttribute('data-hue',h);"
+            "if(f===13||f===15||f===17)d.style.setProperty('--fs',f+'px')}catch(e){}</script>\n")
+
+
+LOOK = ""   # set in main() from the theme CSS
+
+MARK = ('<svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><path d="M0 50H100M29 46C50 39 51 15 85 15H100'
+        'M29 54C50 61 51 85 85 85H100" stroke="currentColor" stroke-width="7.5" fill="none"/>'
+        '<circle cx="28" cy="50" r="15" fill="var(--accent)"/></svg>')
+
+
+def top(rel: str, cur: str) -> str:
+    """Skip link, brand and main nav. cur: id of the page; 'az-sub' marks a genre page (section, not page)."""
+    items = [("tree", "Tree", rel or "./"), ("az", "A to Z", rel + "genre/"), ("about", "About", rel + "about.html"),
+             ("method", "Method", rel + "method.html"), ("licence", "Licence", rel + "licence.html"),
+             ("privacy", "Privacy", rel + "privacy.html"), ("accessibility", "Accessibility", rel + "accessibility.html")]
+    li = []
+    for i, label, href in items:
+        a = ' aria-current="page"' if i == cur else ' aria-current="true"' if (i, cur) == ("az", "az-sub") else ""
+        li.append(f'<li><a href="{href}"{a}>{label}</a></li>')
+    return ('<a class="skip" href="#main">Skip to main content</a>\n<header>\n'
+            f'<a class="site" href="{rel or "./"}">{MARK}<span><span class="nm">{SITE_NAME}</span> <small class="tag">{TAGLINE}</small></span></a>\n'
+            f'<script>{TAG_FIT}</script>\n'
+            '<nav class="main" aria-label="Main"><ul>' + "".join(li) + "</ul></nav>\n</header>\n")
+
+
+def head(title: str, desc: str, canon: str, extra: str = "", css: str = "../site.css", noindex: bool = False) -> str:
     return (
         "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n"
         "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n"
         f"<title>{escape(title)}</title>\n"
         f"<meta name=\"description\" content=\"{escape(desc, quote=True)}\">\n"
-        f"<link rel=\"canonical\" href=\"{escape(canon, quote=True)}\">\n"
-        "<meta name=\"theme-color\" content=\"#f4f2ec\" media=\"(prefers-color-scheme: light)\">\n"
+        + ("<meta name=\"robots\" content=\"noindex\">\n" if noindex else f"<link rel=\"canonical\" href=\"{escape(canon, quote=True)}\">\n")
+        + "<meta name=\"theme-color\" content=\"#f4f2ec\" media=\"(prefers-color-scheme: light)\">\n"
         "<meta name=\"theme-color\" content=\"#19191a\" media=\"(prefers-color-scheme: dark)\">\n"
         f"<meta property=\"og:type\" content=\"website\">\n<meta property=\"og:site_name\" content=\"{SITE_NAME}\">\n"
         f"<meta property=\"og:title\" content=\"{escape(title, quote=True)}\">\n"
@@ -121,22 +173,152 @@ def head(title: str, desc: str, canon: str, extra: str = "", css: str = "genre.c
         f"<meta name=\"twitter:title\" content=\"{escape(title, quote=True)}\">\n"
         f"<meta name=\"twitter:description\" content=\"{escape(desc, quote=True)}\">\n"
         f"<meta name=\"twitter:image\" content=\"{BASE}og.png\">\n"
+        "<link rel=\"icon\" href=\"/favicon.ico\" sizes=\"32x32\">\n"
         "<link rel=\"icon\" href=\"/favicon.svg\" type=\"image/svg+xml\">\n"
         "<link rel=\"icon\" href=\"/favicon-32.png\" sizes=\"32x32\" type=\"image/png\">\n"
         "<link rel=\"apple-touch-icon\" href=\"/apple-touch-icon.png\">\n"
-        f"<link rel=\"stylesheet\" href=\"{css}\">\n{extra}</head>\n"
+        f"{LOOK}<link rel=\"stylesheet\" href=\"{css}\">\n{extra}</head>\n"
     )
 
 
-def foot(rel_root: str) -> str:
+def foot(rel: str) -> str:
     return (
         "<footer>\n"
-        f"<p><a href=\"{rel_root}\">Tree viewer</a> · <a href=\"{rel_root}genre/\">All genres A to Z</a> · "
-        f"<a href=\"{REPO}\">GitHub repository</a> · <a href=\"{rel_root}data/taxonomy.json\">Data file (JSON)</a></p>\n"
-        "<p>Licence: <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>. "
-        "Parent links come from Wikidata and Discogs, names from Discogs, MusicBrainz and Wikidata.</p>\n"
-        f"<p>{NOT_AFFILIATED}</p>\n</footer>\n"
+        f"<p>{NOT_AFFILIATED}</p>\n"
+        f"<p><a href=\"{REPO}\">GitHub repository</a> · <a href=\"{rel}data/taxonomy.json\">Data file (JSON)</a> · "
+        f"<a href=\"{rel}licence.html\">Licence</a></p>\n</footer>\n"
     )
+
+
+def page(title: str, desc: str, canon: str, cur: str, rel: str, h1: str, body: str, css: str, noindex: bool = False) -> str:
+    return (head(title, desc, canon, css=css, noindex=noindex) + "<body>\n" + top(rel, cur)
+            + f"<main id=\"main\">\n<h1>{h1}</h1>\n{body}</main>\n{foot(rel)}</body>\n</html>\n")
+
+
+def info_pages(doc: dict, nodes: dict, parents, kids) -> dict:
+    """The five information pages: id -> (title, description, h1, body). Every count comes from the data."""
+    f = lambda n: f"{n:,}"
+    nn, nl = len(nodes), len(doc["links"])
+    conf = {c: sum(1 for l in doc["links"] if l["confidence"] == c) for c in ("high", "medium", "low")}
+    hand = sum(1 for l in doc["links"] if l["source"] == "hand")
+    iso = sum(1 for k in nodes if not parents.get(k) and not kids.get(k))
+    tag = sum(1 for n in nodes.values() if n["tag_level"])
+    a = lambda href, t: f'<a href="{href}">{t}</a>'
+    sug = REPO + "/issues/new?template=suggest-link.yml"
+    P = {}
+    P["about"] = ("About", f"What Genre Branch is: an open map of {f(nn)} music genres with sourced parent links.", "About Genre Branch", f"""\
+<p>Genre Branch is an open map of {f(nn)} music genres and subgenres. It holds {f(nl)} parent links. Each link names its source. A genre can have more than one parent.</p>
+<h2>Who it is for</h2>
+<ul class="plain">
+<li><strong>People who tag music:</strong> find a genre name and see the genres above and below it. {f(tag)} genres are marked as tag level.</li>
+<li><strong>Developers:</strong> take the data as JSON or CSV. A JSON Schema describes the file.</li>
+<li><strong>LLM tools:</strong> {a(REPO + "/blob/main/llms.txt", "llms.txt")} and {a(REPO + "/blob/main/llms-full.txt", "llms-full.txt")} give a model the whole project.</li>
+</ul>
+<h2>What you can do</h2>
+<ul class="plain">
+<li>{a("./", "Explore the tree")} in the viewer.</li>
+<li>Open a genre page from the {a("genre/", "A to Z list")}.</li>
+<li>Download the {a("data/taxonomy.json", "data file (JSON)")} and the {a("schema/taxonomy.schema.json", "schema")}.</li>
+<li>{a(sug, "Suggest a link")}. You need a GitHub account.</li>
+</ul>
+<h2>Open source</h2>
+<p>The data, the code and the history are in the {a(REPO, "GitHub repository")}. Read the {a("method.html", "method")} to see where the links come from.</p>
+""")
+    P["method"] = ("Method", "Where the genres and parent links come from, what sourced and confidence mean, and the known limits.", "Method", f"""\
+<h2>Where the data comes from</h2>
+<ul class="plain">
+<li><strong>Names:</strong> genres from MusicBrainz, genres and styles from Discogs. A genre in both lists is one node.</li>
+<li><strong>Links:</strong> Wikidata "subclass of", MusicBrainz "subgenre of", and Discogs co-occurrence on releases.</li>
+<li><strong>Hand-added links:</strong> {f(hand)} links. Each one names the page that states the link.</li>
+</ul>
+<h2>Sourced and derived</h2>
+<ul class="plain">
+<li><strong>Sourced:</strong> the source states the link.</li>
+<li><strong>Derived:</strong> this project computed the link from source data.</li>
+</ul>
+<h2>Confidence</h2>
+<ul class="plain">
+<li><strong>High ({f(conf["high"])}):</strong> a source states the link.</li>
+<li><strong>Medium ({f(conf["medium"])}):</strong> a chain of two Wikidata statements.</li>
+<li><strong>Low ({f(conf["low"])}):</strong> a statistic from Discogs. Co-occurrence does not state a hierarchy.</li>
+</ul>
+<h2>Evidence</h2>
+<p>Each suggestion needs a public source that states the link. An answer from an AI tool is not a source.</p>
+<h2>Known limits</h2>
+<ul class="plain">
+<li>{f(iso)} genres have no parent and no child.</li>
+<li>Wikidata contains errors. This project passes them on.</li>
+<li>Genre classification is a matter of opinion.</li>
+</ul>
+<p>Details: {a(REPO + "/blob/main/docs/sources.md", "Sources")} and {a(REPO + "/blob/main/docs/data-guide.md", "Data guide")}.</p>
+""")
+    P["licence"] = ("Licence", "Licence of the Genre Branch data and code, how to give credit, and the licences of the source data.", "Licence", f"""\
+<p>© 2026 Genre Branch contributors</p>
+<ul class="plain">
+<li><strong>Data, schema and documents:</strong> {a("https://creativecommons.org/licenses/by/4.0/", "CC BY 4.0")}.</li>
+<li><strong>Code:</strong> MIT.</li>
+</ul>
+<p>You may share links, screenshots and short extracts of this site with credit.</p>
+<h2>How to give credit</h2>
+<p>Use this line:</p>
+<blockquote><p>Genre data from {a(REPO, "Genre Branch")}, licensed {a("https://creativecommons.org/licenses/by/4.0/", "CC BY 4.0")}. Built from MusicBrainz, Discogs and Wikidata (CC0).</p></blockquote>
+<h2>Source data</h2>
+<ul class="plain">
+<li><strong>MusicBrainz:</strong> genre data is CC0. See the {a("https://musicbrainz.org/doc/About/Data_License", "MusicBrainz data licence")}. This project does not use tags or votes.</li>
+<li><strong>Discogs:</strong> data dumps are CC0. See {a("https://data.discogs.com/", "Discogs data dumps")}.</li>
+<li><strong>Wikidata:</strong> structured data is CC0. See {a("https://www.wikidata.org/wiki/Wikidata:Licensing", "Wikidata licensing")}.</li>
+</ul>
+<p>CC0 asks for no credit. This project gives credit anyway. Details: {a(REPO + "/blob/main/docs/sources.md", "Sources")}.</p>
+""")
+    P["privacy"] = ("Privacy", "Genre Branch uses no analytics, no tracker and no cookies. The look options stay in your browser.", "Privacy", f"""\
+<ul class="plain">
+<li>No analytics.</li>
+<li>No tracker.</li>
+<li>No cookies.</li>
+<li>No account.</li>
+</ul>
+<h2>What your browser stores</h2>
+<p>The viewer stores your choices in your browser, on your device only. It never sends them anywhere.</p>
+<ul class="plain">
+<li><strong>Theme</strong> and <strong>text size</strong>, so every page uses your look.</li>
+<li><strong>Order</strong> of the genres in the tree.</li>
+<li><strong>Key open or closed</strong> and <strong>first-use tip closed</strong>.</li>
+</ul>
+<p>Clear the site data in your browser to remove them.</p>
+<h2>Requests to other sites</h2>
+<p>The viewer loads no file from another site. A test checks this. A link to another site loads only when you open it.</p>
+<h2>Hosting</h2>
+<p>GitHub Pages hosts this site. GitHub can log technical data, such as your IP address. Read the {a("https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement", "GitHub privacy statement")}.</p>
+<h2>Suggest a link</h2>
+<p>The "Suggest a link" route opens a public GitHub issue. Everyone can read it. Write no personal data in it.</p>
+""")
+    P["accessibility"] = ("Accessibility", "What works and what is not checked for keyboard, touch and screen reader use on Genre Branch.", "Accessibility", f"""\
+<p>This is an honest statement, not a claim of conformance.</p>
+<h2>What the tests check</h2>
+<p>An automated browser test ({a(REPO + "/blob/main/tests/viewer.smoke.mjs", "tests/viewer.smoke.mjs")}) checks these:</p>
+<ul class="plain">
+<li>The tree is one tab stop. The arrow keys move through it.</li>
+<li>You can reach the search results with the keyboard.</li>
+<li>On a phone, buttons and links are at least 44 px high.</li>
+<li>Pages load without script errors.</li>
+</ul>
+<h2>What works but has no test</h2>
+<ul class="plain">
+<li>The theme menu has light and dark themes. You can match your device.</li>
+<li>The text size option has three sizes.</li>
+<li>The viewer code reads the reduced-motion setting of your device.</li>
+</ul>
+<h2>What is not checked</h2>
+<ul class="plain">
+<li>No screen reader test was done.</li>
+<li>No formal WCAG audit was done.</li>
+<li>The tree is dense. It is hard to use with a screen reader or a small screen.</li>
+</ul>
+<p>The {a("genre/", "A to Z list")} and the genre pages use plain HTML. They are an alternative to the tree.</p>
+<h2>Report a problem</h2>
+<p>{a(REPO + "/issues/new/choose", "Open a GitHub issue")} and say what you could not do. More options will come later.</p>
+""")
+    return P
 
 
 def main() -> int:
@@ -209,7 +391,11 @@ def main() -> int:
     copytree(ROOT / "schema", out / "schema")
     (out / ".nojekyll").write_text("", encoding="utf-8")
     (out / "robots.txt").write_text(ROBOTS, encoding="utf-8")
-    (out / "genre" / "genre.css").write_text(CSS, encoding="utf-8")
+    global LOOK
+    tcss = theme_css(index_src)
+    LOOK = look_script(tcss)
+    sitecss = tcss + CSS
+    (out / "site.css").write_text(sitecss, encoding="utf-8")
 
     n_tag = sum(1 for n in nodes.values() if n["tag_level"])
     ordered = sorted(nodes.values(), key=lambda n: (fold(n["name"]), n["key"]))
@@ -249,11 +435,11 @@ def main() -> int:
         extra = (f"<script type=\"application/ld+json\">\n{jld(term)}\n</script>\n"
                  f"<script type=\"application/ld+json\">\n{jld(crumbs)}\n</script>\n")
 
-        h = [head(title, desc, canon, extra), "<body>\n<header>\n<a class=\"site\" href=\"../\">", escape(SITE_NAME), "</a>\n",
+        h = [head(title, desc, canon, extra), "<body>\n", top("../", "az-sub"), "<main id=\"main\">\n",
              "<nav class=\"crumbs\" aria-label=\"Breadcrumb\"><ol>\n<li><a href=\"../\">Home</a></li>\n"]
         for k in path[:-1]:
             h.append(f"<li><a href=\"{url_key(k)}.html\">{escape(nodes[k]['name'])}</a></li>\n")
-        h.append(f"<li aria-current=\"page\">{escape(name)}</li>\n</ol></nav>\n</header>\n<main>\n")
+        h.append(f"<li aria-current=\"page\">{escape(name)}</li>\n</ol></nav>\n")
         h.append(f"<h1>{escape(name)}</h1>\n<div class=\"key\">{escape(key)}</div>\n")
 
         h.append("<h2>Parent genres</h2>\n")
@@ -309,7 +495,7 @@ def main() -> int:
     letters = sorted(groups, key=lambda c: (c == "#", c))
     idx_desc = f"All {len(nodes):,} music genres and subgenres in the Music Genre Taxonomy, from A to Z. {n_tag} are tag-level genres."
     h = [head(f"All {len(nodes):,} music genres A to Z | {SITE_NAME}", idx_desc, BASE + "genre/"),
-         "<body>\n<header>\n<a class=\"site\" href=\"../\">", escape(SITE_NAME), "</a>\n</header>\n<main>\n",
+         "<body>\n", top("../", "az"), "<main id=\"main\">\n",
          f"<h1>All {len(nodes):,} music genres, A to Z</h1>\n<p>Tag-level genres are marked <span class=\"pill\">tag</span>. "
          "Open a genre for its parents, subgenres and links, or use the <a href=\"../\">tree viewer</a>.</p>\n",
          "<ul class=\"az\">" + "".join(f"<li><a href=\"#l-{'0' if c == '#' else c}\">{escape(c)}</a></li>" for c in letters) + "</ul>\n"]
@@ -322,19 +508,17 @@ def main() -> int:
     h.append(f"</main>\n{foot('../')}</body>\n</html>\n")
     (out / "genre" / "index.html").write_text("".join(h), encoding="utf-8")
 
-    # ---- 404 ----
-    css_inline = CSS.replace("</", "<\\/")
-    nf = ("<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n"
-          "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n"
-          f"<title>Page not found | {SITE_NAME}</title>\n<meta name=\"robots\" content=\"noindex\">\n"
-          f"<style>\n{css_inline}</style>\n</head>\n<body>\n<header><a class=\"site\" href=\"{BASE}\">{SITE_NAME}</a></header>\n<main>\n"
-          f"<h1>Page not found</h1>\n<p>This page does not exist. Try the <a href=\"{BASE}\">tree viewer</a> "
-          f"or the <a href=\"{BASE}genre/\">A to Z list of genres</a>.</p>\n</main>\n"
-          f"<footer><p>{NOT_AFFILIATED}</p></footer>\n</body>\n</html>\n")
-    (out / "404.html").write_text(nf, encoding="utf-8")
+    # ---- information pages ----
+    for pid, (t, d, h1, body) in info_pages(doc, nodes, parents, kids).items():
+        (out / f"{pid}.html").write_text(page(f"{t} | {SITE_NAME}", d, BASE + f"{pid}.html", pid, "", h1, body, "site.css"), encoding="utf-8")
 
+    # ---- 404 (any depth: absolute paths) ----
+    nf = page(f"Page not found | {SITE_NAME}", "This page does not exist.", BASE + "404.html", "", "/", "Page not found",
+              f"<p>This page does not exist. Try the <a href=\"/\">tree viewer</a> or the <a href=\"/genre/\">A to Z list of genres</a>.</p>\n",
+              "/site.css", noindex=True)
+    (out / "404.html").write_text(nf, encoding="utf-8")
     # ---- sitemap ----
-    urls = [BASE, BASE + "genre/"] + [page_url(n["key"]) for n in ordered]
+    urls = [BASE, BASE + "genre/"] + [BASE + p + ".html" for p in ("about", "method", "licence", "privacy", "accessibility")] + [page_url(n["key"]) for n in ordered]
     (out / "sitemap.xml").write_text(
         "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n"
         + "".join(f"<url><loc>{escape(u)}</loc></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
