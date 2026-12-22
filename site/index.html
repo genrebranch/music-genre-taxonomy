@@ -363,7 +363,7 @@ var SRC = {discogs:'Discogs', musicbrainz:'MusicBrainz', wikidata:'Wikidata', ha
 function rank(p){ return p.source === 'wikidata' && p.basis === 'sourced' ? 0 : p.source === 'musicbrainz' ? 1 : p.source === 'wikidata' ? 2 : 3; }
 var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 var pace = 1;   /* time scale of one change; a search journey sets it so one level takes SEARCH_STEP_MS */
-var SEARCH_STEP_MS = 1500;   /* time for each level the focus travels, up or down */
+var SEARCH_STEP_MS = 1200;   /* time for each level the focus travels, up or down */
 var SEARCH_FAR = 0.55;   /* zoom factor while the focus travels: zoom out first, zoom in at the found genre */
 var far = 1;
 var travelling = false, trip = 0;   /* a search journey runs; its number. A new selection stops it */
