@@ -17,6 +17,7 @@ All notable changes to the data, schema, documents and tools. The format follows
 
 ### Changed
 
+- **Point cloud names:** the name of each top genre runs along the top of its circle and fits on it. A name shows only when it is large enough to read. The circle lines are as thin as the tree lines. The Fit view centres on the circles.
 - **Escape at the top level:** when Escape closes the last open level, the view zooms to show all genres.
 - **Label:** the viewer and the pages say "Main genre" where they said "Tag level". A main genre is a good value for a file's genre tag. The data field `tag_level` keeps its name.
 - **Shared look:** all generated pages (genre pages, A to Z, 404 and the new pages) share one header with the Genre Branch mark, a menu, a skip link and one footer. They apply the theme and text size that the visitor chose in the viewer. The theme colours have one home, `site/index.html`; the build copies them into `site.css`.

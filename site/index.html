@@ -161,13 +161,16 @@ button,select{cursor:pointer}
 .node.sel text,.node:focus-visible text{fill:var(--ink);font-weight:700;font-size:calc(var(--fs,13px) + 1px)}
 .node.sel circle.m,.node:focus-visible circle.m{stroke:var(--ink)}
 /* Point cloud view: packed circles, no simulation. One dot = one genre; an outline = a genre with sub-genres; a family = one top genre. */
-#cloud circle.grp{fill:none;stroke:var(--line);stroke-width:1;vector-effect:non-scaling-stroke}
-#cloud circle.grp.d1{stroke:var(--muted);stroke-width:1.5;fill:var(--panel);fill-opacity:.4}
+/* Circle lines are as thin as the tree lines. */
+#cloud circle.grp{fill:none;stroke:var(--line);stroke-width:.8;vector-effect:non-scaling-stroke}
+#cloud circle.grp.d1{stroke:var(--muted);stroke-width:.8;fill:var(--panel);fill-opacity:.4}
 #cloud circle.dot{fill:var(--muted);cursor:pointer}
 #cloud circle.dot.tag{fill:var(--ink)}
 #cloud circle.dot.sel{fill:var(--bg);stroke:var(--ink);stroke-width:3}
 #cloud text{text-anchor:middle;pointer-events:none;fill:var(--text)}
-#cloud text.fam{fill:var(--muted);font-weight:650;paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round}
+#cloud path.arc{fill:none;stroke:none}
+#cloud text.fam{fill:var(--muted);font-weight:650;paint-order:stroke;stroke:var(--bg);stroke-width:3px;stroke-linejoin:round}
+#cloud text.fam.tiny{display:none}   /* too small to read at this zoom */
 /* Zoomed in: the family names step back; the breadcrumb bar names the family. */
 #cloud.z2 text.fam{opacity:.18}
 #cloud text.lab{display:none}
@@ -505,6 +508,7 @@ function start(D){
   var zoom = d3.zoom().scaleExtent([0.03, 8]).on('zoom', function(e){
     view.attr('transform', e.transform);
     d3.select('#cloud').classed('z1', e.transform.k > 0.9).classed('z2', e.transform.k > 1.9);
+    if (P) famVis(e.transform.k);
   });
   svg.call(zoom).on('dblclick.zoom', null);
   var coarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
@@ -714,7 +718,7 @@ function start(D){
   svg.on('click', function(ev){ if (ev.defaultPrevented || !sel || ev.target.closest('g.node, circle.dot, text.lab')) return; closeCard(); });
   function fit(){
     var b, w = svg.node().clientWidth, h = svg.node().clientHeight;
-    if (mode === 'cloud') b = view.node().getBBox();
+    if (mode === 'cloud') b = CB || view.node().getBBox();
     else {   /* from the layout data: the drawn boxes move during an animation */
       var x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
       root.descendants().forEach(function(d){ x0 = Math.min(x0, d.y - 12); x1 = Math.max(x1, d.y + TX + d.lw + 12); y0 = Math.min(y0, d.x - ROW / 2); y1 = Math.max(y1, d.x + ROW / 2); });
@@ -778,12 +782,21 @@ function start(D){
       .attr('class', function(p){ return 'lab' + (p.n.tag ? ' tag' : '') + (p.root ? ' root' : ''); })
       .attr('x', function(p){ return p.x; }).attr('y', function(p){ return p.y + p.r * 0.92; }).attr('font-size', function(p){ return p.r * 0.36; })
       .text(function(p){ return p.n.name; });
-    /* Family name on the top edge of its circle. Size follows the circle, inside limits. */
-    gc.selectAll('text.fam').data(groups.filter(function(d){ return d.depth === 1; })).join('text').attr('class', 'fam')
-      .attr('x', function(d){ return d.x; }).attr('y', function(d){ return d.y - d.r - 5; })
-      .attr('font-size', function(d){ return Math.max(11, Math.min(46, d.r * 0.3)); }).text(function(d){ return d.data.name; });
+    /* Family name along the top arc of its circle, so it stays with its own circle. The size follows the circle;
+       a long name gets a smaller size so it fits on 80% of the upper half. famVis hides a name that is too small to read. */
+    CB = {x:h.x - h.r, y:h.y - h.r, width:2 * h.r, height:2 * h.r};
+    var fams = groups.filter(function(d){ return d.depth === 1; });
+    fams.forEach(function(d, i){ d.fi = i; d.fs = Math.min(FAM_MAX, d.r * 0.3, 0.8 * Math.PI * (d.r + FAM_GAP) / (0.58 * d.data.name.length)); });
+    gc.selectAll('path.arc').data(fams).join('path').attr('class', 'arc').attr('id', function(d){ return 'fam' + d.fi; })
+      .attr('d', function(d){ var R = d.r + FAM_GAP; return 'M' + (d.x - R) + ',' + d.y + 'A' + R + ',' + R + ' 0 0 1 ' + (d.x + R) + ',' + d.y; });
+    gc.selectAll('text.fam').data(fams).join('text').attr('class', 'fam').attr('font-size', function(d){ return d.fs; })
+      .append('textPath').attr('href', function(d){ return '#fam' + d.fi; }).attr('startOffset', '50%').text(function(d){ return d.data.name; });
+    famVis(d3.zoomTransform(svg.node()).k);
     gc.append('text').attr('class', 'pick').attr('font-size', 30);
   }
+  var FAM_MAX = 44, FAM_GAP = 5, FAM_MIN_PX = 9;   /* largest name size and gap to the circle, in cloud units (the space between two families is 46); smallest size on screen */
+  var CB = null;   /* box of the packed circles; fit uses it so the names do not move the centre */
+  function famVis(k){ gc.selectAll('text.fam').classed('tiny', function(d){ return d.fs * k < FAM_MIN_PX; }); }
   function markCloud(){
     if (!P) return;
     var p = sel ? P.get(sel.data.id) : null;

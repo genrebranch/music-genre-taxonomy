@@ -571,6 +571,27 @@ async function run(name, type) {
       ok(Math.abs(took - (to + 1) * st.step) < 900, `the journey from the root takes one step for the root and one for each of ${to} levels (${took} ms)`);
       await jp.close();
     }
+    { // point cloud: family names run along the top arc of their circle, fit on it, and show only at a readable size; thin lines
+      const cp = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+      await cp.goto(BASE + '/?view=cloud'); await cp.waitForFunction(() => window.__tree && window.__tree.ready); await cp.waitForTimeout(900);
+      const fam = () => cp.evaluate(() => {
+        const k = d3.zoomTransform(document.querySelector('#svg')).k, all = [...document.querySelectorAll('#cloud text.fam')];
+        const shown = all.filter(t => getComputedStyle(t).display !== 'none');
+        return { k, n: all.length, shown: shown.length,
+          onArc: all.every(t => { const tp = t.querySelector('textPath'); return tp && document.querySelector(tp.getAttribute('href')); }),
+          fits: shown.every(t => t.getComputedTextLength() <= document.querySelector(t.querySelector('textPath').getAttribute('href')).getTotalLength()),
+          minPx: shown.length ? Math.min(...shown.map(t => parseFloat(t.getAttribute('font-size')) * k)) : 0,
+          line: getComputedStyle(document.querySelector('#cloud circle.grp.d1')).strokeWidth, tree: getComputedStyle(document.querySelector('#links path.link') || document.body).strokeWidth };
+      });
+      const f0 = await fam();
+      ok(f0.n > 10 && f0.onArc && f0.fits, `cloud: each of ${f0.n} family names is on the arc of its circle and fits on it`);
+      ok(f0.shown > 0 && f0.shown < f0.n && f0.minPx >= 9, `cloud: at ${f0.k.toFixed(2)}x only readable family names show (${f0.shown} of ${f0.n}, smallest ${f0.minPx.toFixed(1)} px)`);
+      ok(f0.line === '0.8px', `cloud: circle lines are thin (${f0.line})`);
+      for (let i = 0; i < 4; i++) await cp.click('#zin'); await cp.waitForTimeout(600);
+      const f1 = await fam();
+      ok(f1.shown > f0.shown && f1.minPx >= 9, `cloud: more family names show after a zoom in (${f1.shown} at ${f1.k.toFixed(2)}x)`);
+      await cp.close();
+    }
     { // the tagline under the name is as wide as the name, in the viewer and in a generated page
       const tp = await browser.newPage({ viewport: { width: 1280, height: 800 } });
       for (const path of ['/', '/about.html']) {
