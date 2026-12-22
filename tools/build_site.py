@@ -210,7 +210,7 @@ def info_pages(doc: dict, nodes: dict, parents, kids) -> dict:
 <p>Genre Branch is an open map of {f(nn)} music genres and subgenres. It holds {f(nl)} parent links. Each link names its source. A genre can have more than one parent.</p>
 <h2>Who it is for</h2>
 <ul class="plain">
-<li><strong>People who tag music:</strong> find a genre name and see the genres above and below it. {f(tag)} genres are marked as tag level.</li>
+<li><strong>People who tag music:</strong> find a genre name and see the genres above and below it. {f(tag)} genres are marked as main genres. A main genre is a good value for a file's genre tag.</li>
 <li><strong>Developers:</strong> take the data as JSON or CSV. A JSON Schema describes the file.</li>
 <li><strong>LLM tools:</strong> {a(REPO + "/blob/main/llms.txt", "llms.txt")} and {a(REPO + "/blob/main/llms-full.txt", "llms-full.txt")} give a model the whole project.</li>
 </ul>
@@ -408,7 +408,7 @@ def main() -> int:
         canon = page_url(key)
 
         # description
-        bits = [f"{name} is a {'tag-level ' if n['tag_level'] else ''}music genre."]
+        bits = [f"{name} is a {'main ' if n['tag_level'] else ''}music genre."]
         if ps:
             pk = list(dict.fromkeys(l["parent"] for l in ps))   # distinct parents, best source first
             names = [nodes[k]["name"] for k in pk[:3]]
@@ -467,12 +467,12 @@ def main() -> int:
         if ak:
             h.append("<h2>Also known as</h2>\n<ul class=\"plain\">\n" + "".join(f"<li>{escape(a)}</li>\n" for a in ak) + "</ul>\n")
 
-        h.append("<h2>Tag level</h2>\n")
+        h.append("<h2>Main genre</h2>\n")
         if n["tag_level"]:
-            h.append("<p><span class=\"pill\">Tag level</span> This genre is broad enough to write as a genre tag on a track, "
+            h.append("<p><span class=\"pill\">Main genre</span> This genre is broad enough to write as a genre tag on a track, "
                      "and fine enough to be useful. It is one of " f"{n_tag} such genres.</p>\n")
         else:
-            h.append("<p>This genre is not marked as tag level. It is broader or narrower than the depth that a file's genre tag usually uses.</p>\n")
+            h.append("<p>This genre is not marked as a main genre. It is broader or narrower than the depth that a file's genre tag usually uses.</p>\n")
 
         h.append("<h2>External links</h2>\n<ul class=\"plain\">\n")
         for t, u in ext_links(n):
@@ -493,16 +493,16 @@ def main() -> int:
         c = fold(n["name"])[:1].upper()
         groups[c if c.isalpha() else "#"].append(n)
     letters = sorted(groups, key=lambda c: (c == "#", c))
-    idx_desc = f"All {len(nodes):,} music genres and subgenres in the Music Genre Taxonomy, from A to Z. {n_tag} are tag-level genres."
+    idx_desc = f"All {len(nodes):,} music genres and subgenres in the Music Genre Taxonomy, from A to Z. {n_tag} are main genres."
     h = [head(f"All {len(nodes):,} music genres A to Z | {SITE_NAME}", idx_desc, BASE + "genre/"),
          "<body>\n", top("../", "az"), "<main id=\"main\">\n",
-         f"<h1>All {len(nodes):,} music genres, A to Z</h1>\n<p>Tag-level genres are marked <span class=\"pill\">tag</span>. "
+         f"<h1>All {len(nodes):,} music genres, A to Z</h1>\n<p>Main genres are marked <span class=\"pill\">main</span>. "
          "Open a genre for its parents, subgenres and links, or use the <a href=\"../\">tree viewer</a>.</p>\n",
          "<ul class=\"az\">" + "".join(f"<li><a href=\"#l-{'0' if c == '#' else c}\">{escape(c)}</a></li>" for c in letters) + "</ul>\n"]
     for c in letters:
         h.append(f"<h2 id=\"l-{'0' if c == '#' else c}\">{escape(c)}</h2>\n<ul class=\"cols\">\n")
         for n in groups[c]:
-            tag = " <span class=\"pill\">tag</span>" if n["tag_level"] else ""
+            tag = " <span class=\"pill\">main</span>" if n["tag_level"] else ""
             h.append(f"<li><a href=\"{url_key(n['key'])}.html\">{escape(n['name'])}</a>{tag}</li>\n")
         h.append("</ul>\n")
     h.append(f"</main>\n{foot('../')}</body>\n</html>\n")

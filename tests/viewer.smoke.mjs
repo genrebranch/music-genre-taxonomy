@@ -108,7 +108,7 @@ async function run(name, type) {
       ok(t1[t1.length - 1] === 'No parent and no child' && t0[t0.length - 1] === 'No parent and no child', '"No parent and no child" stays last in each order');
       await p6.selectOption('#sort', 'tag'); await p6.waitForTimeout(700);
       const tags = await p6.evaluate(() => d3.select('#nodes g.node.sel').datum()._kids.map((c) => (c.data.ref.tag ? 1 : 0)).join(''));
-      ok(/^1*0*$/.test(tags) && tags.includes('1'), `order "Tag level first" puts tag-level genres first (${tags})`);
+      ok(/^1*0*$/.test(tags) && tags.includes('1'), `order "Main genres first" puts main genres first (${tags})`);
       await p6.reload(); await p6.waitForFunction(() => window.__tree && window.__tree.ready);
       ok((await p6.inputValue('#sort')) === 'tag', 'the order is kept after a reload');
       await p6.goto(BASE + '/'); await p6.waitForFunction(() => window.__tree && window.__tree.ready); await p6.waitForTimeout(400);

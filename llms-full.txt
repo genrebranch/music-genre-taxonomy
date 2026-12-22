@@ -519,7 +519,7 @@ The viewer is a web page that draws the genre tree. Open it at [genrebranch.com]
 | Options button | Opens a panel with the theme, the text size, the order, Follow and Zoom |
 | Theme menu | In Options. Change the colour theme (light or dark) |
 | Text size menu | In Options. Normal, Large or Largest names in the tree |
-| Order menu | In Options. The order of the genres in each level of the tree: Standard (largest families at the top level, then A to Z), A to Z, Z to A, Largest first, or Tag level first. "No parent and no child" stays last |
+| Order menu | In Options. The order of the genres in each level of the tree: Standard (largest families at the top level, then A to Z), A to Z, Z to A, Largest first, or Main genres first. "No parent and no child" stays last |
 | Follow the selected genre box | In Options. On at the start. The view moves to each genre that you select |
 | Zoom slider | In Options. Shows when Follow is on. It sets the zoom for the selected genre: 0.5x to 3x in the tree, 0.8x to 6x in the point cloud |
 | Show root genres box | In Options, point cloud only. The top genres show as circle names. Tick the box to show their own dots too |
@@ -546,8 +546,8 @@ The tree is one tab stop. Press Tab to reach it, then use these keys.
 
 ## Reading the tree
 
-- **Filled dot:** a tag-level genre. It is a good value for a file's genre tag.
-- **Hollow dot:** a genre that is not tag level. It is broader or narrower than a usual file tag.
+- **Filled dot:** a main genre. It is a good value for a file's genre tag. The data field is `tag_level`.
+- **Hollow dot:** a genre that is not a main genre. It is broader or narrower than a usual file tag.
 - **Large dot with a plus sign:** the genre has sub-genres and is closed. The number after the name is the count of genres below it.
 - **Large dot with a minus sign:** the genre has sub-genres and is open.
 - **Small dot after a name:** the genre is open. A thin line runs from its marker to this dot at the end of the column. One vertical line starts at the dot, and each sub-genre has its own short branch from that line. No two lines overlap.
@@ -761,6 +761,7 @@ All notable changes to the data, schema, documents and tools. The format follows
 
 ### Changed
 
+- **Label:** the viewer and the pages say "Main genre" where they said "Tag level". A main genre is a good value for a file's genre tag. The data field `tag_level` keeps its name.
 - **Shared look:** all generated pages (genre pages, A to Z, 404 and the new pages) share one header with the Genre Branch mark, a menu, a skip link and one footer. They apply the theme and text size that the visitor chose in the viewer. The theme colours have one home, `site/index.html`; the build copies them into `site.css`.
 - **Name:** generated pages and `og:site_name` say "Genre Branch". The viewer footer links to the new pages.
 

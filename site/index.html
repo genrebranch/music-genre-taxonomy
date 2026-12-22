@@ -307,7 +307,7 @@ body[data-mode="tree"] .only-cloud,body[data-mode="cloud"] .only-tree{display:no
         <option value="az">A to Z</option>
         <option value="za">Z to A</option>
         <option value="size">Largest first</option>
-        <option value="tag">Tag level first</option>
+        <option value="tag">Main genres first</option>
       </select></label>
     <label class="chk"><input type="checkbox" id="follow" checked> Follow the selected genre</label>
     <label class="row" id="zoomBox"><span>Zoom</span><input type="range" id="zoomLvl" min="0" max="100" value="53" aria-label="Zoom level for the selected genre"></label>
@@ -326,7 +326,7 @@ body[data-mode="tree"] .only-cloud,body[data-mode="cloud"] .only-tree{display:no
       <button type="button" id="keyBtn" aria-expanded="false" aria-controls="keyBody"><svg class="ico" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7"/><path d="M9 8v5M9 5.2v.1"/></svg>Key and help<svg class="ico chev" viewBox="0 0 18 18" aria-hidden="true"><path d="M5 11l4-4 4 4"/></svg></button>
       <div id="keyBody" hidden>
         <ul>
-          <li class="only-tree"><svg class="k" viewBox="-9 -9 18 18" aria-hidden="true"><circle r="4" fill="var(--ink)"/></svg><span><b>Filled:</b> tag level, a good value for a file tag</span></li>
+          <li class="only-tree"><svg class="k" viewBox="-9 -9 18 18" aria-hidden="true"><circle r="4" fill="var(--ink)"/></svg><span><b>Filled:</b> main genre, a good value for a file tag</span></li>
           <li class="only-tree"><svg class="k" viewBox="-9 -9 18 18" aria-hidden="true"><circle r="3.6" fill="var(--bg)" stroke="var(--muted)" stroke-width="1.4"/></svg><span><b>Hollow:</b> other genre</span></li>
           <li class="only-tree"><svg class="k" viewBox="-9 -9 18 18" aria-hidden="true"><circle r="6" fill="var(--bg)" stroke="var(--muted)" stroke-width="1.4"/><path d="M-3 0H3M0 -3V3" stroke="var(--text)" stroke-width="1.6" stroke-linecap="round"/></svg><span><b>Plus:</b> has sub-genres, closed. The number is the count below</span></li>
           <li class="only-tree"><svg class="k" viewBox="-9 -9 18 18" aria-hidden="true"><circle r="6" fill="var(--bg)" stroke="var(--muted)" stroke-width="1.4"/><path d="M-3 0H3" stroke="var(--text)" stroke-width="1.6" stroke-linecap="round"/></svg><span><b>Minus:</b> has sub-genres, open</span></li>
@@ -335,7 +335,7 @@ body[data-mode="tree"] .only-cloud,body[data-mode="cloud"] .only-tree{display:no
           <li class="only-tree"><svg class="k" viewBox="0 0 18 18" aria-hidden="true"><path d="M0 9h18" stroke="var(--muted)" stroke-width="1.6"/></svg><span><b>Line:</b> parent from Wikidata or MusicBrainz</span></li>
           <li class="only-tree"><svg class="k" viewBox="0 0 18 18" aria-hidden="true"><path d="M0 9h18" stroke="var(--muted)" stroke-width="1.6" stroke-dasharray="4 3"/></svg><span><b>Dashed line:</b> parent from Discogs</span></li>
           <li class="only-cloud"><svg class="k" viewBox="-9 -9 18 18" aria-hidden="true"><circle r="3" fill="var(--muted)"/></svg><span><b>Dot:</b> one genre</span></li>
-          <li class="only-cloud"><svg class="k" viewBox="-9 -9 18 18" aria-hidden="true"><circle r="3" fill="var(--ink)"/></svg><span><b>Coloured dot:</b> tag level, a good value for a file tag</span></li>
+          <li class="only-cloud"><svg class="k" viewBox="-9 -9 18 18" aria-hidden="true"><circle r="3" fill="var(--ink)"/></svg><span><b>Coloured dot:</b> main genre, a good value for a file tag</span></li>
           <li class="only-cloud"><svg class="k" viewBox="-9 -9 18 18" aria-hidden="true"><circle r="7" fill="none" stroke="var(--muted)" stroke-width="1.2"/><circle r="1.6" fill="var(--muted)"/></svg><span><b>Circle:</b> a genre and its sub-genres. A large circle is one top genre</span></li>
           <li class="only-cloud"><svg class="k" viewBox="-9 -9 18 18" aria-hidden="true"><circle r="4" fill="var(--bg)" stroke="var(--ink)" stroke-width="2.4"/></svg><span><b>Ring:</b> the selected genre</span></li>
         </ul>
@@ -461,7 +461,7 @@ function start(D){
   root.each(function(d){ at.set(d.data.id, d); });
   root.descendants().forEach(function(d){ d._kids = d.children; if (d.depth >= 1) d.children = null; });
   $('meta').textContent = N.size.toLocaleString('en-US') + ' genres · ' + D.links.length.toLocaleString('en-US') + ' links · ' +
-    Array.from(N.values()).filter(function(n){ return n.tag; }).length + ' tag level · version ' + D.version;
+    Array.from(N.values()).filter(function(n){ return n.tag; }).length + ' main genres · version ' + D.version;
 
   var svg = d3.select('#svg'), view = d3.select('#view'), gl = d3.select('#links'), gn = d3.select('#nodes');
   var zoom = d3.zoom().scaleExtent([0.03, 8]).on('zoom', function(e){
@@ -817,7 +817,7 @@ function start(D){
     card.append(el('code', n.key));
     var dl = el('dl');
     function row(k, v){ dl.append(el('dt', k)); var dd = el('dd'); if (typeof v === 'string') dd.textContent = v; else dd.append.apply(dd, v); dl.append(dd); }
-    row('Level', n.tag ? [el('span', 'Tag level', 'pill')] : 'Not tag level');
+    row('Level', n.tag ? [el('span', 'Main genre', 'pill')] : 'Not a main genre');
     row('Name from', SRC[n.source] || n.source);
     if (n.seen.length) row('Seen in', n.seen.map(function(c){ return SRC[c] || c; }).join(', '));
     if (n.parents.length) row(n.parents.length > 1 ? 'Parents' : 'Parent', n.parents.map(function(p){
@@ -878,7 +878,7 @@ function start(D){
     }).map(function(x){ return x[1];     }).slice(0, 14);
     found.forEach(function(n){
       var li = el('li'), b = el('button'); b.type = 'button';
-      b.append(el('span', n.name), el('small', n.tag ? 'tag level' : (n.home ? N.get(n.home.key).name : '')));
+      b.append(el('span', n.name), el('small', n.tag ? 'main genre' : (n.home ? N.get(n.home.key).name : '')));
       b.addEventListener('click', function(){ choose(n); });
       li.append(b); hits.append(li);
     });

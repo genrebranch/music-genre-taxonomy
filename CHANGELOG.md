@@ -12,6 +12,7 @@ All notable changes to the data, schema, documents and tools. The format follows
 
 ### Changed
 
+- **Label:** the viewer and the pages say "Main genre" where they said "Tag level". A main genre is a good value for a file's genre tag. The data field `tag_level` keeps its name.
 - **Shared look:** all generated pages (genre pages, A to Z, 404 and the new pages) share one header with the Genre Branch mark, a menu, a skip link and one footer. They apply the theme and text size that the visitor chose in the viewer. The theme colours have one home, `site/index.html`; the build copies them into `site.css`.
 - **Name:** generated pages and `og:site_name` say "Genre Branch". The viewer footer links to the new pages.
 
