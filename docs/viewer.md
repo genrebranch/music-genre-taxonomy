@@ -51,7 +51,7 @@ The tree is one tab stop. Press Tab to reach it, then use these keys.
 
 ## Detail card
 
-The card shows the name, the parents and the ids. Its links open in a new tab:
+The card shows the name, the parents and the ids. The tree draws each genre once, under its most confident parent. If the genre is also a parent of genres that the tree draws elsewhere, the card lists them in the row "Also parent of". Its links open in a new tab:
 
 - Wikipedia
 - Wikidata

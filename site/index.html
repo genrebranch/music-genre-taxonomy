@@ -402,11 +402,11 @@ fetch('data/taxonomy.json').then(function(r){
 function start(D){
   var N = new Map();
   D.nodes.forEach(function(n){
-    N.set(n.key, {key:n.key, name:n.name, tag:!!n.tag_level, source:n.source, seen:n.seen_in || [], ext:n.external || {}, parents:[], kids:[], aka:[]});
+    N.set(n.key, {key:n.key, name:n.name, tag:!!n.tag_level, source:n.source, seen:n.seen_in || [], ext:n.external || {}, parents:[], kids:[], subs:[], aka:[]});
   });
   D.links.forEach(function(l){
     var a = N.get(l.child), b = N.get(l.parent);
-    if (a && b) a.parents.push({key:l.parent, source:l.source, basis:l.basis, confidence:l.confidence, evidence:l.evidence});
+    if (a && b) { a.parents.push({key:l.parent, source:l.source, basis:l.basis, confidence:l.confidence, evidence:l.evidence}); if (b.subs.indexOf(a) < 0) b.subs.push(a); }
   });
   D.aliases.forEach(function(a){ var n = N.get(a.node); if (n && a.name !== n.name) n.aka.push(a.name); });
   /* One home per genre: the most confident parent first (Wikidata, MusicBrainz, two-step Wikidata, Discogs), then key order. */
@@ -419,8 +419,10 @@ function start(D){
   var byName = function(a, b){ return a.name.localeCompare(b.name); };
   function make(n){ return {id:n.key, ref:n, name:n.name, src:n.home ? n.home.source : 'x', children:n.kids.sort(byName).map(make)}; }
   var tops = Array.from(N.values()).filter(function(n){ return !n.home; });
-  var fam = tops.filter(function(n){ return n.kids.length; }).map(make);
-  var lone = tops.filter(function(n){ return !n.kids.length; }).sort(byName).map(make);
+  /* n.kids: the sub-genres drawn under n (each genre is drawn once, under its best parent). n.subs: every sub-genre in the data.
+     A top genre with sub-genres in the data is a family, also when the tree draws all of them under another parent. */
+  var fam = tops.filter(function(n){ return n.subs.length; }).map(make);
+  var lone = tops.filter(function(n){ return !n.subs.length; }).sort(byName).map(make);
   var root = d3.hierarchy({id:'*', name:'All genres', src:'x', children:fam.concat([{id:'*lone', name:'No parent and no child', src:'x', children:lone}])});
   root.each(function(d){ d.size = d.descendants().length - 1; });
   root.children.sort(function(a, b){ return (a.data.id === '*lone') - (b.data.id === '*lone') || b.size - a.size; });
@@ -729,6 +731,13 @@ function start(D){
     }));
     else row('Parent', 'None');
     row('Below', d.size ? d._kids.length + ' direct, ' + d.size + ' in total' : 'None');
+    /* Sub-genres in the data that the tree draws under another parent. */
+    var far = n.subs.filter(function(c){ return c.home && c.home.key !== n.key; }).sort(byName);
+    if (far.length) row('Also parent of', far.slice(0, 12).map(function(c){
+      var b = el('button', c.name, 'jump'); b.type = 'button'; b.title = 'Drawn under ' + N.get(c.home.key).name;
+      b.addEventListener('click', function(){ go(c.key, false); });
+      return b;
+    }).concat(far.length > 12 ? [el('span', 'and ' + (far.length - 12) + ' more', 'note')] : []));
     if (n.aka.length) row('Also known as', n.aka.slice(0, 8).join(', ') + (n.aka.length > 8 ? ', and ' + (n.aka.length - 8) + ' more' : ''));
     card.append(dl);
     var L = [], e = n.ext;

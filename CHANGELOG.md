@@ -4,6 +4,11 @@ All notable changes to the data, schema, documents and tools. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- **Genre pages:** a parent or a sub-genre showed once for each source. Each genre now shows once, and every source for the link is a line under it.
+- **Viewer:** the branch "No parent and no child" held 5 genres that have sub-genres in the data. The tree draws those sub-genres under another parent. These genres are now top-level entries, and the detail card has a row "Also parent of" for sub-genres that the tree draws elsewhere.
+
 ## [1.3.0] - 2026-12-22
 
 ### Added

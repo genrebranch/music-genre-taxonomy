@@ -46,6 +46,8 @@ ul.plain li{margin:4px 0}
 ul.cols{columns:2 14rem;column-gap:24px;padding-left:20px;margin:0}
 ul.cols li{break-inside:avoid;margin:3px 0}
 .small{color:var(--muted);font-size:14px}
+ul.ev{margin:2px 0 8px;padding-left:18px;color:var(--muted);font-size:14px}
+ul.ev li{margin:2px 0;overflow-wrap:anywhere}
 .pill{display:inline-block;border:1px solid var(--ink);color:var(--ink);border-radius:99px;padding:0 8px;font-size:13px;font-weight:650}
 .btn{display:inline-block;margin-top:20px;padding:10px 16px;min-height:44px;border:1px solid var(--ink);border-radius:6px;text-decoration:none;font-weight:600}
 .btn:hover{background:var(--panel)}
@@ -171,7 +173,7 @@ def main() -> int:
     for k in parents:
         parents[k].sort(key=porder)
     for k in kids:
-        kids[k].sort(key=lambda c: (fold(nodes[c]["name"]), c))
+        kids[k] = sorted(set(kids[k]), key=lambda c: (fold(nodes[c]["name"]), c))   # one entry per sub-genre, whatever the number of sources
 
     def crumb_path(key):
         """Shortest parent chain from a root down to key (BFS up, wikidata parents first)."""
@@ -222,8 +224,9 @@ def main() -> int:
         # description
         bits = [f"{name} is a {'tag-level ' if n['tag_level'] else ''}music genre."]
         if ps:
-            names = [nodes[l["parent"]]["name"] for l in ps[:3]]
-            bits.append("Parent genre" + ("s" if len(ps) > 1 else "") + ": " + ", ".join(names) + (" and more" if len(ps) > 3 else "") + ".")
+            pk = list(dict.fromkeys(l["parent"] for l in ps))   # distinct parents, best source first
+            names = [nodes[k]["name"] for k in pk[:3]]
+            bits.append("Parent genre" + ("s" if len(pk) > 1 else "") + ": " + ", ".join(names) + (" and more" if len(pk) > 3 else "") + ".")
         else:
             bits.append("It has no parent genre.")
         if ks:
@@ -255,10 +258,15 @@ def main() -> int:
 
         h.append("<h2>Parent genres</h2>\n")
         if ps:
-            h.append("<ul class=\"plain\">\n")
-            for l in ps:
-                h.append(f"<li><a href=\"{url_key(l['parent'])}.html\">{escape(nodes[l['parent']]['name'])}</a>"
-                         f" <span class=\"small\">(source: {escape(SRC_NAMES.get(l['source'], l['source']))}, {escape(l['basis'])}, {escape(l['confidence'])} confidence; {escape(l['evidence'])})</span></li>\n")
+            # One row per parent genre. Each source for that link is one line under it.
+            h.append("<ul class=\"plain parents\">\n")
+            for pkey in dict.fromkeys(l["parent"] for l in ps):
+                rows = [l for l in ps if l["parent"] == pkey]
+                h.append(f"<li><a href=\"{url_key(pkey)}.html\">{escape(nodes[pkey]['name'])}</a>"
+                         f" <span class=\"small\">{len(rows)} source{'s' if len(rows) != 1 else ''}</span>\n<ul class=\"ev\">\n")
+                for l in rows:
+                    h.append(f"<li>{escape(SRC_NAMES.get(l['source'], l['source']))}, {escape(l['basis'])}, {escape(l['confidence'])} confidence. {escape(l['evidence'])}</li>\n")
+                h.append("</ul></li>\n")
             h.append("</ul>\n")
         else:
             h.append("<p>None. This genre sits at the top of the tree.</p>\n")

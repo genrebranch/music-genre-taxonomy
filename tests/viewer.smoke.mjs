@@ -255,6 +255,20 @@ async function run(name, type) {
     const ld = await page.locator('script[type="application/ld+json"]').evaluateAll((s) => s.map((x) => JSON.parse(x.textContent)));
     ok(ld.some((j) => j['@type'] === 'DefinedTerm' && j.name === 'Techno') && ld.some((j) => j['@type'] === 'BreadcrumbList'), 'JSON-LD parses (DefinedTerm, BreadcrumbList)');
     ok((await page.locator('h1').innerText()) === 'Techno', 'genre page h1');
+    { // one row per genre on a genre page; every source stays, under its genre
+      const D = JSON.parse(readFileSync(new URL('../data/taxonomy.json', import.meta.url), 'utf8'));
+      const up = D.links.filter((l) => l.child === 'psytrance'), down = new Set(D.links.filter((l) => l.parent === 'psytrance').map((l) => l.child));
+      await page.goto(BASE + '/genre/psytrance.html');
+      const pg = await page.evaluate(() => ({ parents: document.querySelectorAll('ul.parents > li').length, ev: document.querySelectorAll('ul.parents ul.ev > li').length,
+        subs: Array.from(document.querySelectorAll('ul.cols a')).map((a) => a.getAttribute('href')) }));
+      ok(pg.parents === new Set(up.map((l) => l.parent)).size && pg.ev === up.length, `genre page: ${pg.parents} parent genres, with all ${pg.ev} sources under them`);
+      ok(pg.subs.length === down.size && new Set(pg.subs).size === down.size, `genre page: ${pg.subs.length} sub-genres, each listed once`);
+      await page.goto(BASE + '/'); await ready(page);
+      const lone = await page.evaluate(() => d3.select('#nodes g.node').datum()._kids.find((c) => c.data.id === '*lone')._kids.map((c) => c.data.id));
+      const linked = new Set(D.links.flatMap((l) => [l.child, l.parent])), iso = D.nodes.filter((n) => !linked.has(n.key)).map((n) => n.key);
+      ok(lone.length === iso.length && lone.every((k) => iso.includes(k)), `viewer: "No parent and no child" holds the ${iso.length} isolated genres of the data (${lone.length})`);
+      await page.goto(BASE + '/genre/techno.html');
+    }
     {
       const sh = await page.locator('main a', { hasText: 'Suggest a parent for this genre' }).getAttribute('href');
       ok(/template=suggest-link\.yml/.test(sh) && /child=techno(&|$)/.test(sh) && /change=Add\+a\+parent/.test(sh), 'genre page has the prefilled suggest link');
