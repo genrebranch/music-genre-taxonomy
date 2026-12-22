@@ -17,6 +17,12 @@ The viewer is a web page that draws the genre tree. Open it at [genrebranch.com]
 | Order menu | In Options. The order of the genres in each level of the tree: Standard (largest families at the top level, then A to Z), A to Z, Z to A, Largest first, or Main genres first. "No parent and no child" stays last |
 | Follow the selected genre box | In Options. On at the start. The view moves to each genre that you select |
 | Zoom slider | In Options. Shows when Follow is on. It sets the zoom for the selected genre: 0.5x to 3x in the tree, 0.8x to 6x in the point cloud |
+| Font menu | In Options. Standard, or Atkinson Hyperlegible. The browser asks for the font files only after you pick it |
+| Spacing menu | In Options. Standard, or Wide: taller rows in the tree, more line height, more space between letters and words |
+| Motion menu | In Options. Match my device, Reduced or Full. Reduced switches off every animation, the search journey too. Full animates even if your device asks for less |
+| Focus mode box | In Options. The tree shows only the selected genre, its path from the top and the genres below it. The rest is hidden. With no selection, the whole tree shows |
+| Calm mode box | In Options. One switch for a quiet page: motion is Reduced, the `+N` counts, the count line in the top bar and the first-use tip are hidden, and hover effects stop. The detail card keeps its numbers |
+| Reset options button | In Options. Clears the theme, text size, order, font, spacing, motion, focus mode and calm mode choices |
 | Show root genres box | In Options, point cloud only. The top genres show as circle names. Tick the box to show their own dots too |
 | Path row | Shows the drawn path from "All genres" to the selected genre. Click a step to go to it |
 | Key and help | Shows the meaning of each mark and how to move. It opens and closes, and the page keeps your choice |
@@ -36,7 +42,7 @@ The tree is one tab stop. Press Tab to reach it, then use these keys.
 | Arrow Left | Go to the parent. The open levels stay open |
 | Home, End | Go to the first or last genre in the column |
 | Enter or Space | Select the genre and show its detail card |
-| Escape | Close the Options panel or the search list. In the tree, close the deepest open level. Each press closes one more level. With no open level, clear the selection |
+| Escape | Close the Options panel or the search list. In the tree, close the deepest open level. Each press closes one more level. With no open level, clear the selection. At the top level the view zooms to show all |
 | Shift+Escape | Close each open genre that does not lead to the selected genre |
 
 ## Reading the tree
@@ -77,8 +83,11 @@ The Beatport link is a search for the genre name. The viewer does not know if Be
 | Light theme: Grove (green) | Pale green |
 | Dark theme: Orchid (plum) | Dark plum, pink accent |
 | Light theme: Mono (black and white) | White, black text |
+| High contrast: light | White, black text, thicker lines and focus rings. Every text pair is 7:1 or more |
+| High contrast: dark | Black, white text, yellow accent, thicker lines and focus rings. Every text pair is 7:1 or more |
+| Colour-safe: light (blue and orange) | Light, with a blue and an orange that people with red-green colour-vision difference can tell apart. Every pair is 4.5:1 or more |
 
-The viewer remembers your choice in the local storage of your browser. The genre pages, the A to Z page and the information pages read the same stored theme and text size. The colour values live in `site/index.html`. The build copies them into `site.css`.
+The viewer remembers your choice in the local storage of your browser. The genre pages, the A to Z page and the information pages read the same stored theme, text size, font, spacing, motion and calm choices. The colour values live in `site/index.html`. The build copies them into `site.css`.
 
 ## Deep links and genre pages
 
@@ -90,7 +99,7 @@ The viewer remembers your choice in the local storage of your browser. The genre
 
 - The viewer sets no cookie.
 - The viewer has no tracker.
-- The viewer makes no request to another site. The d3 library is in the repo (`site/vendor/`).
+- The viewer makes no request to another site. The d3 library and the Atkinson Hyperlegible font (SIL Open Font Licence 1.1) are in the repo (`site/vendor/`).
 - Links on the detail card go to other sites only when you click them.
 
 ## Build the site

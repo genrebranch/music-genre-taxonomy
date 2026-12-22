@@ -13,7 +13,11 @@ const fail = (m) => { failures++; console.log('  FAIL ' + m); };
 const ok = (c, m) => { if (!c) fail(m); else console.log('  ok   ' + m); };
 
 const HUES = { chalk: 'rgb(244, 242, 236)', frost: 'rgb(232, 240, 247)', slate: 'rgb(25, 25, 26)', dusk: 'rgb(16, 22, 42)',
-  press: 'rgb(255, 249, 236)', acid: 'rgb(17, 19, 15)', cobalt: 'rgb(16, 42, 195)', grove: 'rgb(237, 246, 235)', orchid: 'rgb(40, 25, 46)', mono: 'rgb(255, 255, 255)' };
+  press: 'rgb(255, 249, 236)', acid: 'rgb(17, 19, 15)', cobalt: 'rgb(16, 42, 195)', grove: 'rgb(237, 246, 235)', orchid: 'rgb(40, 25, 46)', mono: 'rgb(255, 255, 255)',
+  hcl: 'rgb(252, 252, 252)', hcd: 'rgb(0, 0, 0)', safe: 'rgb(255, 253, 248)' };
+// WCAG contrast from two #rrggbb strings.
+const lum = (h) => { const c = h.trim().slice(1).match(/../g).map((x) => parseInt(x, 16) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
+const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
 const INFO = ['about', 'method', 'licence', 'privacy', 'accessibility'];
 const HOSTS = { Wikipedia: 'www.wikidata.org', Wikidata: 'www.wikidata.org', MusicBrainz: 'musicbrainz.org', Discogs: 'www.discogs.com', 'Beatport search': 'www.beatport.com' };
 
@@ -76,6 +80,12 @@ async function run(name, type) {
         ok(good && n === s0.deep, `Escape closes one level for each press (${n} presses from level ${s0.deep}) and the selection moves up`);
         await p5.keyboard.press('Escape'); await p5.waitForTimeout(500);
         ok((await st()).sel === -1 && await p5.locator('#card').isHidden(), 'Escape with no open level clears the selection');
+        { // at the top level Escape zooms to show all: the same view as the Fit button
+          const view = () => p5.evaluate(() => { const t = d3.zoomTransform(document.querySelector('#svg')); return [t.k, t.x, t.y]; });
+          await p5.waitForTimeout(700); const v0 = await view();
+          await p5.click('#fit'); await p5.waitForTimeout(700); const v1 = await view();
+          ok(v0.every((n, i) => Math.abs(n - v1[i]) < 1), `Escape at the top level zooms to show all (${v0[0].toFixed(2)}x)`);
+        }
       }
       { // Shift+Escape closes the open genres that do not lead to the selected genre
         await p5.goto(BASE + '/?g=acid-techno'); await p5.waitForFunction(() => window.__tree && window.__tree.ready); await p5.waitForTimeout(300);
@@ -392,6 +402,135 @@ async function run(name, type) {
     await bad.close();
     await ctx.close();
 
+
+    { // look options: themes, font, spacing, motion, focus mode, calm mode, reset
+      const look = async (rm, w = 1280) => {   // a fresh visitor; every request is kept
+        const c = await browser.newContext({ viewport: { width: w, height: 800 }, colorScheme: 'light', reducedMotion: rm || 'no-preference' });
+        const pg = await newPage(c, errs); const reqs = []; pg.on('request', (r) => reqs.push(r.url()));
+        await pg.goto(BASE + '/'); await ready(pg); await pg.waitForTimeout(300);
+        return { c, pg, reqs };
+      };
+      const attrs = (pg) => pg.evaluate(() => ['data-hue', 'data-font', 'data-space', 'data-motion', 'data-calm'].map((k) => document.documentElement.getAttribute(k)));
+      const vars = (pg) => pg.evaluate(() => { const s = getComputedStyle(document.documentElement); return Object.fromEntries(['--bg', '--panel', '--line', '--text', '--muted', '--accent', '--ink'].map((k) => [k, s.getPropertyValue(k)])); });
+      { // contrast, computed from the variables
+        const { c, pg } = await look();
+        await pg.click('#lvl'); await pg.waitForTimeout(500); await pg.click('#opts');
+        const out = {};
+        for (const h of ['hcl', 'hcd', 'safe']) {
+          await pg.selectOption('#hue', h); const v = await vars(pg);
+          const min = Math.min(...['--text', '--muted', '--ink'].concat(h === 'safe' ? ['--accent'] : []).flatMap((k) => [ratio(v[k], v['--bg']), ratio(v[k], v['--panel'])]));
+          out[h] = [min, ratio(v['--line'], v['--bg']), v];
+        }
+        ok(out.hcl[0] >= 7 && out.hcd[0] >= 7, `high contrast themes: lowest text pair ${out.hcl[0].toFixed(1)} and ${out.hcd[0].toFixed(1)} (7 needed)`);
+        ok(out.hcl[1] >= 3 && out.hcd[1] >= 3, `high contrast themes: line on background ${out.hcl[1].toFixed(1)} and ${out.hcd[1].toFixed(1)} (3 needed)`);
+        ok(out.safe[0] >= 4.5 && out.safe[1] >= 3 && out.safe[2]['--accent'] !== out.safe[2]['--ink'], `colour-safe theme: lowest pair ${out.safe[0].toFixed(1)} (4.5 needed), line ${out.safe[1].toFixed(1)}`);
+        const hexRgb = (h) => h.trim().slice(1).match(/../g).map((x) => parseInt(x, 16));
+        const [ar, ag, ab] = hexRgb(out.safe[2]['--accent']), [ir, ig, ib] = hexRgb(out.safe[2]['--ink']);
+        ok(ab < ib && ar > ir, 'colour-safe theme: accent is orange (more red than blue) and ink is blue');
+        await pg.selectOption('#hue', 'hcd');
+        ok((await pg.evaluate(() => parseFloat(getComputedStyle(document.querySelector('#links path')).strokeWidth))) >= 1.5, 'high contrast: tree lines are thicker');
+        await c.close();
+      }
+      { // font: no request before the pick; then the file loads; Wide spacing; every choice survives a reload and reaches the pages
+        const { c, pg, reqs } = await look();
+        const fontReq = () => reqs.filter((u) => /Atkinson/i.test(u));
+        ok(fontReq().length === 0 && !(await pg.evaluate(() => [...document.fonts].some((f) => f.status === 'loaded' && /Atkinson/.test(f.family)))), 'font: no font file is requested before the visitor picks it');
+        await pg.click('#opts'); await pg.selectOption('#font', 'atkinson');
+        await pg.waitForFunction(() => [...document.fonts].some((f) => f.status === 'loaded' && /Atkinson/.test(f.family)), null, { timeout: 10000 });
+        ok(fontReq().length >= 1 && await pg.evaluate(() => document.fonts.check('13px "Atkinson Hyperlegible"') && /Atkinson/.test(getComputedStyle(document.body).fontFamily)), `font: after the pick ${fontReq().length} font file(s) load and the page uses the font`);
+        await pg.click('#lvl'); await pg.waitForTimeout(500);
+        const rowsOf = () => pg.evaluate(() => { const ds = d3.selectAll('#nodes g.node:not(.out)').data(), by = {}; ds.forEach((d) => (by[d.depth] = by[d.depth] || []).push(d.x));
+          return Math.min(...Object.values(by).map((a) => a.sort((x, y) => x - y)).filter((a) => a.length > 1).map((a) => Math.min(...a.slice(1).map((x, i) => x - a[i])))); });
+        const overlaps = () => pg.evaluate(() => { const r = [...document.querySelectorAll('#nodes g.node:not(.out) text')].map((t) => t.getBoundingClientRect()); let n = 0;
+          for (let i = 0; i < r.length; i++) for (let j = i + 1; j < r.length; j++) if (Math.min(r[i].right, r[j].right) - Math.max(r[i].left, r[j].left) > 1 && Math.min(r[i].bottom, r[j].bottom) - Math.max(r[i].top, r[j].top) > 1) n++; return n; });
+        const r0 = await rowsOf();
+        await pg.click('#opts'); await pg.selectOption('#fs', '17'); await pg.selectOption('#space', 'wide'); await pg.waitForTimeout(400);
+        const r1 = await rowsOf(), lh = await pg.evaluate(() => getComputedStyle(document.body).lineHeight);
+        ok(r1 > r0 * 1.2 && (await overlaps()) === 0, `spacing: Wide rows ${r0} to ${r1} px, no two tree labels overlap (largest text)`);
+        ok(parseFloat(lh) > 15 * 1.6, `spacing: Wide line height is ${lh}`);
+        await pg.selectOption('#motion', 'reduced'); await pg.selectOption('#hue', 'hcd');
+        await pg.reload(); await ready(pg);
+        const back = await pg.evaluate(() => ['hue', 'font', 'space', 'motion'].map((k) => document.getElementById(k).value));
+        ok(JSON.stringify(back) === JSON.stringify(['hcd', 'atkinson', 'wide', 'reduced']), `options survive a reload: ${back.join(' ')}`);
+        for (const u of ['/about.html', '/genre/techno.html']) {
+          await pg.goto(BASE + u);
+          const a = await attrs(pg);
+          ok(JSON.stringify(a) === JSON.stringify(['hcd', 'atkinson', 'wide', 'reduced', null]) && (await pg.evaluate(() => getComputedStyle(document.body).backgroundColor)) === HUES.hcd && /Atkinson/.test(await pg.evaluate(() => getComputedStyle(document.body).fontFamily)), `${u}: theme, font, spacing and motion apply from the stored choice`);
+        }
+        await pg.goto(BASE + '/'); await ready(pg);
+        await pg.click('#opts'); await pg.click('#resetOpts'); await pg.waitForTimeout(300);
+        const keys = await pg.evaluate(() => ['hue', 'fs', 'sort', 'font', 'space', 'motion', 'focus', 'calm'].map((k) => localStorage.getItem(k)));
+        const a2 = await attrs(pg);
+        ok(keys.every((k) => k === null) && a2.every((x) => x === null) && (await pg.inputValue('#fs')) === '13' && (await pg.inputValue('#font')) === 'std', 'Reset options clears every stored look choice and the page returns to the default');
+        await c.close();
+      }
+      { // motion: Reduced = one move, never travelling, whatever the device says; Full animates under a reduced-motion device
+        const journey = async (rm, motion) => {
+          const { c, pg } = await look(rm);
+          await pg.click('#opts'); if (motion) await pg.selectOption('#motion', motion); await pg.keyboard.press('Escape');
+          await pg.evaluate(() => { window.__ever = false; setInterval(() => { if (window.travelling) window.__ever = true; }, 40); });
+          await pg.fill('#q', 'acid techno'); await pg.locator('#hits button').first().click();
+          await pg.waitForTimeout(1800);
+          const r = await pg.evaluate(() => ({ ever: window.__ever, reduce: window.reduce, sel: (d3.select('#nodes g.node.sel').datum() || { data: {} }).data.name }));
+          await pg.waitForFunction(() => !window.travelling, null, { timeout: 60000 }); await c.close(); return r;
+        };
+        const rr = await journey('no-preference', 'reduced');
+        ok(!rr.ever && rr.reduce && rr.sel, `motion Reduced: the search arrives in one move (${rr.sel}), travelling never true`);
+        const rd = await journey('reduce', '');
+        ok(!rd.ever && rd.reduce, 'motion Match my device: a reduced-motion device gives one move');
+        const rf = await journey('reduce', 'full');
+        ok(rf.ever && !rf.reduce, 'motion Full: the journey animates although the device asks for less');
+      }
+      { // focus mode
+        const { c, pg } = await look();
+        await pg.goto(BASE + '/?g=techno'); await ready(pg); await pg.waitForTimeout(900);
+        const shown = () => pg.evaluate(() => { const s = d3.select('#nodes g.node.sel').datum(), ds = d3.selectAll('#nodes g.node:not(.out)').data(), ok = new Set(s.ancestors().concat(s.descendants()));
+          return { n: ds.length, outside: ds.filter((d) => !ok.has(d)).length, tab: document.querySelectorAll('#nodes g.node[tabindex="0"]').length }; });
+        const before = await shown();
+        await pg.keyboard.press('Tab'); await pg.focus('#nodes g.node.sel'); await pg.keyboard.press('ArrowDown');   // the keyboard focus moves to a sibling
+        await pg.click('#opts'); await pg.check('#focusMode'); await pg.waitForTimeout(800);
+        const on = await shown();
+        ok(before.outside > 0 && on.outside === 0 && on.n < before.n, `focus mode: ${before.n} genres shown become ${on.n}, none outside the focus set`);
+        ok(on.tab === 1, 'focus mode: the keyboard focus does not stay on a hidden genre (one tab stop)');
+        await pg.keyboard.press('Escape'); await pg.focus('#nodes g.node.sel'); await pg.keyboard.press('ArrowLeft'); await pg.waitForTimeout(200);
+        ok(await pg.evaluate(() => !!document.activeElement.closest('#nodes g.node')), 'focus mode: arrow keys still move to a shown genre');
+        await pg.reload(); await ready(pg); await pg.waitForTimeout(900);
+        ok((await shown()).outside === 0 && await pg.evaluate(() => document.getElementById('focusMode').checked), 'focus mode survives a reload');
+        await pg.click('#opts'); await pg.uncheck('#focusMode'); await pg.waitForTimeout(800);
+        ok((await shown()).n >= before.n, 'focus mode off: the other genres show again');
+        await c.close();
+      }
+      { // calm mode: no badges, no count line, no tip, no hover effects; the card keeps its numbers
+        const { c, pg } = await look();
+        const bad = () => pg.evaluate(() => document.querySelectorAll('#nodes g.node:not(.out) text .cnt').length);
+        const b0 = await bad(), t0 = await pg.isVisible('#tip'), m0 = await pg.evaluate(() => getComputedStyle(document.getElementById('meta')).display);
+        await pg.click('#opts'); await pg.check('#calm'); await pg.waitForTimeout(300);
+        ok(b0 > 0 && t0 && (await bad()) === 0 && !(await pg.isVisible('#tip')) && (await pg.evaluate(() => getComputedStyle(document.getElementById('meta')).display)) === 'none', `calm mode: ${b0} badges, the tip and the count line are hidden (count line was ${m0})`);
+        ok(await pg.evaluate(() => window.reduce === true && document.getElementById('motion').disabled && document.getElementById('motion').value === 'reduced'), 'calm mode: motion is forced to Reduced');
+        await pg.keyboard.press('Escape');
+        const node = pg.locator('#nodes g.node.shut text').nth(3); const fill0 = await node.evaluate((e) => getComputedStyle(e).fill);
+        await node.hover({ force: true }); ok((await node.evaluate((e) => getComputedStyle(e).fill)) === fill0, 'calm mode: hover does not change the genre colour');
+        await pg.reload(); await ready(pg);
+        ok(await pg.evaluate(() => document.getElementById('calm').checked && document.documentElement.hasAttribute('data-calm')), 'calm mode survives a reload');
+        await pg.goto(BASE + '/privacy.html');
+        ok((await attrs(pg))[4] === '1' && (await attrs(pg))[3] === 'reduced', 'calm mode reaches the generated pages');
+        const mp = await newPage(c, errs); await mp.goto(BASE + '/?g=techno'); await ready(mp); await mp.waitForTimeout(600);
+        ok(/\d/.test(await mp.locator('#card').innerText()), 'calm mode: the detail card keeps its numbers');
+        await c.close();
+      }
+      { // phone: the panel fits, targets are 44 px, the tab order is sensible
+        const { c, pg } = await look('no-preference', 390);
+        await pg.click('#opts');
+        const g = await pg.evaluate(() => { const p = document.getElementById('panel').getBoundingClientRect(), hs = [...document.querySelectorAll('#panel select, #panel button, #panel .chk, #panel input[type=range]')].filter((e) => e.offsetParent).map((e) => [e.id || e.className, e.getBoundingClientRect().height]);
+          return { x: p.x, r: p.right, b: p.bottom, hs, flow: document.documentElement.scrollWidth <= window.innerWidth }; });
+        ok(g.x >= 0 && g.r <= 390.5 && g.b <= 800.5 && g.flow && g.hs.every(([, h]) => h >= 43.5), `phone: the options panel fits (${Math.round(g.r)} px wide) and its controls are 44 px high${g.hs.filter(([, h]) => h < 43.5).map(String).join(' ')}`);
+        await pg.focus('#hue'); const order = [];
+        for (let i = 0; i < 12; i++) { await pg.keyboard.press('Tab'); order.push(await pg.evaluate(() => document.activeElement.id)); }
+        const want = ['fs', 'sort', 'font', 'space', 'motion', 'focusMode', 'calm', 'follow'], at = want.map((x) => order.indexOf(x));
+        ok(at.every((x, i) => x >= 0 && (i === 0 || x > at[i - 1])), `keyboard: the new controls come in a sensible order (${order.join(' ')})`);
+        await c.close();
+      }
+    }
     // mobile
     const mctx = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, deviceScaleFactor: 2 });
     const m = await newPage(mctx, errs);

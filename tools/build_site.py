@@ -37,7 +37,7 @@ SRC_NAMES = {"discogs": "Discogs", "musicbrainz": "MusicBrainz", "wikidata": "Wi
 
 CSS = """\
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font:calc(var(--fs,13px)*16/13)/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+body{margin:0;background:var(--bg);color:var(--text);font:calc(var(--fs,13px)*16/13)/1.55 var(--font)}
 a{color:var(--ink)}
 :focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 header,main,footer{max-width:46rem;margin:0 auto;padding:0 16px}
@@ -48,7 +48,7 @@ header{padding-top:12px;padding-bottom:8px;display:flex;flex-wrap:wrap;align-ite
 .site small{display:block;width:max-content;font-weight:400;color:var(--muted);font-size:.6em}   /* start value; the script fits it to the name width */
 nav.main ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:0 4px}
 nav.main a{display:inline-flex;align-items:center;min-height:44px;padding:0 8px;color:var(--text);text-decoration:none;border-bottom:2px solid transparent}
-nav.main a:hover{border-bottom-color:var(--line)}
+:where(:root:not([data-calm])) nav.main a:hover{border-bottom-color:var(--line)}
 nav.main a[aria-current]{border-bottom-color:var(--ink);font-weight:650}
 .skip{position:absolute;left:8px;top:-60px;z-index:10;background:var(--panel);color:var(--text);padding:10px 14px;border:1px solid var(--ink);border-radius:6px}
 .skip:focus{top:8px}
@@ -67,14 +67,14 @@ ul.ev{margin:2px 0 8px;padding-left:18px;color:var(--muted);font-size:14px}
 ul.ev li{margin:2px 0;overflow-wrap:anywhere}
 .pill{display:inline-block;border:1px solid var(--ink);color:var(--ink);border-radius:99px;padding:0 8px;font-size:13px;font-weight:650}
 .btn{display:inline-block;margin-top:20px;padding:10px 16px;min-height:44px;border:1px solid var(--ink);border-radius:6px;text-decoration:none;font-weight:600}
-.btn:hover{background:var(--panel)}
+:where(:root:not([data-calm])) .btn:hover{background:var(--panel)}
 .az{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0;padding:0;list-style:none}
 .az a{display:inline-block;min-width:44px;min-height:44px;line-height:42px;text-align:center;border:1px solid var(--line);border-radius:6px;text-decoration:none}
 footer{margin-top:40px;padding-top:16px;padding-bottom:32px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
 footer p{margin:4px 0}
 footer a{display:inline-block;padding:10px 4px}
 main p,main li{max-width:40rem}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media (prefers-reduced-motion:reduce){:root:not([data-motion=full]) *{transition:none!important;animation:none!important}}
 """
 
 # Sets the tagline font size so the tagline is as wide as the name. The viewer has the same script.
@@ -133,11 +133,15 @@ def theme_css(index_src: str) -> str:
 
 
 def look_script(css: str) -> str:
-    """Apply the viewer's stored theme and text size before first paint. Same keys as the viewer: hue, fs."""
+    """Apply the viewer's stored look before first paint. Same keys as the viewer: hue, fs, font, space, motion, calm."""
     hues = re.findall(r'data-hue="(\w+)"\]\{', css)
     return ("<script>try{var d=document.documentElement,h=localStorage.getItem('hue'),f=+localStorage.getItem('fs');"
             f"if({json.dumps(hues)}.indexOf(h)>=0)d.setAttribute('data-hue',h);"
-            "if(f===13||f===15||f===17)d.style.setProperty('--fs',f+'px')}catch(e){}</script>\n")
+            "if(f===13||f===15||f===17)d.style.setProperty('--fs',f+'px');"
+            "var g=function(k){return localStorage.getItem(k)},c=g('calm')==='1',m=g('motion');"
+            "if(g('font')==='atkinson')d.setAttribute('data-font','atkinson');if(g('space')==='wide')d.setAttribute('data-space','wide');"
+            "if(c)d.setAttribute('data-calm','1');if(c||m==='reduced')d.setAttribute('data-motion','reduced');else if(m==='full')d.setAttribute('data-motion','full')"
+            "}catch(e){}</script>\n")
 
 
 LOOK = ""   # set in main() from the theme CSS
@@ -308,7 +312,8 @@ def info_pages(doc: dict, nodes: dict, parents, kids) -> dict:
 <h2>What your browser stores</h2>
 <p>The viewer stores your choices in your browser, on your device only. It never sends them anywhere.</p>
 <ul class="plain">
-<li><strong>Theme</strong> and <strong>text size</strong>, so every page uses your look.</li>
+<li><strong>Theme</strong>, <strong>text size</strong>, <strong>font</strong>, <strong>spacing</strong>, <strong>motion</strong> and <strong>calm mode</strong>, so every page uses your look.</li>
+<li><strong>Focus mode</strong> on or off.</li>
 <li><strong>Order</strong> of the genres in the tree.</li>
 <li><strong>Key open or closed</strong> and <strong>first-use tip closed</strong>.</li>
 </ul>
@@ -327,24 +332,45 @@ def info_pages(doc: dict, nodes: dict, parents, kids) -> dict:
 <ul class="plain">
 <li>The tree is one tab stop. The arrow keys move through it.</li>
 <li>You can reach the search results with the keyboard.</li>
-<li>On a phone, buttons and links are at least 44 px high.</li>
-<li>Pages load without script errors.</li>
+<li>On a phone, buttons and links are at least 44 px high. The options panel fits on a 390 px wide screen.</li>
+<li>Pages load without script errors and without a request to another site.</li>
+<li>The two high contrast themes have a contrast ratio of 7 or more for text, and 3 or more for lines. The test computes the ratios from the theme colours.</li>
+<li>The colour-safe theme has a contrast ratio of 4.5 or more for every text and accent colour.</li>
+<li>The font file loads only after you pick the font. No two tree labels overlap in the Wide spacing.</li>
+<li>With motion set to Reduced, a search moves to the genre in one step. With Full, it animates when your device asks for less.</li>
+<li>Focus mode hides the genres outside the focus set. Calm mode hides the counts and the tip.</li>
+<li>Each choice stays after a reload and applies on the other pages. "Reset options" clears them.</li>
 </ul>
+<h2>Options you can set</h2>
+<p>Open Options in the viewer. Your choices stay in your browser.</p>
+<ul class="plain">
+<li><strong>Theme:</strong> light and dark themes, two high contrast themes, and one colour-safe theme in blue and orange.</li>
+<li><strong>Text size:</strong> three sizes.</li>
+<li><strong>Font:</strong> Standard, or Atkinson Hyperlegible. The site hosts the font file itself.</li>
+<li><strong>Spacing:</strong> Standard, or Wide. Wide adds row height, line height, and space between letters and words.</li>
+<li><strong>Motion:</strong> Match my device, Reduced or Full.</li>
+<li><strong>Focus mode:</strong> shows only the selected genre, its path and its sub-genres.</li>
+<li><strong>Calm mode:</strong> one switch for a quiet page. It reduces motion, hides the counts and the first-use tip, and removes hover effects.</li>
+<li><strong>Reset options:</strong> clears all of these.</li>
+</ul>
+<p>The theme, text size, font, spacing, motion and calm choices also apply on these information pages and on the genre pages.</p>
 <h2>What works but has no test</h2>
 <ul class="plain">
 <li>The theme menu has light and dark themes. You can match your device.</li>
 <li>The text size option has three sizes.</li>
 <li>The viewer code reads the reduced-motion setting of your device.</li>
+<li>In the tree, a genre with sub-genres has a larger marker with a plus or minus sign. Main genres have a filled marker. In the point cloud a main genre is also a larger dot. Shape, fill and size carry this meaning, not colour alone.</li>
 </ul>
 <h2>What is not checked</h2>
 <ul class="plain">
 <li>No screen reader test was done.</li>
 <li>No formal WCAG audit was done.</li>
+<li>No person with low vision, dyslexia or colour-vision difference tried the options. Only the contrast numbers were computed.</li>
 <li>The tree is dense. It is hard to use with a screen reader or a small screen.</li>
 </ul>
 <p>The {a("genre/", "A to Z list")} and the genre pages use plain HTML. They are an alternative to the tree.</p>
 <h2>Report a problem</h2>
-<p>{a(REPO + "/issues/new/choose", "Open a GitHub issue")} and say what you could not do. More options will come later.</p>
+<p>{a(REPO + "/issues/new/choose", "Open a GitHub issue")} and say what you could not do. </p>
 """)
     return P
 

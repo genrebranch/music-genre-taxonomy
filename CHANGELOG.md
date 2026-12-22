@@ -6,6 +6,7 @@ All notable changes to the data, schema, documents and tools. The format follows
 
 ### Added
 
+- **Accessibility options:** the Options panel has two high contrast themes, one colour-safe theme (blue and orange), a font menu (Atkinson Hyperlegible, self-hosted in `site/vendor/`), Wide spacing, a Motion menu (Match my device, Reduced, Full), Focus mode, Calm mode and a Reset options button. Each choice is stored, and the information and genre pages apply the theme, font, spacing, motion and calm choices. In the point cloud a main genre is also a larger dot. The Accessibility and Privacy pages list the options. Tests compute the contrast ratios.
 - **Meta data:** every page has its own title and description, `og:locale`, `og:image:alt`, a Twitter image alt and links to the JSON data file and `llms.txt`. Genre descriptions come from the data (parents, subgenres, aliases, link sources). The build fails on a duplicate title or description.
 - **Structured data:** the viewer has `Dataset` (version, date, licence, creator, downloads for JSON and CSV) and `WebSite`, both written from the data at build time. Genre pages add `sameAs` for Discogs and a `DefinedTermSet`. The A to Z page has `CollectionPage`. Information pages have `WebPage` or `AboutPage`.
 - **Sitemap:** `<lastmod>` on genre pages and the A to Z page, from the date of the data version in this file.
@@ -16,6 +17,7 @@ All notable changes to the data, schema, documents and tools. The format follows
 
 ### Changed
 
+- **Escape at the top level:** when Escape closes the last open level, the view zooms to show all genres.
 - **Label:** the viewer and the pages say "Main genre" where they said "Tag level". A main genre is a good value for a file's genre tag. The data field `tag_level` keeps its name.
 - **Shared look:** all generated pages (genre pages, A to Z, 404 and the new pages) share one header with the Genre Branch mark, a menu, a skip link and one footer. They apply the theme and text size that the visitor chose in the viewer. The theme colours have one home, `site/index.html`; the build copies them into `site.css`.
 - **Name:** generated pages and `og:site_name` say "Genre Branch". The viewer footer links to the new pages.

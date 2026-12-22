@@ -48,6 +48,26 @@
 :root[data-hue="grove"]{--bg:#edf6eb;--panel:#deecdf;--line:#aabfb1;--text:#122f26;--muted:#405d50;--accent:#00785f;--ink:#00624e;color-scheme:light}
 :root[data-hue="orchid"]{--bg:#28192e;--panel:#37233e;--line:#67496c;--text:#fff3fc;--muted:#d7b9d5;--accent:#ffade0;--ink:#ffade0;color-scheme:dark}
 :root[data-hue="mono"]{--bg:#ffffff;--panel:#f7f7f7;--line:#a0a0a0;--text:#080808;--muted:#404040;--accent:#080808;--ink:#080808;color-scheme:light}
+/* High contrast: every text and line pair is 7:1 or more on the background. Colour-safe: blue and orange tell apart with red-green
+   colour-vision difference; every pair is 4.5:1 or more. The tests compute these ratios from the variables. */
+:root[data-hue="hcl"]{--bg:#fcfcfc;--panel:#eeeeee;--line:#595959;--text:#000000;--muted:#333333;--accent:#0a0a8f;--ink:#0a0a8f;color-scheme:light}
+:root[data-hue="hcd"]{--bg:#000000;--panel:#1a1a1a;--line:#8c8c8c;--text:#ffffff;--muted:#dcdcdc;--accent:#ffff66;--ink:#ffff66;color-scheme:dark}
+:root[data-hue="safe"]{--bg:#fffdf8;--panel:#f1f0ec;--line:#767676;--text:#111111;--muted:#4a4a4a;--accent:#a84a00;--ink:#00608f;color-scheme:light}
+/* Thicker lines and focus rings in the two high contrast themes. */
+:root[data-hue="hcl"] :focus-visible,:root[data-hue="hcd"] :focus-visible{outline-width:3px}
+:root[data-hue="hcl"] .link,:root[data-hue="hcd"] .link,:root[data-hue="hcl"] .node .stem,:root[data-hue="hcd"] .node .stem,
+:root[data-hue="hcl"] .node .spine,:root[data-hue="hcd"] .node .spine{stroke-width:1.8;opacity:1}
+:root[data-hue="hcl"] .node circle.m,:root[data-hue="hcd"] .node circle.m,:root[data-hue="hcl"] .node .port,:root[data-hue="hcd"] .node .port{stroke-width:2.2}
+:root[data-hue="hcl"] .node .trace,:root[data-hue="hcd"] .node .trace,:root[data-hue="hcl"] .link.trail,:root[data-hue="hcd"] .link.trail{stroke-width:3}
+/* Look options. Font: self-hosted, requested only when the visitor picks it. Spacing, motion and calm: attributes on <html>. */
+@font-face{font-family:"Atkinson Hyperlegible";font-weight:400;font-style:normal;font-display:swap;src:url(vendor/AtkinsonHyperlegible-Regular.woff2) format("woff2")}
+@font-face{font-family:"Atkinson Hyperlegible";font-weight:700;font-style:normal;font-display:swap;src:url(vendor/AtkinsonHyperlegible-Bold.woff2) format("woff2")}
+:root[data-font="atkinson"]{--font:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+:root[data-space="wide"] body{line-height:1.8;letter-spacing:.04em;word-spacing:.12em}
+:root[data-space="wide"] :is(button,select,input){letter-spacing:inherit;word-spacing:inherit}
+:root[data-space="wide"] .node text{letter-spacing:.04em;word-spacing:.12em}
+:root[data-motion="reduced"] *,:root[data-calm] *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+:root[data-calm] #tip,:root[data-calm] .meta{display:none!important}
 
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
@@ -69,11 +89,11 @@ h1 small{display:block;width:max-content;font-size:10.6px;font-weight:400;color:
 input,button,select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 10px;min-height:36px}
 input{width:100%}
 button,select{cursor:pointer}
-button:hover,select:hover{border-color:var(--muted)}
+:where(:root:not([data-calm])) button:hover,:where(:root:not([data-calm])) select:hover{border-color:var(--muted)}
 #hits{position:absolute;top:calc(100% + 4px);left:0;right:0;z-index:6;background:var(--panel);border:1px solid var(--line);border-radius:8px;
   max-height:50vh;overflow:auto;margin:0;padding:4px;list-style:none;box-shadow:0 8px 24px rgba(0,0,0,.18)}
 #hits button{display:flex;justify-content:space-between;gap:8px;width:100%;border:0;background:none;text-align:left;padding:6px 8px}
-#hits button:hover,#hits button:focus-visible{background:var(--bg)}
+:where(:root:not([data-calm])) #hits button:hover,#hits button:focus-visible{background:var(--bg)}
 #hits small{color:var(--muted)}
 #hits .none{padding:6px 8px;color:var(--muted)}
 .seg{display:inline-flex;flex:none;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--bg)}
@@ -82,7 +102,8 @@ button:hover,select:hover{border-color:var(--muted)}
 #opts{display:inline-flex;align-items:center;gap:6px;flex:none}
 #opts[aria-expanded="true"]{border-color:var(--ink)}
 #panel{position:absolute;top:calc(100% + 6px);right:max(16px,env(safe-area-inset-right));width:320px;max-width:calc(100vw - 20px);z-index:9;display:grid;gap:10px;
-  background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+  background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;box-shadow:0 8px 24px rgba(0,0,0,.18);max-height:calc(100dvh - 72px);overflow-y:auto}
+#panel .hint{color:var(--muted);font-size:12px;margin:-6px 0 0}
 #panel h2{font-size:13px;margin:0;color:var(--muted);font-weight:600}
 #panel > *{min-width:0}
 #panel .row{display:flex;align-items:center;gap:10px;min-height:36px}
@@ -136,7 +157,7 @@ button:hover,select:hover{border-color:var(--muted)}
 /* Outside the focus set: muted text. Both muted colours keep 4.5:1 on the background. */
 .node.dim text{fill:var(--muted)}
 .node.dim circle.m{opacity:.6}
-.node:hover text{fill:var(--ink)}
+:where(:root:not([data-calm])) .node:hover text{fill:var(--ink)}
 .node.sel text,.node:focus-visible text{fill:var(--ink);font-weight:700;font-size:calc(var(--fs,13px) + 1px)}
 .node.sel circle.m,.node:focus-visible circle.m{stroke:var(--ink)}
 /* Point cloud view: packed circles, no simulation. One dot = one genre; an outline = a genre with sub-genres; a family = one top genre. */
@@ -162,7 +183,7 @@ button:hover,select:hover{border-color:var(--muted)}
 .tools .grp{display:flex;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
 .tools button{display:flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:0;background:none;padding:6px 10px;min-width:38px;white-space:nowrap}
 .tools button + button{border-left:1px solid var(--line)}
-.tools button:hover{background:var(--bg)}
+:where(:root:not([data-calm])) .tools button:hover{background:var(--bg)}
 /* ---- key: what the marks mean, and how to move ---- */
 .legend{position:absolute;left:max(16px,env(safe-area-inset-left));bottom:12px;z-index:3;max-width:min(360px,calc(100% - 32px));font-size:13px;color:var(--muted);
   background:var(--panel);border:1px solid var(--line);border-radius:10px}
@@ -189,7 +210,7 @@ body[data-mode="tree"] .only-cloud,body[data-mode="cloud"] .only-tree{display:no
 #card .jump small{color:var(--muted);text-decoration:none}
 #card .links{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 #card .links a{color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 10px;text-decoration:none;font-size:13px}
-#card .links a:hover{border-color:var(--ink);color:var(--ink)}
+:where(:root:not([data-calm])) #card .links a:hover{border-color:var(--ink);color:var(--ink)}
 #card .note{color:var(--muted);font-size:12px;margin:8px 0 0}
 #card .page,#card .sug{display:inline-block;margin-top:10px}
 #card .sug{margin-left:14px}
@@ -231,7 +252,7 @@ body[data-mode="tree"] .only-cloud,body[data-mode="cloud"] .only-tree{display:no
   .foot{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;scrollbar-width:none;font-size:12px;padding-left:10px;padding-right:10px}
   .foot::-webkit-scrollbar{display:none}
 }
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+@media (prefers-reduced-motion:reduce){:root:not([data-motion=full]) *{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body data-mode="tree">
@@ -270,6 +291,9 @@ body[data-mode="tree"] .only-cloud,body[data-mode="cloud"] .only-tree{display:no
         <option value="grove">Grove: light, green</option>
         <option value="orchid">Orchid: dark, plum</option>
         <option value="mono">Mono: light, black and white</option>
+        <option value="hcl">High contrast: light</option>
+        <option value="hcd">High contrast: dark</option>
+        <option value="safe">Colour-safe: light, blue and orange</option>
       </select></label>
     <label class="row"><span>Text size</span>
       <select id="fs">
@@ -285,9 +309,29 @@ body[data-mode="tree"] .only-cloud,body[data-mode="cloud"] .only-tree{display:no
         <option value="size">Largest first</option>
         <option value="tag">Main genres first</option>
       </select></label>
+    <label class="row"><span>Font</span>
+      <select id="font">
+        <option value="std">Standard</option>
+        <option value="atkinson">Atkinson Hyperlegible</option>
+      </select></label>
+    <label class="row"><span>Spacing</span>
+      <select id="space">
+        <option value="std">Standard</option>
+        <option value="wide">Wide</option>
+      </select></label>
+    <label class="row"><span>Motion</span>
+      <select id="motion" aria-describedby="motionHint">
+        <option value="device">Match my device</option>
+        <option value="reduced">Reduced</option>
+        <option value="full">Full</option>
+      </select></label>
+    <p class="hint" id="motionHint">Full animates even if your device asks for less.</p>
+    <label class="chk"><input type="checkbox" id="focusMode"> Focus mode: show only the selected genre, its path and its sub-genres</label>
+    <label class="chk"><input type="checkbox" id="calm"> Calm mode: no motion, no counts, no tip</label>
     <label class="chk"><input type="checkbox" id="follow" checked> Follow the selected genre</label>
     <label class="row" id="zoomBox"><span>Zoom</span><input type="range" id="zoomLvl" min="0" max="100" value="53" aria-label="Zoom level for the selected genre"></label>
     <label class="chk" id="rootsBox" hidden><input type="checkbox" id="roots"> Show root genres</label>
+    <button type="button" id="resetOpts">Reset options</button>
   </div>
 </header>
 <main class="stage">
@@ -311,7 +355,7 @@ body[data-mode="tree"] .only-cloud,body[data-mode="cloud"] .only-tree{display:no
           <li class="only-tree"><svg class="k" viewBox="0 0 18 18" aria-hidden="true"><path d="M0 9h18" stroke="var(--muted)" stroke-width="1.6"/></svg><span><b>Line:</b> parent from Wikidata or MusicBrainz</span></li>
           <li class="only-tree"><svg class="k" viewBox="0 0 18 18" aria-hidden="true"><path d="M0 9h18" stroke="var(--muted)" stroke-width="1.6" stroke-dasharray="4 3"/></svg><span><b>Dashed line:</b> parent from Discogs</span></li>
           <li class="only-cloud"><svg class="k" viewBox="-9 -9 18 18" aria-hidden="true"><circle r="3" fill="var(--muted)"/></svg><span><b>Dot:</b> one genre</span></li>
-          <li class="only-cloud"><svg class="k" viewBox="-9 -9 18 18" aria-hidden="true"><circle r="3" fill="var(--ink)"/></svg><span><b>Coloured dot:</b> main genre, a good value for a file tag</span></li>
+          <li class="only-cloud"><svg class="k" viewBox="-9 -9 18 18" aria-hidden="true"><circle r="4.2" fill="var(--ink)"/></svg><span><b>Larger coloured dot:</b> main genre, a good value for a file tag</span></li>
           <li class="only-cloud"><svg class="k" viewBox="-9 -9 18 18" aria-hidden="true"><circle r="7" fill="none" stroke="var(--muted)" stroke-width="1.2"/><circle r="1.6" fill="var(--muted)"/></svg><span><b>Circle:</b> a genre and its sub-genres. A large circle is one top genre</span></li>
           <li class="only-cloud"><svg class="k" viewBox="-9 -9 18 18" aria-hidden="true"><circle r="4" fill="var(--bg)" stroke="var(--ink)" stroke-width="2.4"/></svg><span><b>Ring:</b> the selected genre</span></li>
         </ul>
@@ -356,7 +400,7 @@ body[data-mode="tree"] .only-cloud,body[data-mode="cloud"] .only-tree{display:no
 "use strict";
 var SRC = {discogs:'Discogs', musicbrainz:'MusicBrainz', wikidata:'Wikidata', hand:'Hand-added'};
 function rank(p){ return p.source === 'wikidata' && p.basis === 'sourced' ? 0 : p.source === 'musicbrainz' ? 1 : p.source === 'wikidata' ? 2 : 3; }
-var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var reduce = false;   /* live: set by applyLook from the Motion option, Calm mode and the device */
 var pace = 1;   /* time scale of one change; a search journey sets it so one level takes SEARCH_STEP_MS */
 var SEARCH_STEP_MS = 1200;   /* time for each level the focus travels, up or down */
 var SEARCH_UP_MAX = 2;   /* more levels up than this: the journey starts again at the root */
@@ -368,7 +412,7 @@ var ms = function(n){ return reduce ? 0 : Math.round(n * pace); };
 var $ = function(id){ return document.getElementById(id); };
 
 /* ---- hue ---- */
-var HUES = ['chalk','frost','slate','dusk','press','acid','cobalt','grove','orchid','mono'];
+var HUES = ['chalk','frost','slate','dusk','press','acid','cobalt','grove','orchid','mono','hcl','hcd','safe'];
 var hueSel = $('hue');
 function setHue(v){
   if (HUES.indexOf(v) < 0) { document.documentElement.removeAttribute('data-hue'); v = ''; }
@@ -380,6 +424,24 @@ hueSel.addEventListener('change', function(){
   try { localStorage.setItem('hue', hueSel.value); } catch (e) {}
 });
 try { setHue(localStorage.getItem('hue') || ''); } catch (e) {}
+
+/* ---- look options: font, spacing, motion, calm. Same keys as the head script of the other pages. ---- */
+var calm = false, onLook = function(){}, mqRm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+function pickOf(k, ok){ var v = store(k); return ok.indexOf(v) < 0 ? ok[0] : v; }
+function attr(k, v){ if (v) document.documentElement.setAttribute(k, v); else document.documentElement.removeAttribute(k); }
+function applyLook(){
+  var f = pickOf('font', ['std', 'atkinson']), s = pickOf('space', ['std', 'wide']), m = pickOf('motion', ['device', 'reduced', 'full']);
+  calm = store('calm') === '1';
+  attr('data-font', f === 'atkinson' ? f : ''); attr('data-space', s === 'wide' ? s : ''); attr('data-motion', calm ? 'reduced' : m === 'device' ? '' : m); attr('data-calm', calm ? '1' : '');
+  reduce = calm || m === 'reduced' || (m === 'device' && !!(mqRm && mqRm.matches));
+  $('font').value = f; $('space').value = s; $('motion').value = calm ? 'reduced' : m; $('motion').disabled = calm; $('calm').checked = calm;
+  if (f === 'atkinson' && document.fonts) { document.fonts.load('400 13px "Atkinson Hyperlegible"'); document.fonts.load('700 13px "Atkinson Hyperlegible"'); }   /* the only request for the font files */
+  onLook();
+}
+['font', 'space', 'motion'].forEach(function(k){ $(k).addEventListener('change', function(){ store(k, $(k).value); applyLook(); }); });
+$('calm').addEventListener('change', function(){ store('calm', $('calm').checked ? '1' : '0'); applyLook(); });
+if (mqRm && mqRm.addEventListener) mqRm.addEventListener('change', applyLook);
+applyLook();
 
 /* ---- options panel, key, first-use tip ---- */
 function store(k, v){ try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
@@ -454,10 +516,29 @@ function start(D){
   function setSize(v){
     FS = [13, 15, 17].indexOf(+v) < 0 ? 13 : +v; $('fs').value = FS;
     document.documentElement.style.setProperty('--fs', FS + 'px');
-    ROW = Math.round((coarse ? 28 : 22) * FS / 13); layout.nodeSize([ROW, 230]);
+    var wide = document.documentElement.getAttribute('data-space') === 'wide';   /* Wide spacing: taller rows, spaced text */
+    ROW = Math.round((coarse ? 28 : 22) * FS / 13 * (wide ? 1.4 : 1)); layout.nodeSize([ROW, 230]);
     cx2.font = '700 ' + (FS + 1) + 'px ' + getComputedStyle(document.body).fontFamily; tws.clear();
+    cx2.letterSpacing = wide ? (.04 * (FS + 1)).toFixed(2) + 'px' : '0px'; cx2.wordSpacing = wide ? (.12 * (FS + 1)).toFixed(2) + 'px' : '0px';
   }
   setSize(store('fs'));
+  /* Focus mode: the selected genre, its path (siblings cut) and the genres below it. The rest is out of the tree, not dimmed. */
+  var fmode = store('focus') === '1', FCUT = [];
+  $('focusMode').checked = fmode;
+  function focusCut(){
+    FCUT.forEach(function(c){ if (c[0].children === c[2]) c[0].children = c[1]; }); FCUT = [];   /* restore, unless a click changed it */
+    if (!fmode || !sel) return;
+    for (var c = sel; c.parent; c = c.parent) { var p = c.parent; if (p.children && p.children.length > 1 && p.children.indexOf(c) >= 0) { FCUT.push([p, p.children, [c]]); p.children = FCUT[FCUT.length - 1][2]; } }
+  }
+  function shown(d){ for (var x = d; x.parent; x = x.parent) if (!x.parent.children || x.parent.children.indexOf(x) < 0) return false; return true; }
+  $('focusMode').addEventListener('change', function(){ fmode = $('focusMode').checked; store('focus', fmode ? '1' : '0'); halt(); draw(true); if (sel && mode === 'tree') centre(sel, false); });
+  /* A look change: new row height and text widths, then a redraw. The font file arrives later: measure again then. */
+  onLook = function(){ setSize(FS); draw(); if (sel && mode === 'tree') centre(sel, false); };
+  if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', onLook);
+  $('resetOpts').addEventListener('click', function(){
+    ['hue', 'fs', 'sort', 'font', 'space', 'motion', 'focus', 'calm'].forEach(function(k){ try { localStorage.removeItem(k); } catch (e) {} });
+    setHue(''); setSize(null); setOrder('def'); fmode = false; $('focusMode').checked = false; applyLook();
+  });
   $('fs').addEventListener('change', function(){ setSize($('fs').value); store('fs', String(FS)); draw(); if (sel && mode === 'tree') centre(sel, false); });
   function tw(s){ var w = tws.get(s); if (w == null) { w = Math.ceil(cx2.measureText(s).width); tws.set(s, w); } return w; }
   /* Each depth is one column, as wide as its longest shown name. A link starts after that width, so no line runs through a name. */
@@ -507,13 +588,13 @@ function start(D){
   }
   $('sort').addEventListener('change', function(){ setOrder($('sort').value); store('sort', $('sort').value); draw(true); if (sel && mode === 'tree') centre(sel, false); });
 
-  function label(d){ return d.data.name + (!d.children && d._kids ? '  +' + d.size : ''); }
+  function label(d){ return d.data.name + (!calm && !d.children && d._kids ? '  +' + d.size : ''); }
   function pos(d){ return 'translate(' + d.y + ',' + d.x + ')'; }
   /* Draw the tree. With anim, the change runs in two steps on one clock.
      Open: the genres already on the page move to make the space, then the new sub-genres fade in.
      Close: the sub-genres fade out, then the space closes. Without anim, or with reduced motion, the change is at once. */
   function draw(anim){
-    layout(root); columns();
+    focusCut(); layout(root); columns();
     /* Focus set: the selected genre, the path to it and all genres below it. The rest steps back. */
     var F = sel ? new Set(sel.ancestors().concat(sel.descendants())) : null;
     PATH.clear(); if (sel) for (var pc = sel; pc.parent; pc = pc.parent) PATH.set(pc.parent, pc);
@@ -554,7 +635,7 @@ function start(D){
     g.select('rect.hit').attr('y', -ROW / 2).attr('height', ROW).attr('width', function(d){ return d.lw + TX + 22; });
     g.select('text').each(function(d){
       var t = d3.select(this).text(d.data.name);
-      if (!d.children && d._kids) t.append('tspan').attr('class', 'cnt').attr('dx', 6).text('+' + d.size);
+      if (!calm && !d.children && d._kids) t.append('tspan').attr('class', 'cnt').attr('dx', 6).text('+' + d.size);
     });
     g.select('title').text(function(d){ return d._kids ? (d.children ? 'Click to close' : 'Click to open') : d.data.name; });
     g.selectAll('path.spine, path.trace').each(function(d){
@@ -581,7 +662,7 @@ function start(D){
     root.each(function(d){ d.x0 = d.x; d.y0 = d.y; });
     markCloud();
   }
-  function tabs(){ gn.selectAll('g.node:not(.out)').attr('tabindex', function(d){ return d === (kb || sel || root) ? 0 : -1; }); }
+  function tabs(){ if (kb && !shown(kb)) kb = null; gn.selectAll('g.node:not(.out)').attr('tabindex', function(d){ return d === (kb || sel || root) ? 0 : -1; }); }
   function flip(d){ if (d._kids) d.children = d.children ? null : d._kids; }
   function toggle(d){ if (!d._kids) return; halt(); flip(d); draw(true); }
   /* Keyboard. The tree is one tab stop. Up and Down move in the column, Right opens or goes to the first sub-genre,
@@ -605,16 +686,17 @@ function start(D){
     focusOn(k === 'Home' ? col[0] : k === 'End' ? col[col.length - 1] : col[i + (k === 'ArrowDown' ? 1 : -1)]);
   }
   /* Escape: close the deepest open level. A selection or a keyboard focus below it moves up to that level.
-     With no open level, clear the selection. */
+     With no open level, clear the selection. At the top level the view zooms to show all. */
   function closeLevel(){
     var open = root.descendants().filter(function(d){ return d.depth && d.children; });
-    if (!open.length) { if (sel) closeCard(); return; }
+    if (!open.length) { if (sel) closeCard(); fit(); return; }
     var m = d3.max(open, function(d){ return d.depth; }), up = function(x){ while (x && x.depth > m) x = x.parent; return x; };
     halt();
     open.forEach(function(d){ if (d.depth === m) d.children = null; });
     var k = kb && kb.depth > m ? up(kb) : null;
     if (sel && sel.depth > m) { var a = up(sel); pick(a); follow(a); } else draw(true);
     if (k) focusOn(k);
+    if (m === 1) fit();   /* the top level is reached: show all */
   }
   /* Shift+Escape: close each open genre that is not on the path to the selected (or keyboard-focused) genre and not below it. */
   function closeOthers(){
@@ -689,7 +771,7 @@ function start(D){
       .attr('cx', function(d){ return d.x; }).attr('cy', function(d){ return d.y; }).attr('r', function(d){ return d.r; });
     gc.selectAll('circle.dot').data(pts).join('circle')
       .attr('class', function(p){ return 'dot' + (p.n.tag ? ' tag' : '') + (p.root ? ' root' : ''); })
-      .attr('cx', function(p){ return p.x; }).attr('cy', function(p){ return p.y; }).attr('r', function(p){ return p.r * 0.42; })
+      .attr('cx', function(p){ return p.x; }).attr('cy', function(p){ return p.y; }).attr('r', function(p){ return p.r * (p.n.tag ? 0.55 : 0.42); })   /* a main genre is also larger: not colour alone */
       .on('click', function(ev, p){ var d = at.get(p.id); if (d) { pick(d); follow(d); } })
       .append('title').text(function(p){ return p.n.name; });
     gc.selectAll('text.lab').data(pts).join('text')
