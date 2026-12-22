@@ -21,7 +21,9 @@
 <meta name="twitter:title" content="Genre Branch: Music Genre Taxonomy, an interactive tree of 2,456 music genres">
 <meta name="twitter:description" content="Zoomable tree of 2,456 music genres and subgenres with sourced parent links. Open data, CC BY 4.0.">
 <meta name="twitter:image" content="https://genrebranch.com/og.png">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2319191a'/%3E%3Cpath d='M7 16h8M15 16l8-7M15 16l8 7' stroke='%23ebeae6' stroke-width='2' fill='none'/%3E%3Ccircle cx='7' cy='16' r='3' fill='%23ff5a1f'/%3E%3Ccircle cx='24' cy='9' r='3' fill='%23ebeae6'/%3E%3Ccircle cx='24' cy='23' r='3' fill='%23ebeae6'/%3E%3C/svg%3E">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -75,7 +77,7 @@ a{color:var(--ink)}
 .bar{position:relative;z-index:8;display:flex;gap:12px;align-items:center;padding:8px max(16px,env(safe-area-inset-right)) 8px max(16px,env(safe-area-inset-left));
   background:var(--panel);border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:10px;min-width:0;flex:none}
-.brand .mark{width:30px;height:30px;flex:none}
+.brand .mark{width:30px;height:30px;flex:none;color:var(--text)}
 h1{font-size:18px;font-weight:700;margin:0;letter-spacing:-.01em;line-height:1.15;white-space:nowrap}
 h1 small{display:block;font-size:12px;font-weight:400;color:var(--muted);letter-spacing:0}
 .meta{color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -132,6 +134,9 @@ button:hover,select:hover{border-color:var(--muted)}
 .node .port{fill:var(--bg);stroke:var(--muted);stroke-width:1.1}
 .node.hot .stem,.node.hot .spine{stroke:var(--text);opacity:.9}
 .node.hot .port{stroke:var(--text)}
+/* The path from the root to the selected genre, in the highlight colour. */
+.node .trace{fill:none;stroke:var(--ink);stroke-width:1.7}
+.link.trail{stroke:var(--ink);stroke-width:1.7;opacity:1}
 .node .plate{fill:var(--bg)}
 .node circle.m{fill:var(--bg);stroke:var(--muted);stroke-width:1.4}
 .node.tag circle.m{fill:var(--ink);stroke:var(--ink)}
@@ -250,7 +255,7 @@ body[data-mode="tree"] .only-cloud,body[data-mode="cloud"] .only-tree{display:no
      sha512-M7nHCiNUOwFt6Us3r8alutZLm9qMt4s9951uo8jqO4UwJ1hziseL6O3ndFyigx6+LREfZqnhHxYjKRJ8ZQ69DQ== -->
 <header class="bar">
   <div class="brand">
-    <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="var(--text)"/><path d="M7 16h8M15 16l8-7M15 16l8 7" stroke="var(--bg)" stroke-width="2" fill="none"/><circle cx="7" cy="16" r="3" fill="var(--accent)"/><circle cx="24" cy="9" r="3" fill="var(--bg)"/><circle cx="24" cy="23" r="3" fill="var(--bg)"/></svg>
+    <svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><path d="M0 50H100M29 46C50 39 51 15 85 15H100M29 54C50 61 51 85 85 85H100" stroke="currentColor" stroke-width="7.5" fill="none"/><circle cx="28" cy="50" r="15" fill="var(--accent)"/></svg>
     <h1>Genre Branch <small>Music Genre Taxonomy</small></h1>
   </div>
   <span class="meta" id="meta"></span>
@@ -357,7 +362,13 @@ body[data-mode="tree"] .only-cloud,body[data-mode="cloud"] .only-tree{display:no
 var SRC = {discogs:'Discogs', musicbrainz:'MusicBrainz', wikidata:'Wikidata', hand:'Hand-added'};
 function rank(p){ return p.source === 'wikidata' && p.basis === 'sourced' ? 0 : p.source === 'musicbrainz' ? 1 : p.source === 'wikidata' ? 2 : 3; }
 var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-var ms = function(n){ return reduce ? 0 : n; };
+var pace = 1;   /* time scale of one change; a search journey sets it so one level takes SEARCH_STEP_MS */
+var SEARCH_STEP_MS = 1500;   /* time for each level the focus travels, up or down */
+var SEARCH_FAR = 0.55;   /* zoom factor while the focus travels: zoom out first, zoom in at the found genre */
+var far = 1;
+var travelling = false, trip = 0;   /* a search journey runs; its number. A new selection stops it */
+var SEARCH_OPEN = 3;   /* a search result opens this number of levels below the found genre */
+var ms = function(n){ return reduce ? 0 : Math.round(n * pace); };
 var $ = function(id){ return document.getElementById(id); };
 
 /* ---- hue ---- */
@@ -475,6 +486,13 @@ function start(D){
     var px = d.ye - d.y + 3, sx = d.ye - d.y + SP, top = k[0].x - d.x, bot = k[k.length - 1].x - d.x;
     return 'M' + px + ',0H' + sx + 'M' + sx + ',' + (top + (Math.abs(top) >= RC ? RC : 0)) + 'V' + (bot - (Math.abs(bot) >= RC ? RC : 0));
   }
+  /* Highlight path in the parent's own frame: marker to port to spine, then along the spine to the tick of the child on the path. */
+  var PATH = new Map();   /* parent on the path to the selected genre -> its child on the path */
+  function traceD(d){
+    var c = PATH.get(d), k = d.children; if (!c || !k) return '';
+    var sx = d.ye - d.y + SP, dy = c.x - d.x, r = (c === k[0] || c === k[k.length - 1]) && Math.abs(dy) >= RC ? RC : 0;
+    return 'M7,0H' + sx + 'V' + (dy - (dy > 0 ? r : -r));
+  }
   var sel = null;
   /* Order of the genres in one level. "No parent and no child" stays last at the top level in every order. */
   var byNm = function(a, b){ return a.data.name.localeCompare(b.data.name); };
@@ -502,8 +520,9 @@ function start(D){
     layout(root); columns();
     /* Focus set: the selected genre, the path to it and all genres below it. The rest steps back. */
     var F = sel ? new Set(sel.ancestors().concat(sel.descendants())) : null;
+    PATH.clear(); if (sel) for (var pc = sel; pc.parent; pc = pc.parent) PATH.set(pc.parent, pc);
     anim = anim && !reduce;
-    var T = anim ? 280 : 0, T2 = anim ? 220 : 0;
+    var T = anim ? ms(280) : 0, T2 = anim ? ms(220) : 0;
     var u = gn.selectAll('g.node:not(.out)').data(root.descendants(), function(d){ return d.data.id; });
     var nEx = u.exit().size(), moved = false;
     u.each(function(d){ d._n = false; if (Math.abs(d.x - d.x0) > 0.5 || Math.abs(d.y - d.y0) > 0.5) moved = true; });
@@ -517,6 +536,7 @@ function start(D){
     en.append('rect').attr('class', 'hit').attr('x', -10);
     en.append('line').attr('class', 'stem').attr('x1', 7);
     en.append('path').attr('class', 'spine');
+    en.append('path').attr('class', 'trace');
     en.append('rect').attr('class', 'plate').attr('x', TX - 3);
     en.append('circle').attr('class', 'm');
     en.append('circle').attr('class', 'halo').attr('r', 10);
@@ -541,8 +561,8 @@ function start(D){
       if (!d.children && d._kids) t.append('tspan').attr('class', 'cnt').attr('dx', 6).text('+' + d.size);
     });
     g.select('title').text(function(d){ return d._kids ? (d.children ? 'Click to close' : 'Click to open') : d.data.name; });
-    g.select('path.spine').each(function(d){
-      var e = d3.select(this), nd = spineD(d), od = e.attr('d') || '';
+    g.selectAll('path.spine, path.trace').each(function(d){
+      var e = d3.select(this), nd = (e.classed('trace') ? traceD : spineD)(d), od = e.attr('d') || '';
       if (!anim || !nd) e.interrupt().attr('d', nd).style('opacity', null);
       else if (!od) e.attr('d', nd).style('opacity', 0).transition().delay(dE).duration(T2).style('opacity', null);   /* a new spine comes in with its sub-genres */
       else e.transition().delay(dU).duration(T).ease(d3.easeCubicInOut).attr('d', nd).style('opacity', null);
@@ -551,12 +571,12 @@ function start(D){
     lu.exit().classed('out', true).interrupt().transition().duration(dU).style('opacity', 0).remove();
     var le = lu.enter().append('path').attr('d', linkPath);
     if (anim) le.style('opacity', 0);
-    var ln = le.merge(lu).attr('class', function(d){ return 'link ' + (d.target.data.src === 'discogs' ? 'd' : 'w') + (F && F.has(d.source) && F.has(d.target) ? ' on' : ''); });
+    var ln = le.merge(lu).attr('class', function(d){ return 'link ' + (d.target.data.src === 'discogs' ? 'd' : 'w') + (F && F.has(d.source) && F.has(d.target) ? ' on' : '') + (PATH.get(d.source) === d.target ? ' trail' : ''); });
     if (!anim) {
       g.interrupt().attr('transform', pos).style('opacity', null);
       ln.interrupt().attr('d', linkPath).style('opacity', null);
     } else {
-      var stag = function(d){ return dE + Math.min(d.parent ? d.parent.children.indexOf(d) : 0, 14) * 12; };
+      var stag = function(d){ return dE + Math.min(d.parent ? d.parent.children.indexOf(d) : 0, 14) * ms(12); };
       g.filter(function(d){ return !d._n; }).transition().delay(dU).duration(T).ease(d3.easeCubicInOut).attr('transform', pos).style('opacity', null);
       g.filter(function(d){ return d._n; }).transition().delay(stag).duration(T2).ease(d3.easeCubicOut).attr('transform', pos).style('opacity', null);
       ln.filter(function(d){ return !d.target._n; }).transition().delay(dU).duration(T).ease(d3.easeCubicInOut).attr('d', linkPath).style('opacity', null);
@@ -567,7 +587,7 @@ function start(D){
   }
   function tabs(){ gn.selectAll('g.node:not(.out)').attr('tabindex', function(d){ return d === (kb || sel || root) ? 0 : -1; }); }
   function flip(d){ if (d._kids) d.children = d.children ? null : d._kids; }
-  function toggle(d){ if (!d._kids) return; flip(d); draw(true); }
+  function toggle(d){ if (!d._kids) return; halt(); flip(d); draw(true); }
   /* Keyboard. The tree is one tab stop. Up and Down move in the column, Right opens or goes to the first sub-genre,
      Left closes or goes to the parent, Home and End go to the ends of the column, Enter or Space selects. */
   var kb = null;
@@ -614,12 +634,17 @@ function start(D){
       svg.transition().duration(ms(near ? 650 : 460)).ease(d3.easeCubicInOut).call(zoom.transform, d3.zoomIdentity.translate(w / 2 - k * p.x, cy - k * p.y).scale(k));
       return;
     }
-    svg.transition().duration(ms(near ? 650 : 460)).ease(d3.easeCubicInOut).call(zoom.transform, d3.zoomIdentity.translate(w / 2 - k * (d.y + 60), cy - k * d.x).scale(k));
+    /* Wide screen: the card covers the right side, so the genre sits at one third and its sub-genres stay in view. */
+    var cx = window.innerWidth <= 640 ? w / 2 : w / 3;
+    k *= far;
+    svg.transition().duration(ms(near ? 650 : 460)).ease(d3.easeCubicInOut).call(zoom.transform, d3.zoomIdentity.translate(cx - k * (d.y + 60), cy - k * d.x).scale(k));
   }
-  function go(key, near){
+  function halt(){ trip++; travelling = false; }
+  function go(key, near, deep, keep){
     var d = at.get(key); if (!d) return false;
     for (var p = d.parent; p; p = p.parent) if (!p.children) p.children = p._kids;
-    pick(d); centre(d, near);
+    if (deep) (function open(x){ if (!x._kids || x.depth >= d.depth + deep) return; x.children = x._kids; x._kids.forEach(open); })(d);
+    pick(d, keep); centre(d, near);
     return true;
   }
 
@@ -708,8 +733,33 @@ function start(D){
     });
     crumbs.scrollLeft = crumbs.scrollWidth;
   }
-  function closeCard(){ card.hidden = true; sel = null; trail(null); draw(true); setUrl(null); }
-  function pick(d){
+  /* Search journey: the focus goes up from the selected genre to the shared ancestor, then down to the found genre.
+     Each level takes SEARCH_STEP_MS. The last step opens the found genre and shows its card. */
+  function travel(key){
+    var d = at.get(key); if (!d) return false;
+    halt();
+    var down = d.ancestors().reverse().filter(function(x){ return x.depth; }), up = [];
+    if (sel && sel !== d) {
+      var mine = new Set(d.ancestors());
+      for (var a = sel.parent; a && a.depth; a = a.parent) { if (mine.has(a)) { down = down.slice(down.indexOf(a) + 1); up.push(a); break; } up.push(a); }
+    }
+    var steps = up.concat(down);
+    if (reduce || mode === 'cloud' || steps.length < 2) { pace = SEARCH_STEP_MS / 650; go(key, true, SEARCH_OPEN); pace = 1; return true; }
+    var me = ++trip, i = 0; travelling = true;
+    (function step(){
+      if (me !== trip) return;
+      var x = steps[i++], last = i === steps.length;
+      pace = SEARCH_STEP_MS / 650;   /* 650 = the pan time of a near centre */
+      if (last) go(key, true, SEARCH_OPEN, true);
+      else { for (var p = x.parent; p; p = p.parent) if (!p.children) p.children = p._kids; sel = x; trail(x); draw(true); far = SEARCH_FAR; centre(x, true); far = 1; }
+      pace = 1;
+      setTimeout(last ? function(){ if (me === trip) travelling = false; } : step, SEARCH_STEP_MS);
+    })();
+    return true;
+  }
+  function closeCard(){ halt(); card.hidden = true; sel = null; trail(null); draw(true); setUrl(null); }
+  function pick(d, keep){
+    if (!keep) halt();
     sel = d; trail(d); draw(true);
     var n = d.data.ref;
     card.hidden = false; card.textContent = '';
@@ -764,7 +814,7 @@ function start(D){
   var all = Array.from(N.values());
   all.forEach(function(n){ n.nn = norm(n.name); n.an = n.aka.map(norm); });
   function showHits(open){ hits.hidden = !open; q.setAttribute('aria-expanded', open ? 'true' : 'false'); }
-  function choose(n){ showHits(false); q.value = n.name; go(n.key, true); }
+  function choose(n){ showHits(false); q.value = n.name; travel(n.key); }
   function search(){
     var raw = q.value.trim(), s = norm(raw); hits.textContent = '';
     if (raw.length < 2 || !s) { showHits(false); live.textContent = ''; return; }

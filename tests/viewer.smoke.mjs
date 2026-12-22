@@ -110,8 +110,37 @@ async function run(name, type) {
     const hit = page.locator('#hits button').filter({ hasText: /^Techno/ }).first();
     await hit.waitFor();
     await hit.click();
+    { // the search journey: one step for each level, SEARCH_STEP_MS apart; the path comes from the page
+      const t0 = Date.now();
+      const j = await page.evaluate(() => ({ step: window.SEARCH_STEP_MS, on: window.travelling, sel: (d3.select('#nodes g.node.sel').datum() || {data:{}}).data.name }));
+      const zk = () => page.evaluate(() => d3.zoomTransform(document.querySelector('#svg')).k);
+      await page.waitForTimeout(j.step); const kFar = await zk();
+      await page.waitForFunction(() => !window.travelling, null, { timeout: 60000 });
+      const levels = await page.evaluate(() => d3.select('#nodes g.node.sel').datum().depth);
+      const took = Date.now() - t0;
+      ok(j.on && j.sel !== 'Techno', `the search journey starts on a parent level (${j.sel})`);
+      await page.waitForTimeout(200); const kNear = await zk();
+      ok(kFar < kNear * 0.8, `the journey zooms out first, then in (${kFar.toFixed(2)}x, then ${kNear.toFixed(2)}x)`);
+      const tr = await page.evaluate(() => {
+        const ink = getComputedStyle(document.documentElement).getPropertyValue('--ink').trim();
+        const probe = document.createElement('i'); probe.style.color = ink; document.body.append(probe); const rgb = getComputedStyle(probe).color; probe.remove();
+        const links = [...document.querySelectorAll('#links path.trail:not(.out)')];
+        return { links: links.length, same: links.every(e => getComputedStyle(e).stroke === rgb),
+                 traces: [...document.querySelectorAll('#nodes g.node:not(.out) path.trace')].filter(e => e.getAttribute('d')).length };
+      });
+      ok(tr.links === levels && tr.traces === levels && tr.same, `the path from the root to the selected genre has the highlight colour (${tr.links} links, ${tr.traces} traces, ${levels} levels)`);
+      ok(levels > 1 && Math.abs(took - levels * j.step) < 900, `the journey takes ${j.step} ms for each of ${levels} levels (${took} ms)`);
+    }
     await page.locator('#card:not([hidden])').waitFor();
     ok((await cardName(page)) === 'Techno', 'clicking a search result shows the Techno card');
+    { // a search result opens the found genre SEARCH_OPEN levels down; the count comes from the page
+      const r = await page.evaluate(() => {
+        const s = d3.select('#nodes g.node.sel').datum(), n = window.SEARCH_OPEN;
+        const want = s.descendants().filter(d => d._kids && d.depth < s.depth + n);
+        return { n, want: want.length, open: want.filter(d => d.children).length };
+      });
+      ok(r.n >= 3 && r.want > 1 && r.open === r.want, `a search result opens ${r.n} levels below the found genre (${r.open} of ${r.want} open)`);
+    }
     const par = await page.locator('#card dl').innerText();
     ok(/Parents/.test(par) && /Electronic/.test(par), 'card lists its parents (Electronic)');
     ok(page.url().endsWith('?g=techno'), 'URL updated to ?g=techno');
@@ -121,6 +150,7 @@ async function run(name, type) {
       await page.locator('#crumbs button').nth(1).click();
       ok((await cardName(page)) === parts[1], `breadcrumb click selects ${parts[1]}`);
       await page.fill('#q', 'techno'); await page.locator('#hits button').first().click();
+      await page.waitForFunction(() => !window.travelling, null, { timeout: 60000 });   // the search journey ends
     }
     ok(await page.locator('#nodes g.node.sel').count() === 1, 'the selected node is drawn');
     ok(await page.locator('#card a.page').getAttribute('href') === 'genre/techno.html', 'card links to the genre page');
@@ -150,6 +180,7 @@ async function run(name, type) {
     await page.keyboard.press('ArrowDown');
     ok(await page.evaluate(() => document.activeElement.closest('#hits') !== null), 'ArrowDown moves focus into the results');
     await page.keyboard.press('Enter');
+    await page.waitForFunction(() => !window.travelling, null, { timeout: 60000 });   // the search journey ends
     ok((await cardName(page)).toLowerCase().startsWith('ambient'), 'Enter on a result opens its card');
 
     { // tree start view: root at one third of the width; then the point cloud view
@@ -188,7 +219,8 @@ async function run(name, type) {
       const X = () => p3.evaluate(() => { const t = d3.zoomTransform(document.querySelector('#svg')); return Math.round(t.x) + ',' + Math.round(t.y); });
       await p3.click('#opts');   // the options panel holds Follow and Zoom
       ok((await p3.isChecked('#follow')) && (await p3.isVisible('#zoomLvl')), 'Follow selection is on at the start and the zoom slider shows');
-      await p3.fill('#q', 'techno'); await p3.locator('#hits button').first().click(); await p3.waitForTimeout(900);
+      await p3.fill('#q', 'techno'); await p3.locator('#hits button').first().click();
+      await p3.waitForFunction(() => !window.travelling); await p3.waitForTimeout((await p3.evaluate(() => window.SEARCH_STEP_MS)) + 300);   // the journey ends, then the last pan
       let k = await K(); ok(Math.abs(k - 1.29) < 0.05, `follow zooms to the slider default (${k.toFixed(2)}x)`);
       await p3.evaluate(() => { const e = document.getElementById('zoomLvl'); e.value = 100; e.dispatchEvent(new Event('input', { bubbles: true })); }); await p3.waitForTimeout(600);
       k = await K(); ok(Math.abs(k - 3) < 0.05, `slider at the top end gives 3x (${k.toFixed(2)}x)`);
@@ -315,6 +347,7 @@ async function run(name, type) {
     const mh = m.locator('#hits button').filter({ hasText: /^Techno/ }).first();
     await mh.waitFor();
     await mh.tap();
+    await m.waitForFunction(() => !window.travelling, null, { timeout: 60000 });   // the search journey ends
     await m.locator('#card:not([hidden])').waitFor();
     const cb = await m.locator('#card').boundingBox();
     ok(cb.x >= 0 && cb.x + cb.width <= 390.5 && cb.y + cb.height <= 844.5 && cb.y > 150, `mobile: card is a bottom sheet (${Math.round(cb.width)}x${Math.round(cb.height)})`);
@@ -326,6 +359,17 @@ async function run(name, type) {
     ok(await noOverflow(), 'mobile: no horizontal overflow with the card open');
     await mctx.close();
 
+    { // the icon files: each link in the viewer and in a genre page gives a file
+      const ip = await browser.newPage();
+      for (const path of ['/', '/genre/techno.html']) {
+        await ip.goto(BASE + path);
+        const hrefs = await ip.evaluate(() => [...document.querySelectorAll('link[rel~="icon"], link[rel="apple-touch-icon"]')].map(l => l.href));
+        const bad = [];
+        for (const h of hrefs) { const r = await ip.request.get(h); if (r.status() !== 200) bad.push(h); }
+        ok(hrefs.length === 3 && bad.length === 0, `${path} has 3 icon links and each gives a file${bad.length ? ': ' + bad.join(' ') : ''}`);
+      }
+      await ip.close();
+    }
     ok(errs.length === 0, `no console errors, page errors or external requests${errs.length ? ': ' + errs.join(' | ') : ''}`);
   } catch (e) {
     fail(`${name}: ${e.message}`);

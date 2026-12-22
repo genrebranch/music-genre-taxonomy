@@ -4,6 +4,13 @@ All notable changes to the data, schema, documents and tools. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- **Search journey:** a search result no longer jumps to the genre. The view zooms out, the focus goes up to the shared parent and down to the found genre, and each level takes 1.5 seconds. Then the view zooms in and opens three levels below the genre. A new selection stops the journey. Reduced-motion users and the point cloud get one direct move.
+- **Selected genre position:** on a wide screen the selected genre sits at one third of the width from the left, so the detail card does not cover its sub-genres.
+- **Path colour:** the lines from the top of the tree to the selected genre use the highlight colour.
+- **Logo:** the header shows the new Genre Branch mark, an open branch with one coloured node. The site has icon files for browser tabs and home screens.
+
 ### Fixed
 
 - **Genre pages:** a parent or a sub-genre showed once for each source. Each genre now shows once, and every source for the link is a line under it.

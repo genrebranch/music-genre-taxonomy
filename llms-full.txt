@@ -514,7 +514,7 @@ The viewer is a web page that draws the genre tree. Open it at [genrebranch.com]
 | Drag | Move the tree |
 | Scroll or pinch | Zoom |
 | Click a name | Open or close its branch and show its detail card |
-| Type in the search box | Find a genre, open the path to it and zoom to it |
+| Type in the search box | Find a genre. The view zooms out, goes to the genre one level at a time, opens three levels below it and zooms in |
 | Tree and Cloud buttons | Change between the tree and the point cloud. The point cloud shows each genre as one dot. A circle holds a genre and its sub-genres, and each large circle is one top genre. Names appear as you zoom in. Click a dot to show its detail card. Add `view=cloud` to the address to open it at the start |
 | Options button | Opens a panel with the theme, the text size, the order, Follow and Zoom |
 | Theme menu | In Options. Change the colour theme (light or dark) |
@@ -744,6 +744,13 @@ FILE: CHANGELOG.md
 All notable changes to the data, schema, documents and tools. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The data version follows semantic versioning as the [data guide](docs/data-guide.md#versions-and-pinning) describes.
 
 ## [Unreleased]
+
+### Changed
+
+- **Search journey:** a search result no longer jumps to the genre. The view zooms out, the focus goes up to the shared parent and down to the found genre, and each level takes 1.5 seconds. Then the view zooms in and opens three levels below the genre. A new selection stops the journey. Reduced-motion users and the point cloud get one direct move.
+- **Selected genre position:** on a wide screen the selected genre sits at one third of the width from the left, so the detail card does not cover its sub-genres.
+- **Path colour:** the lines from the top of the tree to the selected genre use the highlight colour.
+- **Logo:** the header shows the new Genre Branch mark, an open branch with one coloured node. The site has icon files for browser tabs and home screens.
 
 ### Fixed
 

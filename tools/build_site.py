@@ -121,9 +121,9 @@ def head(title: str, desc: str, canon: str, extra: str = "", css: str = "genre.c
         f"<meta name=\"twitter:title\" content=\"{escape(title, quote=True)}\">\n"
         f"<meta name=\"twitter:description\" content=\"{escape(desc, quote=True)}\">\n"
         f"<meta name=\"twitter:image\" content=\"{BASE}og.png\">\n"
-        "<link rel=\"icon\" href=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E"
-        "%3Crect width='32' height='32' rx='6' fill='%2319191a'/%3E%3Ccircle cx='9' cy='16' r='4' fill='%23ff5a1f'/%3E"
-        "%3Ccircle cx='24' cy='9' r='3' fill='%23ebeae6'/%3E%3Ccircle cx='24' cy='23' r='3' fill='%23ebeae6'/%3E%3C/svg%3E\">\n"
+        "<link rel=\"icon\" href=\"/favicon.svg\" type=\"image/svg+xml\">\n"
+        "<link rel=\"icon\" href=\"/favicon-32.png\" sizes=\"32x32\" type=\"image/png\">\n"
+        "<link rel=\"apple-touch-icon\" href=\"/apple-touch-icon.png\">\n"
         f"<link rel=\"stylesheet\" href=\"{css}\">\n{extra}</head>\n"
     )
 
