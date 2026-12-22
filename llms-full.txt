@@ -516,9 +516,10 @@ The viewer is a web page that draws the genre tree. Open it at [genrebranch.com]
 | Click a name | Open or close its branch and show its detail card |
 | Type in the search box | Find a genre, open the path to it and zoom to it |
 | Tree and Cloud buttons | Change between the tree and the point cloud. The point cloud shows each genre as one dot. A circle holds a genre and its sub-genres, and each large circle is one top genre. Names appear as you zoom in. Click a dot to show its detail card. Add `view=cloud` to the address to open it at the start |
-| Options button | Opens a panel with the theme, the text size, Follow and Zoom |
+| Options button | Opens a panel with the theme, the text size, the order, Follow and Zoom |
 | Theme menu | In Options. Change the colour theme (light or dark) |
 | Text size menu | In Options. Normal, Large or Largest names in the tree |
+| Order menu | In Options. The order of the genres in each level of the tree: Standard (largest families at the top level, then A to Z), A to Z, Z to A, Largest first, or Tag level first. "No parent and no child" stays last |
 | Follow the selected genre box | In Options. On at the start. The view moves to each genre that you select |
 | Zoom slider | In Options. Shows when Follow is on. It sets the zoom for the selected genre: 0.5x to 3x in the tree, 0.8x to 6x in the point cloud |
 | Show root genres box | In Options, point cloud only. The top genres show as circle names. Tick the box to show their own dots too |
@@ -548,6 +549,7 @@ The tree is one tab stop. Press Tab to reach it, then use these keys.
 - **Hollow dot:** a genre that is not tag level. It is broader or narrower than a usual file tag.
 - **Large dot with a plus sign:** the genre has sub-genres and is closed. The number after the name is the count of genres below it.
 - **Large dot with a minus sign:** the genre has sub-genres and is open.
+- **Small dot after a name:** the genre is open. A thin line runs from its marker to this dot at the end of the column, and the lines to its sub-genres start at the dot.
 - **Ring:** the selected genre. The path to it and the genres below it stay in the full text colour. Other names are muted.
 - **Solid line:** the parent comes from Wikidata or MusicBrainz. **Dashed line:** the parent comes from Discogs co-occurrence.
 - **One place per genre:** the tree shows each genre once, under its most confident parent: Wikidata, then MusicBrainz, then two-step Wikidata, then Discogs. The detail card lists every parent with its confidence.
@@ -753,6 +755,9 @@ All notable changes to the data, schema, documents and tools. The format follows
 - **Tree text:** names are larger. Each column is as wide as its longest name, so no line crosses a name. A plus or minus sign marks a genre with sub-genres. The selected genre, its path and the genres below it stand out.
 - **Key and help:** one panel explains each mark and how to move. A tip shows on the first visit.
 - **Keyboard:** the tree is one tab stop. Arrow keys move between genres.
+- **Order:** an Options menu sets the order of the genres in each level: Standard, A to Z, Z to A, Largest first or Tag level first.
+- **Motion:** a genre opens in two steps. The genres on the page move to make the space, then the sub-genres fade in. A close runs the other way. The move to a selected genre uses the same clock. Reduced-motion users get no animation.
+- **Lines:** an open genre has a thin stem to a small dot at the end of its column. The lines to its sub-genres start at that dot. All lines are thinner.
 - **New home:** the viewer is at [genrebranch.com](https://genrebranch.com/) and the repository is at `github.com/genrebranch/music-genre-taxonomy`. GitHub redirects the old repository address. The schema `$id` and the `$schema` value in the data keep the old address until the next data version.
 
 ## [1.2.0] - 2026-11-16

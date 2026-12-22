@@ -14,6 +14,9 @@ All notable changes to the data, schema, documents and tools. The format follows
 - **Tree text:** names are larger. Each column is as wide as its longest name, so no line crosses a name. A plus or minus sign marks a genre with sub-genres. The selected genre, its path and the genres below it stand out.
 - **Key and help:** one panel explains each mark and how to move. A tip shows on the first visit.
 - **Keyboard:** the tree is one tab stop. Arrow keys move between genres.
+- **Order:** an Options menu sets the order of the genres in each level: Standard, A to Z, Z to A, Largest first or Tag level first.
+- **Motion:** a genre opens in two steps. The genres on the page move to make the space, then the sub-genres fade in. A close runs the other way. The move to a selected genre uses the same clock. Reduced-motion users get no animation.
+- **Lines:** an open genre has a thin stem to a small dot at the end of its column. The lines to its sub-genres start at that dot. All lines are thinner.
 - **New home:** the viewer is at [genrebranch.com](https://genrebranch.com/) and the repository is at `github.com/genrebranch/music-genre-taxonomy`. GitHub redirects the old repository address. The schema `$id` and the `$schema` value in the data keep the old address until the next data version.
 
 ## [1.2.0] - 2026-11-16

@@ -40,7 +40,7 @@ async function run(name, type) {
     await page.click('#lvl');
     const labels = await page.locator('#nodes g.node text').count();
     ok(labels > 100, `tree shows ${labels} node labels after "Open one more level"`);
-    await page.click('#shut');
+    await page.click('#shut'); await page.waitForTimeout(500);   // closed genres fade out before they leave the page
     ok((await page.locator('#nodes g.node').count()) < labels, '"Close all" shrinks the tree');
 
     { // shell: key, first-use tip, text size, keyboard
@@ -48,7 +48,7 @@ async function run(name, type) {
       await p5.goto(BASE + '/'); await p5.waitForFunction(() => window.__tree && window.__tree.ready);
       ok(await p5.isVisible('#tip') && !(await p5.isVisible('#keyBody')), 'first visit: the tip shows and the key is closed');
       await p5.click('#keyBtn');
-      ok(await p5.isVisible('#keyBody') && (await p5.locator('#keyBody li.only-tree:visible').count()) === 7 && (await p5.locator('#keyBody li.only-cloud:visible').count()) === 0, 'the key opens and lists the 7 tree marks');
+      ok(await p5.isVisible('#keyBody') && (await p5.locator('#keyBody li.only-tree:visible').count()) === 8 && (await p5.locator('#keyBody li.only-cloud:visible').count()) === 0, 'the key opens and lists the 8 tree marks');
       await p5.click('#tipOk'); await p5.reload(); await p5.waitForFunction(() => window.__tree && window.__tree.ready);
       ok(!(await p5.isVisible('#tip')) && await p5.isVisible('#keyBody'), 'the closed tip and the open key are kept after a reload');
       const fs = () => p5.evaluate(() => parseFloat(getComputedStyle(document.querySelector('#nodes g.node:not(.sel):not(.open) text')).fontSize));
@@ -62,6 +62,36 @@ async function run(name, type) {
       await p5.keyboard.press('ArrowLeft'); await p5.keyboard.press('ArrowLeft');
       ok((await lab()).startsWith('All genres'), 'Arrow Left closes the genre, then goes to the parent');
       await p5.close();
+    }
+
+    { // sort order and the open and close animation
+      const p6 = await ctx.newPage();
+      await p6.goto(BASE + '/?g=techno'); await p6.waitForFunction(() => window.__tree && window.__tree.ready); await p6.waitForTimeout(900);
+      const kids = () => p6.evaluate(() => { const t = d3.select('#nodes g.node.sel').datum(); return (t._kids || []).map((c) => c.data.name); });   // Techno is selected, not opened
+      const top = () => p6.evaluate(() => d3.select('#nodes g.node').datum().children.map((c) => c.data.name));
+      const k0 = await kids(), t0 = await top();
+      await p6.click('#opts'); await p6.selectOption('#sort', 'za'); await p6.waitForTimeout(700);
+      const k1 = await kids(), t1 = await top();
+      ok(k0.length > 3 && k1.join('|') === k0.slice().reverse().join('|'), `order Z to A reverses the ${k0.length} sub-genres of Techno`);
+      ok(t1[t1.length - 1] === 'No parent and no child' && t0[t0.length - 1] === 'No parent and no child', '"No parent and no child" stays last in each order');
+      await p6.selectOption('#sort', 'tag'); await p6.waitForTimeout(700);
+      const tags = await p6.evaluate(() => d3.select('#nodes g.node.sel').datum()._kids.map((c) => (c.data.ref.tag ? 1 : 0)).join(''));
+      ok(/^1*0*$/.test(tags) && tags.includes('1'), `order "Tag level first" puts tag-level genres first (${tags})`);
+      await p6.reload(); await p6.waitForFunction(() => window.__tree && window.__tree.ready);
+      ok((await p6.inputValue('#sort')) === 'tag', 'the order is kept after a reload');
+      await p6.goto(BASE + '/'); await p6.waitForFunction(() => window.__tree && window.__tree.ready); await p6.waitForTimeout(400);
+      const closed = p6.locator('#nodes g.node.shut', { hasText: 'Rock' }).first();
+      const n0 = await p6.locator('#nodes g.node:not(.out)').count();
+      await closed.dispatchEvent('click');
+      const mid = await p6.evaluate(() => Array.from(document.querySelectorAll('#nodes g.node:not(.out)')).filter((g) => g.style.opacity === '0').length);
+      await p6.waitForTimeout(1200);
+      const end = await p6.evaluate(() => ({ n: document.querySelectorAll('#nodes g.node:not(.out)').length, hidden: Array.from(document.querySelectorAll('#nodes g.node')).filter((g) => g.style.opacity !== '').length,
+        off: Array.from(document.querySelectorAll('#nodes g.node')).filter((g) => { const d = d3.select(g).datum(); const m = g.getAttribute('transform').match(/-?[\d.]+/g).map(Number); return Math.abs(m[0] - d.y) > 0.01 || Math.abs(m[1] - d.x) > 0.01; }).length }));
+      ok(mid > 3 && end.n === n0 + mid, `open: ${mid} new sub-genres start hidden while the space opens`);
+      ok(end.hidden === 0 && end.off === 0, 'open: at the end every genre is shown and is at its layout place');
+      await p6.locator('#nodes g.node.sel').dispatchEvent('click'); await p6.waitForTimeout(1200);
+      ok((await p6.locator('#nodes g.node').count()) === n0, 'close: the sub-genres leave the page');
+      await p6.close();
     }
 
     // search, then CLICK a result
