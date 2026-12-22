@@ -472,6 +472,7 @@ blues-rock,blues,subgenre_of,discogs,CC0-1.0,derived,co-occurrence 0.34 of 21813
 blues-rock,blues,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q193355 subclass of Q9759,high
 blues-rock,rock,subgenre_of,discogs,CC0-1.0,derived,co-occurrence 0.99 of 218133 releases,low
 blues-rock,rock,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q193355 subclass of Q11399,high
+bocet,folk,subgenre_of,hand,CC-BY-4.0,sourced,"https://theatticmag.com/audio/2388/rural-sounds-of-romania.html lists bocet with the styles of Romanian folk music; no Romanian folk node exists (checked 2026-12-22; candidate from an AI review, verified against the cited page)",high
 bolero,latin,subgenre_of,discogs,CC0-1.0,derived,co-occurrence 0.99 of 70956 releases,low
 bolero,latin,subgenre_of,wikidata,CC0-1.0,derived,wikidata Q15830404 subclass of Q727781 subclass of Q18345375,medium
 bolero-beat,canción-melódica,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz f609287c-d97f-4cd1-9d8d-b7f547d4dc04 subgenre of 6848c546-59b8-4ee8-8573-4bf4573f07f7,high
@@ -681,6 +682,7 @@ candombe-beat,rock,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q24935256 subcl
 cantata,classical,subgenre_of,discogs,CC0-1.0,derived,co-occurrence 1.00 of 5273 releases,low
 cantata,western-classical,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz ce70ed18-0f2d-47a9-bcee-45a1b3cc3225 subgenre of bf9955d6-c3eb-466d-95ca-30f3848fc9ea,high
 cantata,western-classical,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q174873 subclass of Q9730,high
+cante-alentejano,folk,subgenre_of,hand,CC-BY-4.0,sourced,"https://www.lusaschool.com/journal/fado-meaning-of-the-portuguese-traditional-music/ says in the Alentejo region the Cante Alentejano is a famous folk music; no Portuguese folk node exists (checked 2026-12-22; candidate from an AI review, verified against the cited page)",high
 canterbury-scene,progressive-rock,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q727803 subclass of Q49451,high
 canterbury-scene,psychedelic-rock,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz 9c2f8b08-9bac-4bfd-b9ed-6381c65791e9 subgenre of 146ef761-5ad9-48b4-b0b3-483104f7da48,high
 canto-cardenche,regional-mexicano,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz d27e0b43-6292-441d-85f4-c4ab3acfda0e subgenre of c5c255f9-a93d-4940-9c17-223ac887958e,high
@@ -693,6 +695,7 @@ cantopop,electronic,subgenre_of,discogs,CC0-1.0,derived,co-occurrence 0.32 of 70
 cantopop,pop,subgenre_of,discogs,CC0-1.0,derived,co-occurrence 1.00 of 7028 releases,low
 cantopop,pop,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q853873 subclass of Q37073,high
 cantorial,folk-world-and-country,subgenre_of,discogs,CC0-1.0,derived,co-occurrence 0.99 of 755 releases,low
+cantu-a-tenore,folk,subgenre_of,hand,CC-BY-4.0,sourced,"https://iicedimburgo.esteri.it/it/gli_eventi/calendario/canti-e-musiche-di-sardegna-i-tenores/ says a style of polyphonic folk singing characteristic of the island of Sardinia; no Sardinian or Italian folk node exists (checked 2026-12-22; candidate from an AI review, verified against the cited page)",high
 canzona,western-classical,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz eebae268-bfeb-47e5-b99f-35e8dda2d27e subgenre of bf9955d6-c3eb-466d-95ca-30f3848fc9ea,high
 canzona,western-classical,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q207683 subclass of Q9730,high
 canzone-d-autore,singer-songwriter,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q108297209 subclass of Q89363113,high
@@ -741,6 +744,7 @@ chacarera,latin,subgenre_of,discogs,CC0-1.0,derived,co-occurrence 0.73 of 2147 r
 chachachá,latin,subgenre_of,wikidata,CC0-1.0,derived,wikidata Q16986699 subclass of Q3328778 subclass of Q18345375,medium
 chakacha,ngoma,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz 96a9ad72-f23b-4167-9645-e5d51f144985 subgenre of 544bbda6-7e3a-4018-9fca-d6f20348fa91,high
 chakacha,ngoma,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q4888166 subclass of Q109589714,high
+chalga,folk-pop,subgenre_of,hand,CC-BY-4.0,sourced,"https://www.folkworld.eu/68/e/ecc.html says Chalga (Pop-folk) is a contemporary music style that combines Bulgarian lyrics with folk and pop elements (checked 2026-12-22; candidate from an AI review, verified against the cited page)",high
 chamamé,folk-world-and-country,subgenre_of,discogs,CC0-1.0,derived,co-occurrence 1.00 of 2395 releases,low
 chamamé,latin,subgenre_of,discogs,CC0-1.0,derived,co-occurrence 0.77 of 2395 releases,low
 chamamé-tropical,chamamé,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz 17c23b0c-37c7-40e2-b6bc-844b410abd30 subgenre of 693751e9-acb6-41f1-a439-42fb2f8c6aab,high
@@ -886,6 +890,7 @@ coldwave,new-wave,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q2343562 subclas
 coldwave,post-punk,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz 6f411023-a59f-4546-b8a3-ae8127911cec subgenre of f6d8cadd-6a5e-4ec9-9c2b-996b5332a639,high
 coldwave,post-punk,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q2343562 subclass of Q598929,high
 coldwave,rock,subgenre_of,discogs,CC0-1.0,derived,co-occurrence 0.93 of 9624 releases,low
+colindă,christmas-music,subgenre_of,hand,CC-BY-4.0,sourced,"https://ich.unesco.org/en/RL/colindat-group-singing-in-romania-and-republic-of-moldova-00865 names a Christmas-time ritual of group singing; https://en.wikipedia.org/wiki/Koliada says a traditional Christmas carol in Romania and the Republic of Moldova (checked 2026-12-22; candidate from an AI review, verified against the cited page)",high
 colour-bass,brostep,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz 6352a404-ef81-4b5a-afad-299606027903 subgenre of 1dfc0cd3-bf39-4240-9265-96ced154425a,high
 colour-bass,brostep,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q108197774 subclass of Q20903,high
 comedy,non-music,subgenre_of,discogs,CC0-1.0,derived,co-occurrence 0.84 of 76021 releases,low
@@ -1271,6 +1276,8 @@ djent,progressive-metal,subgenre_of,wikidata,CC0-1.0,derived,wikidata Q2532560 s
 doble-paso,reggaeton,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz 6e1509e6-4b37-4fee-a8b4-93ccaba6547e subgenre of bb14fb18-af6b-4547-9130-47fc4b208f48,high
 doble-paso,reggaeton,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q137171613 subclass of Q202930,high
 dobrado,march,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q86729224 subclass of Q211025,high
+dohori,folk,subgenre_of,hand,CC-BY-4.0,sourced,"https://en.wikipedia.org/wiki/Dohori says like all Nepali folk songs, dohori originated in the rural areas of Nepal (checked 2026-12-22; candidate from an AI review, verified against the cited page)",high
+doina,folk,subgenre_of,hand,CC-BY-4.0,sourced,"https://theatticmag.com/audio/2388/rural-sounds-of-romania.html says one of the most widespread forms of Romanian folk music is doina; no Romanian folk node exists (checked 2026-12-22; candidate from an AI review, verified against the cited page)",high
 dongjing,chinese-classical,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz d12980f5-25d5-42f0-b801-c6255d9b1d62 subgenre of 4e4c4eac-fb33-4d31-8797-26adc0da0341,high
 dongjing,chinese-classical,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q5295946 subclass of Q106634987,high
 donk,electronic,subgenre_of,discogs,CC0-1.0,derived,co-occurrence 1.00 of 6204 releases,low
@@ -1354,6 +1361,7 @@ dubstyle,hardstyle,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz 1954b2c1-
 dubstyle,hardstyle,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q2428625 subclass of Q223840,high
 dubwise,drum-and-bass,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz 49f3843a-2a29-4f37-9053-3cc5a3e545b7 subgenre of 462f9321-6103-49c9-b6db-96219bce6f62,high
 dubwise,drum-and-bass,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q10268931 subclass of Q188994,high
+duma,folk,subgenre_of,hand,CC-BY-4.0,sourced,"https://honchar.org.ua/en/blog/folk-songs-in-rural-ukraine-i140 says dumy constitute a unique Ukrainian folk genre; https://www.encyclopediaofukraine.com/display.asp?linkpath=pages%5CD%5CU%5CDuma.htm says lyrico-epic works of folk origin (checked 2026-12-22; candidate from an AI review, verified against the cited page)",high
 dunedin-sound,indie-rock,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz 0bc15cf0-7c55-45ea-a6fb-930a33e2bbcf subgenre of ccd19ebf-052c-4afe-8ad9-fbb0a73f94a7,high
 dunedin-sound,indie-rock,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q267287 subclass of Q183504,high
 dungeon-chip,bit-music,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q140630035 subclass of Q106422444,high
@@ -1785,6 +1793,7 @@ g-funk,hip-hop,subgenre_of,discogs,CC0-1.0,derived,co-occurrence 1.00 of 17929 r
 g-funk,hip-hop,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz b37aef4d-0029-4fc7-b634-6338197335a8 subgenre of 52faa157-6bad-4d86-a0ab-d4dec7d2513c,high
 g-house,house,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz bcb59664-ce5c-4105-8617-7cd7edee87c1 subgenre of a2782cb6-1cd0-477c-a61d-b3f8b42dd1b3,high
 g-house,house,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q107697041 subclass of Q20502,high
+gaana,folk,subgenre_of,hand,CC-BY-4.0,sourced,"https://indianexpress.com/article/research/gully-boy-ranveer-singh-the-road-to-rap-music-as-protest-across-india-5609082/lite/ says this genre of folk music took birth in the slums of Chennai (checked 2026-12-22; candidate from an AI review, verified against the cited page)",high
 gabber,electronic,subgenre_of,discogs,CC0-1.0,derived,co-occurrence 1.00 of 28765 releases,low
 gabber,hardcore-techno,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz 2f2118d7-315b-4241-bf40-d5d6ca11348d subgenre of 3308d0b0-3c7f-45e2-b835-5c2a0d433f02,high
 gabber,hardcore-techno,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q820049 subclass of Q388906,high
@@ -2010,6 +2019,7 @@ hapa-haole,hawaiian,subgenre_of,hand,CC-BY-4.0,sourced,"https://www.wikidata.org
 happy-hardcore,electronic,subgenre_of,discogs,CC0-1.0,derived,co-occurrence 1.00 of 42082 releases,low
 happy-hardcore,hardcore-techno,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz bd477a3e-9235-4597-9ce5-3caa994baef7 subgenre of 3308d0b0-3c7f-45e2-b835-5c2a0d433f02,high
 happy-hardcore,hardcore-techno,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q339906 subclass of Q388906,high
+harawi,andean-music,subgenre_of,hand,CC-BY-4.0,sourced,"https://musicsoflatinamerica.org/sections-chapters/peru-and-the-andes/ treats the harawi as a song genre of the Andes with roots in the pre-Hispanic era (checked 2026-12-22; candidate from an AI review, verified against the cited page)",high
 hard-beat,electronic,subgenre_of,discogs,CC0-1.0,derived,co-occurrence 1.00 of 879 releases,low
 hard-beat,new-beat,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz 2d663a70-d823-4d21-a755-2c91cb039eea subgenre of 637d81ef-90b2-4385-9726-5ecf47daf4e4,high
 hard-beat,new-beat,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q106577108 subclass of Q1890098,high
@@ -2440,6 +2450,7 @@ khyal,hindustani-classical,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz b
 khyal,hindustani-classical,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q62128 subclass of Q1770695,high
 kizomba,folk-world-and-country,subgenre_of,discogs,CC0-1.0,derived,co-occurrence 0.97 of 598 releases,low
 kizomba,latin,subgenre_of,discogs,CC0-1.0,derived,co-occurrence 0.28 of 598 releases,low
+klapa,folk,subgenre_of,hand,CC-BY-4.0,sourced,"https://hrcak.srce.hr/file/68112 (Ćaleta 1997) says a specific folk singing phenomenon of Dalmatia; the link covers the traditional klapa, not the festival klapa (checked 2026-12-22; candidate from an AI review, verified against the cited page)",high
 klasik,folk-world-and-country,subgenre_of,discogs,CC0-1.0,derived,co-occurrence 0.99 of 197 releases,low
 klasik,hindustani-classical,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz d6630bbd-65a3-4a13-9727-f4100695dc49 subgenre of 92ccf7a7-c886-4e06-9aff-e432593653df,high
 klasik,hindustani-classical,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q6419747 subclass of Q1770695,high
@@ -2528,6 +2539,7 @@ latin-rock,rock,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q185162 subclass o
 latin-soul,latin,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q6496549 subclass of Q18345375,high
 latin-soul,soul,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz 4ae8eaa5-91f7-49d5-a2b9-e81a97f4cc12 subgenre of 1b5e7b16-336b-473e-a364-5120413a9827,high
 latin-soul,soul,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q6496549 subclass of Q131272,high
+lavani,folk,subgenre_of,hand,CC-BY-4.0,sourced,"https://books.ebalbharati.in/pdfs/903000610.pdf (Maharashtra Standard Nine textbook) lists Lavani under popular folk music in Maharashtra, a combination of traditional song and dance (checked 2026-12-22; candidate from an AI review, verified against the cited page)",high
 laïkó,folk-world-and-country,subgenre_of,discogs,CC0-1.0,derived,co-occurrence 0.99 of 43174 releases,low
 lecture,spoken-word,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz 8ea12dbe-8aeb-47c6-bd59-a381828a5add subgenre of c774791e-1b78-4794-a109-befb712ef44d,high
 lecture,spoken-word,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q108679991 subclass of Q108676430,high
@@ -2655,6 +2667,7 @@ mappila,islamic-religious-music,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbra
 mappila,islamic-religious-music,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q6754164 subclass of Q1482325,high
 marabi,jazz,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz f7867ec2-4d4a-4241-9c39-21ac1860f0ec subgenre of a715278f-1580-409f-8078-4ffbc800e08b,high
 marabi,jazz,subgenre_of,wikidata,CC0-1.0,derived,wikidata Q2798694 subclass of Q7565881 subclass of Q8341,medium
+maracatu,folk,subgenre_of,hand,CC-BY-4.0,sourced,"https://thebackstage-deezer.com/br/musica/ritmos-musicas-folclore-brasileiro/ lists Maracatu among the rhythms of Brazilian folklore; one press source (checked 2026-12-22; candidate from an AI review, verified against the cited page)",high
 march,western-classical,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz 6036174f-0320-4901-a4da-6c4621bb2418 subgenre of bf9955d6-c3eb-466d-95ca-30f3848fc9ea,high
 marcha-carnavalesca,latin,subgenre_of,discogs,CC0-1.0,derived,co-occurrence 1.00 of 1176 releases,low
 marches,brass-and-military,subgenre_of,discogs,CC0-1.0,derived,co-occurrence 0.93 of 26945 releases,low
@@ -2855,6 +2868,7 @@ moombahton,electronic,subgenre_of,discogs,CC0-1.0,derived,co-occurrence 0.99 of 
 moombahton,hip-hop,subgenre_of,discogs,CC0-1.0,derived,co-occurrence 0.27 of 568 releases,low
 mor-lam-sing,mor-lam,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz cbcf58c2-c5ac-4fc1-95ed-8647bc7c1977 subgenre of 82bd9ace-be4a-4b00-ae26-ca0a3f9ce0fb,high
 mor-lam-sing,mor-lam,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q6908884 subclass of Q1753803,high
+morenada,andean-music,subgenre_of,hand,CC-BY-4.0,sourced,"https://api.congreso.gob.pe/spley-portal-service/archivo/MTE0NTI3/pdf lists it among the genres and styles of Andean music (checked 2026-12-22; candidate from an AI review, verified against the cited page)",high
 morna,folk-world-and-country,subgenre_of,discogs,CC0-1.0,derived,co-occurrence 1.00 of 1199 releases,low
 morna,latin,subgenre_of,discogs,CC0-1.0,derived,co-occurrence 0.35 of 1199 releases,low
 motet,classical,subgenre_of,discogs,CC0-1.0,derived,co-occurrence 1.00 of 1686 releases,low
@@ -3178,6 +3192,7 @@ old-school-hip-hop,hip-hop,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz 4
 old-school-hip-hop,hip-hop,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q868855 subclass of Q11401,high
 old-time,folk,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz ed67ff3f-8f00-4321-badd-e9f183f7584b subgenre of a91eed3a-fdd0-494e-ade0-95ea4117f6eb,high
 onda-nueva,latin,subgenre_of,wikidata,CC0-1.0,derived,wikidata Q6050834 subclass of Q727781 subclass of Q18345375,medium
+ondō,min-yō,subgenre_of,hand,CC-BY-4.0,sourced,"https://www.mu-tech.org/Traditional/hanagasa_ondo.html says ondō is one form of min'yō (checked 2026-12-22; candidate from an AI review, verified against the cited page)",high
 onkyo,free-improvisation,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q2484587 subclass of Q592060,high
 onkyo,reductionism,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz 1e661112-612a-487a-a3de-180816200eab subgenre of 1a26306a-b3f1-4185-9f7d-2c4070496c2b,high
 onkyo,reductionism,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q2484587 subclass of Q7306376,high
@@ -3438,6 +3453,7 @@ post-rock,electronic,subgenre_of,discogs,CC0-1.0,derived,co-occurrence 0.30 of 6
 post-rock,experimental-rock,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q209137 subclass of Q1641839,high
 post-rock,rock,subgenre_of,discogs,CC0-1.0,derived,co-occurrence 0.99 of 67239 releases,low
 post-rock,rock,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz 0bfffa19-4e4a-4bf7-bf53-6ec44f0a2f8e subgenre of 0e3fc579-2d24-4f20-9dae-736e1ec78798,high
+powada,folk,subgenre_of,hand,CC-BY-4.0,sourced,"https://books.ebalbharati.in/pdfs/903000610.pdf (Maharashtra Standard Nine textbook) lists Powada under popular folk music in Maharashtra, songs that narrate historical events (checked 2026-12-22; candidate from an AI review, verified against the cited page)",high
 power-electronics,electronic,subgenre_of,discogs,CC0-1.0,derived,co-occurrence 1.00 of 27389 releases,low
 power-electronics,industrial,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q2687544 subclass of Q487965,high
 power-electronics,noise,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz 18527512-634e-48bb-81b2-6bfcf1818b95 subgenre of 89c7c9b3-215e-482f-bce3-3219ffd0a222,high
@@ -3539,6 +3555,8 @@ psychedelic-rock,rock,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q206159 subc
 psychedelic-soul,psychedelic,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q2743435 subclass of Q846119,high
 psychedelic-soul,soul,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz 8e30c7c0-f268-4138-9aff-1403e07eb2c6 subgenre of 1b5e7b16-336b-473e-a364-5120413a9827,high
 psychedelic-soul,soul,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q2743435 subclass of Q131272,high
+psychedelic-techno,psytrance,subgenre_of,hand,CC-BY-4.0,sourced,"https://psytranceguide.com/ says Psy-Techno is a blend of Psytrance and Techno that started as a sub-genre of Psytrance (checked 2026-12-22; candidate from an AI review, verified against the cited page)",high
+psychedelic-techno,techno,subgenre_of,hand,CC-BY-4.0,sourced,"https://www.beatportal.com/playlists/921541-aishas-arsenal-10-psychedelic-techno-weapons says psy-techno, or psychedelic techno, is a niche type of techno (checked 2026-12-22; candidate from an AI review, verified against the cited page)",high
 psychobilly,punk-rock,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q13627677 subclass of Q3071,high
 psychobilly,rock,subgenre_of,discogs,CC0-1.0,derived,co-occurrence 1.00 of 15048 releases,low
 psychobilly,rockabilly,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q13627677 subclass of Q203720,high
@@ -3546,6 +3564,8 @@ psychploitation,psychedelic,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz 
 psychploitation,psychedelic,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q135493769 subclass of Q846119,high
 psycore,dark-psytrance,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz d1cbfa0d-b1b6-4692-bbec-457681dd111f subgenre of 9e70bec0-18b3-4bcd-b96c-1a607661f3b8,high
 psycore,dark-psytrance,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q114107195 subclass of Q2452152,high
+psydub,dub,subgenre_of,hand,CC-BY-4.0,sourced,"https://www.psytranceconnection.com/subgenre/psydub/ says Psydub is psychedelic music crossed with dub; https://en.wikipedia.org/wiki/Psydub says a fusion genre with roots in psychedelic trance, ambient and dub music (checked 2026-12-22; candidate from an AI review, verified against the cited page)",high
+psydub,psybient,subgenre_of,hand,CC-BY-4.0,sourced,"https://www.psytranceconnection.com/subgenre/psydub/ lists Psydub as part of Psychill, another name for Psybient (checked 2026-12-22; candidate from an AI review, verified against the cited page)",high
 psystyle,hardstyle,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz 9a6666cb-9816-4ab4-acf6-0e91030339be subgenre of 4a74a604-f702-424c-984f-93c5b04360ea,high
 psystyle,hardstyle,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q114743580 subclass of Q223840,high
 psytrance,electronic,subgenre_of,discogs,CC0-1.0,derived,co-occurrence 1.00 of 67953 releases,low
@@ -3561,6 +3581,7 @@ public-service-announcement,non-music,subgenre_of,discogs,CC0-1.0,derived,co-occ
 puirt-à-beul,folk,subgenre_of,hand,CC-BY-4.0,sourced,https://en.wikipedia.org/wiki/Puirt_%C3%A0_beul says a traditional form of song native to Scotland (checked 2026-11-16),high
 pumpcore,modern-hardtek,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz 156557a7-d3fe-4dfc-9129-256b3237cfa4 subgenre of cb27e80f-44d6-478c-b30c-59dddbfa73fa,high
 pumpcore,modern-hardtek,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q137442001 subclass of Q113600471,high
+pungmul,korean-folk,subgenre_of,hand,CC-BY-4.0,sourced,"https://actaonline.org/profile/dohee-lee/ says Pungmul is a Korean folk music tradition; https://press.uchicago.edu/ucp/books/book/chicago/P/bo3752861.html says a South Korean tradition of rural folk percussion (checked 2026-12-22; candidate from an AI review, verified against the cited page)",high
 punk,rock,subgenre_of,discogs,CC0-1.0,derived,co-occurrence 1.00 of 591684 releases,low
 punk,rock,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q25554481 subclass of Q11399,high
 punk-blues,punk,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q2551540 subclass of Q25554481,high
@@ -3584,6 +3605,7 @@ q-pop,pop,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz 23190de4-9051-4512
 q-pop,pop,subgenre_of,wikidata,CC0-1.0,derived,wikidata Q28055053 subclass of Q116985035 subclass of Q37073,medium
 qawwali,folk-world-and-country,subgenre_of,discogs,CC0-1.0,derived,co-occurrence 1.00 of 2112 releases,low
 qawwali,hindustani-classical,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q512410 subclass of Q1770695,high
+quan-họ,folk,subgenre_of,hand,CC-BY-4.0,sourced,"https://ich.unesco.org/en/RL/quan-h-bc-ninh-folk-songs-00183 names Quan họ Bắc Ninh folk songs (checked 2026-12-22; candidate from an AI review, verified against the cited page)",high
 quechua,folk-world-and-country,subgenre_of,discogs,CC0-1.0,derived,co-occurrence 0.88 of 3165 releases,low
 quechua,latin,subgenre_of,discogs,CC0-1.0,derived,co-occurrence 0.96 of 3165 releases,low
 queercore,punk-rock,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz 2481fbdc-05ed-458d-9928-46f3336c343e subgenre of bd7e1d40-43b1-4ba5-97b3-05b891466962,high
@@ -3711,6 +3733,7 @@ ritmada,funk-mandelão,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz 7a26b
 ritmada,funk-mandelão,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q128792618 subclass of Q107010629,high
 ritual-ambient,dark-ambient,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz 1deaf1c4-d01b-4a3c-adc4-ff45cf09264c subgenre of 01ecf8e4-7f7a-4145-ae97-504d3109633d,high
 ritual-ambient,dark-ambient,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q12671486 subclass of Q756956,high
+rizitika,cretan,subgenre_of,hand,CC-BY-4.0,sourced,"https://www.skai.gr/news/culture/rizitika-tragoudia says rizitika songs are the oldest kind of Cretan music (checked 2026-12-22; candidate from an AI review, verified against the cited page)",high
 rkt,reggaeton,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz 043faf53-1874-4ef3-b5e0-52e3de25291e subgenre of bb14fb18-af6b-4547-9130-47fc4b208f48,high
 rkt,reggaeton,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q111357005 subclass of Q202930,high
 rnb-swing,electronic,subgenre_of,discogs,CC0-1.0,derived,co-occurrence 0.41 of 71487 releases,low
@@ -3788,6 +3811,7 @@ rustic-stomp,folk-punk,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q11346971 s
 ryūkōka,pop,subgenre_of,discogs,CC0-1.0,derived,co-occurrence 0.99 of 2520 releases,low
 rōkyoku,folk-world-and-country,subgenre_of,discogs,CC0-1.0,derived,co-occurrence 0.91 of 230 releases,low
 rōkyoku,pop,subgenre_of,discogs,CC0-1.0,derived,co-occurrence 0.28 of 230 releases,low
+sacred-harp,shape-note-singing,subgenre_of,hand,CC-BY-4.0,sourced,"https://pinecone.org/jams-sessions/ says Sacred Harp singing is the largest surviving branch of traditional American shape note singing (checked 2026-12-22; candidate from an AI review, verified against the cited page)",high
 sacred-steel,gospel,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz 63431b5d-a30a-4092-8566-0cb1e7126b96 subgenre of 08289b42-7e41-4987-9263-c28bb4c59da0,high
 sacred-steel,gospel,subgenre_of,wikidata,CC0-1.0,derived,wikidata Q7397320 subclass of Q106085531 subclass of Q180268,medium
 saeta,flamenco,subgenre_of,hand,CC-BY-4.0,sourced,"https://en.wikipedia.org/wiki/Saeta_(flamenco); https://www.wikidata.org/wiki/Q958982 subclass of cante jondo and instance of palo (a flamenco form) (checked 2026-11-16; candidate from an AI review, verified against the cited page)",high
@@ -3929,6 +3953,7 @@ shidaiqu,folk-world-and-country,subgenre_of,discogs,CC0-1.0,derived,co-occurrenc
 shidaiqu,pop,subgenre_of,discogs,CC0-1.0,derived,co-occurrence 0.98 of 2167 releases,low
 shidaiqu,rock,subgenre_of,discogs,CC0-1.0,derived,co-occurrence 0.32 of 2167 releases,low
 shidaiqu,stage-and-screen,subgenre_of,discogs,CC0-1.0,derived,co-occurrence 0.42 of 2167 releases,low
+shima-uta,folk,subgenre_of,hand,CC-BY-4.0,sourced,"https://www.amami-tourism.org/magazine/12389/ says Amami local folksongs (shima-uta) (checked 2026-12-22; candidate from an AI review, verified against the cited page)",high
 shinkyoku,folk-world-and-country,subgenre_of,discogs,CC0-1.0,derived,co-occurrence 1.00 of 17 releases,low
 shinkyoku,jazz,subgenre_of,discogs,CC0-1.0,derived,co-occurrence 0.35 of 17 releases,low
 shitgaze,noise-rock,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q120867282 subclass of Q181861,high
@@ -3950,6 +3975,7 @@ sierreño,norteño,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz edd7dcee-
 sierreño,norteño,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q101440473 subclass of Q1780056,high
 sigilkore,trap,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz 655210c4-70ea-4fc5-ba32-281a3579de5a subgenre of 9a339aa8-a0e5-450c-95a7-b11517bb508f,high
 sigilkore,trap,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q115485183 subclass of Q2913982,high
+sikuri,andean-music,subgenre_of,hand,CC-BY-4.0,sourced,"https://geoportal.cultura.gob.pe/assets/patinmaterial/archivos/doc/Don%20Mario%20Cahuapaza%20Chambi%20irpiri%20mayor%20del%20sikuri%20de%20Conima%20en%20Lima.pdf says the sikuri is a living Andean musical practice (checked 2026-12-22; candidate from an AI review, verified against the cited page)",high
 sinawi,korean-folk,subgenre_of,hand,CC-BY-4.0,sourced,https://www.wikidata.org/wiki/Q4216001 subclass of Korean folk music (checked 2026-11-16),high
 sinfonia-concertante,concerto,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q1136846 subclass of Q9748,high
 sinfonia-concertante,symphony,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q1136846 subclass of Q9734,high
@@ -4561,6 +4587,7 @@ urban-contemporary-gospel,gospel,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbr
 urban-contemporary-gospel,gospel,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q5967604 subclass of Q180268,high
 urban-cowboy,country,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz 0f721ac3-ac72-4854-bda9-3bb86f0518d4 subgenre of 5f665615-7fb3-49d8-b541-62a7b239edbe,high
 urban-cowboy,country-pop,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q16295131 subclass of Q2280497,high
+urtiin-duu,folk,subgenre_of,hand,CC-BY-4.0,sourced,"https://www.lcsd.gov.hk/en/mo/activities/communityprogrammes/roving_exhibition_i_mongolia.html says Mongolian folk music is categorized into two genres, the first is Long Song (Urtiin Duu); https://ich.unesco.org/en/RL/urtiin-duu-traditional-folk-long-song-00115 names it a traditional folk long song (checked 2026-12-22; candidate from an AI review, verified against the cited page)",high
 us-power-metal,heavy-metal,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz 145cca52-3c7f-463c-bcd4-b7a5d031e0d7 subgenre of a6719055-99c4-47eb-beaa-71081f2376f9,high
 us-power-metal,heavy-metal,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q108665742 subclass of Q38848,high
 utopian-virtual,vaporwave,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz 9be25653-b2aa-4ab5-89aa-d9808179fd1b subgenre of e837fa08-f314-428f-af96-ceed9858e3b2,high
@@ -4677,12 +4704,14 @@ work-song,folk,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz 4d95a70b-1efa
 world-fusion,jazz,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q4020968 subclass of Q8341,high
 wyrd-folk,psychedelic-folk,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz 2deff918-d95f-4871-ae85-61ecf5dfce00 subgenre of 507757f0-a63c-422b-93f1-f1d77462033f,high
 wyrd-folk,psychedelic-folk,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q134889869 subclass of Q1500364,high
+xaxado,forró,subgenre_of,hand,CC-BY-4.0,sourced,"https://www12.senado.leg.br/radio/1/curta-musical/2021/10/01/o-forro says forró names a group of musical styles that includes the xaxado (checked 2026-12-22; candidate from an AI review, verified against the cited page)",high
 xian-psych,christian-rock,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz e1a01e86-1d17-4ad2-9ef0-9e1405875e21 subgenre of c02cd2c5-9316-4046-a241-f74b773fee06,high
 xian-psych,christian-rock,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q135112758 subclass of Q753520,high
 xian-psych,psychedelic-rock,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q135112758 subclass of Q206159,high
 xtra-raw,rawstyle,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz dbfb70cb-c515-4c6a-be5e-90658444b102 subgenre of 0b81f6b8-dfa3-41c8-9e3f-a21ad44e1011,high
 xtra-raw,rawstyle,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q139567721 subclass of Q21000514,high
 xuc,folk,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz b9777c90-d358-41b7-9b75-8dc66b907ae2 subgenre of a91eed3a-fdd0-494e-ade0-95ea4117f6eb,high
+xẩm,folk,subgenre_of,hand,CC-BY-4.0,sourced,"https://cucnghethuatbieudien.gov.vn/hat-xam-tro-lai-voi-khan-gia-thu-do says hát Xẩm is a kind of folk music (checked 2026-12-22; candidate from an AI review, verified against the cited page)",high
 yacht-rock,soft-rock,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz 6d39ad19-fbd6-407b-baf3-ad6ad46a5518 subgenre of 7d0c6a6b-5d56-4b1e-a8c7-e32194f246b9,high
 yacht-rock,soft-rock,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q28401124 subclass of Q217191,high
 yakousei,j-rock,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz d03d0c50-c6f4-4539-b18f-1ea0e75015ac subgenre of d181e978-c908-4f33-b2a2-f7454d0cb2c1,high

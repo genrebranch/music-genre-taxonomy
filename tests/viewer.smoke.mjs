@@ -2,7 +2,10 @@
 // Usage: node tests/viewer.smoke.mjs   (needs _site: npm run build:site)
 import { chromium, webkit } from 'playwright';
 import { serve } from './serve.mjs';
+import { readFileSync } from 'node:fs';
 
+// The genre count comes from the data file, so a data release needs no test edit.
+const GENRES = JSON.parse(readFileSync(new URL('../data/taxonomy.json', import.meta.url), 'utf8')).nodes.length;
 const server = await serve();
 const BASE = server.url;
 let failures = 0;
@@ -159,7 +162,7 @@ async function run(name, type) {
       const c = await p2.evaluate(() => { const b = document.querySelector('#cloud').getBoundingClientRect(), s = document.querySelector('#svg').getBoundingClientRect();
         return { n: document.querySelectorAll('#cloud circle.dot').length, dx: (b.left + b.right) / 2 - (s.left + s.right) / 2, dy: (b.top + b.bottom) / 2 - (s.top + s.bottom) / 2,
           treeHidden: getComputedStyle(document.querySelector('#nodes')).display === 'none', sel: document.querySelectorAll('#cloud circle.dot.sel').length }; });
-      ok(c.n === 2453 && c.treeHidden, `point cloud shows 2,453 dots and hides the tree (${c.n})`);
+      ok(c.n === GENRES && c.treeHidden, `point cloud shows one dot per genre and hides the tree (${c.n} of ${GENRES})`);
       ok(Math.abs(c.dx) < 3 && Math.abs(c.dy) < 3, `point cloud centre is at the page centre (${c.dx.toFixed(1)}, ${c.dy.toFixed(1)})`);
       ok(c.sel === 1, 'point cloud marks the selected genre');
       const vis = () => p2.evaluate(() => Array.from(document.querySelectorAll('#cloud circle.dot.root')).filter((e) => getComputedStyle(e).display !== 'none').length);
@@ -271,7 +274,7 @@ async function run(name, type) {
     // sitemap
     const sm = await (await fetch(BASE + '/sitemap.xml')).text();
     const n = (sm.match(/<loc>/g) || []).length;
-    ok(n === 2455, `sitemap.xml holds ${n} URLs`);
+    ok(n === GENRES + 2, `sitemap.xml holds ${n} URLs: one per genre, the home page and the A to Z page`);
 
     // data failure message (its own errors are expected)
     const bad = await ctx.newPage();

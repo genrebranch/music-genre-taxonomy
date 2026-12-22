@@ -44,8 +44,8 @@ Then run `python tools/check.py` and `python tools/build_site.py`. The check too
 
 | Item | What |
 | --- | --- |
-| Hand aliases | <!--count:aliases_hand-->17<!--/count--> aliases, source code `hand`, for example `Goa` to `goa-trance` and `Drum n Bass` to `drum-and-bass`. |
-| Hand links | <!--count:links_hand-->21<!--/count--> parent links, source code `hand`. Each reason names the Wikipedia or Wikidata page that states the link. |
+| Hand aliases | <!--count:aliases_hand-->24<!--/count--> aliases, source code `hand`, for example `Goa` to `goa-trance` and `Drum n Bass` to `drum-and-bass`. |
+| Hand links | <!--count:links_hand-->50<!--/count--> parent links, source code `hand`. Each reason names the Wikipedia or Wikidata page that states the link. |
 | An ignore list | A list of source entries that the pipeline skips. It lives in the private pipeline input. |
 | The tag-level rule | A person decided which genres are tag-level. <!--count:tag_level-->136<!--/count--> nodes carry the mark. |
 
@@ -55,7 +55,7 @@ Everything else is computed from the three sources.
 
 - **Names:** the names use simple title case. A name reads `Edm`, not `EDM`.
 - **Conflicting parents:** some genres have parents from two sources where no parent is an ancestor of another. This repo keeps all of them. The `confidence` field helps you choose.
-- **Isolated genres:** <!--count:isolated-->282<!--/count--> genres have no parent and no child.
+- **Isolated genres:** <!--count:isolated-->257<!--/count--> genres have no parent and no child.
 - **Statistical links:** Discogs links come from co-occurrence on releases. They are not editorial decisions.
 - **Wikidata errors:** Wikidata "subclass of" links contain errors. This repo passes them on. Two-step links have `confidence: medium`; some lead to a broad parent, such as Brass Band to Orchestral.
 - **Review list:** <!--count:proposals-->212<!--/count--> possible parents in `data/proposals.csv` are not checked. Most lead to a very broad family, such as Latin or Folk, through a regional group.

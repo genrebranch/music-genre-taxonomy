@@ -4,12 +4,24 @@ All notable changes to the data, schema, documents and tools. The format follows
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-22
+
 ### Added
 
+- **25 parent links for isolated genres.** Each link cites the page that was read.
+  - Under Folk: Bocet, Cante Alentejano, Cantu A Tenore, Dohori, Doina, Duma, Gaana, Klapa, Lavani, Maracatu, Powada, Quan Họ, Shima-uta, Urtiin Duu and Xẩm.
+  - Under Andean Music: Harawi, Morenada and Sikuri.
+  - Others: Pungmul under Korean Folk, Rizitika under Cretan, Ondō under Min'yō, Colindă under Christmas Music, Chalga under Folk Pop, Xaxado under Forró, and Sacred Harp under the new genre Shape-note Singing.
+- **New genre Psychedelic Techno** (`psychedelic-techno`), under Techno and Psy-Trance. Aliases "Psy-Techno" and "Psy-Tech".
+- **New genre Psydub** (`psydub`), under Dub and Psybient.
+- **New genre Shape-note Singing** (`shape-note-singing`). It holds Sacred Harp and has no parent yet.
+- **Two aliases for Night Full-on:** "Twilight" and "South African Full-on".
 - **Suggest route:** each genre page and the viewer link to a prefilled issue form, "Suggest a link". A GitHub Action checks the issue and opens a pull request that edits `contrib/hand-links.yaml`. A maintainer decides. The data version does not change.
 
 ### Changed
 
+- **Counts:** <!--count:nodes-->2,456<!--/count--> genres, <!--count:links-->4,782<!--/count--> links, <!--count:aliases-->3,014<!--/count--> aliases. Isolated genres go down to <!--count:isolated-->257<!--/count-->.
+- **Method:** the candidates came from an AI review. A script fetched each cited page and searched it for the quoted words, and a person-readable record holds each decision. An AI answer is never the evidence.
 - **Viewer layout:** the site name is Genre Branch. The top bar is one row: search, Tree and Cloud buttons, and an Options panel (theme, text size, Follow, Zoom). The tools are on the canvas. On a phone the bar is about 60 px high.
 - **Tree text:** names are larger. Each column is as wide as its longest name, so no line crosses a name. A plus or minus sign marks a genre with sub-genres. The selected genre, its path and the genres below it stand out.
 - **Key and help:** one panel explains each mark and how to move. A tip shows on the first visit.
@@ -30,7 +42,7 @@ All notable changes to the data, schema, documents and tools. The format follows
 
 ### Changed
 
-- **Counts:** <!--count:nodes-->2,453<!--/count--> genres, <!--count:links-->4,753<!--/count--> links, <!--count:aliases-->3,007<!--/count--> aliases. Isolated genres go down to <!--count:isolated-->282<!--/count-->.
+- **Counts:** 2,453 genres, 4,753 links, 3,007 aliases. Isolated genres go down to 282.
 
 `schema_version` 1.1.0, `version` 1.2.0, `tree_version` `d344f2c9e382`.
 
@@ -83,6 +95,7 @@ First public release.
 
 `schema_version` 1.0.0, `version` 1.0.0, `tree_version` `47461e523d86`.
 
+[1.3.0]: https://github.com/genrebranch/music-genre-taxonomy/releases/tag/v1.3.0
 [1.2.0]: https://github.com/genrebranch/music-genre-taxonomy/releases/tag/v1.2.0
 [1.1.1]: https://github.com/genrebranch/music-genre-taxonomy/releases/tag/v1.1.1
 [1.1.0]: https://github.com/genrebranch/music-genre-taxonomy/releases/tag/v1.1.0

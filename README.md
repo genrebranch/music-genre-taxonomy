@@ -1,6 +1,6 @@
 # Music Genre Taxonomy
 
-An open music genre taxonomy: <!--count:nodes-->2,453<!--/count--> genres and subgenres in a hierarchy (a directed graph, not a strict tree). It ships as JSON and CSV with MusicBrainz, Discogs and Wikidata ids, and every parent link names its source, licence and evidence.
+An open music genre taxonomy: <!--count:nodes-->2,456<!--/count--> genres and subgenres in a hierarchy (a directed graph, not a strict tree). It ships as JSON and CSV with MusicBrainz, Discogs and Wikidata ids, and every parent link names its source, licence and evidence.
 
 [![CI](https://github.com/genrebranch/music-genre-taxonomy/actions/workflows/ci.yml/badge.svg)](https://github.com/genrebranch/music-genre-taxonomy/actions/workflows/ci.yml)
 [![Data licence: CC BY 4.0](https://img.shields.io/badge/data-CC%20BY%204.0-blue)](LICENSE-docs)
@@ -86,16 +86,16 @@ More recipes (children, all ancestors, alias lookup rules) are in the [data guid
 
 | Item | Count |
 | --- | --- |
-| Genres (nodes) | <!--count:nodes-->2,453<!--/count--> |
-| Parent links | <!--count:links-->4,753<!--/count--> |
-| Name aliases | <!--count:aliases-->3,007<!--/count--> |
+| Genres (nodes) | <!--count:nodes-->2,456<!--/count--> |
+| Parent links | <!--count:links-->4,782<!--/count--> |
+| Name aliases | <!--count:aliases-->3,014<!--/count--> |
 | Tag-level genres | <!--count:tag_level-->136<!--/count--> |
-| Genres with no parent (roots) | <!--count:roots-->331<!--/count--> |
-| Genres with no parent and no child | <!--count:isolated-->282<!--/count--> |
-| Genres with two or more different parents | <!--count:multi_parent-->863<!--/count--> |
+| Genres with no parent (roots) | <!--count:roots-->307<!--/count--> |
+| Genres with no parent and no child | <!--count:isolated-->257<!--/count--> |
+| Genres with two or more different parents | <!--count:multi_parent-->865<!--/count--> |
 | Names from MusicBrainz / Discogs | <!--count:nodes_musicbrainz-->1,684<!--/count--> / <!--count:nodes_discogs-->766<!--/count--> |
 | Links from Wikidata / MusicBrainz / Discogs | <!--count:links_wikidata-->2,036<!--/count--> / <!--count:links_musicbrainz-->1,603<!--/count--> / <!--count:links_discogs-->1,093<!--/count--> |
-| Links with confidence high / medium / low | <!--count:links_high-->3,508<!--/count--> / <!--count:links_medium-->152<!--/count--> / <!--count:links_low-->1,093<!--/count--> |
+| Links with confidence high / medium / low | <!--count:links_high-->3,537<!--/count--> / <!--count:links_medium-->152<!--/count--> / <!--count:links_low-->1,093<!--/count--> |
 | Genres with a MusicBrainz id / Wikidata id / Discogs name | <!--count:with_musicbrainz_id-->2,221<!--/count--> / <!--count:with_wikidata_id-->2,216<!--/count--> / <!--count:with_discogs_name-->766<!--/count--> |
 
 ## Sources and licences
@@ -112,7 +112,7 @@ CC0 does not require credit. This repo gives credit anyway. This repo's own comp
 
 - **Names:** simple title case, so `Edm` not `EDM`.
 - **Links:** Discogs links are statistical, not editorial, so they have `confidence: low`. Wikidata "subclass of" links contain errors that this repo passes on.
-- **Gaps:** <!--count:isolated-->282<!--/count--> genres have no link. Some common tag spellings have no alias yet.
+- **Gaps:** <!--count:isolated-->257<!--/count--> genres have no link. Some common tag spellings have no alias yet.
 
 The full list is in [Sources](docs/sources.md#known-limits).
 
