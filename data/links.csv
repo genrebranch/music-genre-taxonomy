@@ -638,6 +638,7 @@ burmese-stereo,pop-rock,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz 3ead
 burmese-stereo,pop-rock,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q109050964 subclass of Q484641,high
 burning-spirits,hardcore-punk,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz 40b6dfd1-5e55-426a-9d54-cbaea7dc8d0f subgenre of 055a6e4d-d929-42ac-ba7a-9d063b254ea5,high
 burning-spirits,hardcore-punk,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q106839582 subclass of Q10922,high
+bush-prog,progressive-psytrance,subgenre_of,hand,CC-BY-4.0,sourced,https://www.psytranceconnection.com/subgenre/bush-prog/ lists Bush Prog as part of Progressive Psytrance (checked 2026-12-23),high
 bytebeat,bit-music,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz 4f9d3457-479a-4aa1-8e13-2f7dd5dbac8f subgenre of 50a99000-1e63-444e-8624-7c45fb517d9d,high
 bytebeat,bit-music,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q110942239 subclass of Q106422444,high
 byzantine,classical,subgenre_of,discogs,CC0-1.0,derived,co-occurrence 0.27 of 90 releases,low
@@ -860,9 +861,11 @@ classic-blues,blues,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q1309336 subcl
 classic-blues,vaudeville,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q1309336 subclass of Q109719462,high
 classic-country,country,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz 9cc9ea3b-e189-4def-9e47-86e9dc643eee subgenre of 5f665615-7fb3-49d8-b541-62a7b239edbe,high
 classic-country,country,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q5128236 subclass of Q83440,high
+classic-goa,goa-trance,subgenre_of,hand,CC-BY-4.0,sourced,https://www.psytranceconnection.com/subgenre/classic-goa/ lists Classic Goa as part of Goa Trance (checked 2026-12-23),high
 classic-jazz,jazz,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz f0e90b41-4499-493f-b6e3-05d3c3ea1b20 subgenre of a715278f-1580-409f-8078-4ffbc800e08b,high
 classic-jazz,jazz,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q591990 subclass of Q8341,high
 classic-jazz,traditional-pop,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q591990 subclass of Q1196752,high
+classic-progressive-psy,progressive-psytrance,subgenre_of,hand,CC-BY-4.0,sourced,https://www.psytranceconnection.com/subgenre/classic-progressive-psy/ lists Classic Progressive Psy as part of Progressive Psytrance (checked 2026-12-23),high
 classic-ragtime,ragtime,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz 5e87aa2e-e212-43cb-b4ab-e706518f9e91 subgenre of d017dd87-704b-4ad4-8b67-39fb401b8339,high
 classic-ragtime,ragtime,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q2976236 subclass of Q185652,high
 classic-ragtime,western-classical,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q2976236 subclass of Q9730,high
@@ -1152,6 +1155,7 @@ dark-jazz,jazz,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz fd7b5582-e69c
 dark-jazz,jazz,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q31837446 subclass of Q8341,high
 dark-plugg,plugg,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz e7471575-4d36-462e-8649-b1c9facdddca subgenre of 213ac446-424b-43d9-8131-1ff1a23d192c,high
 dark-plugg,plugg,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q116679787 subclass of Q109382160,high
+dark-progressive,progressive-psytrance,subgenre_of,hand,CC-BY-4.0,sourced,https://www.psytranceconnection.com/subgenre/dark-progressive/ lists Dark Progressive as part of Progressive Psytrance (checked 2026-12-23),high
 dark-psytrance,psytrance,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz 9e70bec0-18b3-4bcd-b96c-1a607661f3b8 subgenre of b3cccf71-e843-4546-87fa-728055ba3147,high
 dark-psytrance,psytrance,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q2452152 subclass of Q622871,high
 dark-wave,electronic,subgenre_of,discogs,CC0-1.0,derived,co-occurrence 0.98 of 46307 releases,low
@@ -1549,6 +1553,7 @@ experimental-electronic,experimental,subgenre_of,wikidata,CC0-1.0,sourced,wikida
 experimental-hip-hop,experimental,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q5421158 subclass of Q1640319,high
 experimental-hip-hop,hip-hop,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz 13a4ac4a-8291-4a03-ab7b-311dec6457de subgenre of 52faa157-6bad-4d86-a0ab-d4dec7d2513c,high
 experimental-hip-hop,hip-hop,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q5421158 subclass of Q11401,high
+experimental-psytrance,psytrance,subgenre_of,hand,CC-BY-4.0,sourced,https://www.psytranceconnection.com/subgenre/experimental-psy/ lists Experimental Psytrance as part of Psytrance (checked 2026-12-23),high
 experimental-rock,experimental,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q1641839 subclass of Q1640319,high
 experimental-rock,rock,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz 65c97e89-b42b-45c2-a70e-0eca1b8f0ff7 subgenre of 0e3fc579-2d24-4f20-9dae-736e1ec78798,high
 experimental-rock,rock,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q1641839 subclass of Q11399,high
@@ -1635,6 +1640,7 @@ footwork,electronic,subgenre_of,discogs,CC0-1.0,derived,co-occurrence 1.00 of 35
 footwork-jungle,drum-and-bass,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q110967939 subclass of Q188994,high
 footwork-jungle,edm,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz a5b58e91-7764-4aa5-9609-4ce61cd0ddfd subgenre of 3976e9ba-16d0-461d-b732-99408a0374ba,high
 footwork-jungle,footwork,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q110967939 subclass of Q5466607,high
+forest-progressive,progressive-psytrance,subgenre_of,hand,CC-BY-4.0,sourced,https://www.psytranceconnection.com/subgenre/forest-prog/ lists Forest Progressive as part of Progressive Psytrance (checked 2026-12-23),high
 forest-psytrance,psytrance,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz 80a85e62-8500-4b02-a5e1-1741b66e8536 subgenre of b3cccf71-e843-4546-87fa-728055ba3147,high
 forest-psytrance,psytrance,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q109714096 subclass of Q622871,high
 formes-fixes,classical,subgenre_of,discogs,CC0-1.0,derived,co-occurrence 1.00 of 7 releases,low
@@ -1781,6 +1787,7 @@ futurepop,electronic,subgenre_of,discogs,CC0-1.0,derived,co-occurrence 0.70 of 7
 futurepop,electronic,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz 6df6e38b-2a6f-4990-94dc-ea48eba4f8ad subgenre of 89255676-1f14-4dd8-bbad-fca839d6aff4,high
 futurepop,pop,subgenre_of,discogs,CC0-1.0,derived,co-occurrence 0.74 of 756 releases,low
 futurepop,synth-pop,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q828243 subclass of Q1298934,high
+futureprog,progressive-psytrance,subgenre_of,hand,CC-BY-4.0,sourced,https://www.psytranceconnection.com/subgenre/futureprog/ lists Futureprog as part of Progressive Psytrance (checked 2026-12-23),high
 futurism,classical,subgenre_of,discogs,CC0-1.0,derived,co-occurrence 0.90 of 29 releases,low
 futurism,electronic,subgenre_of,discogs,CC0-1.0,derived,co-occurrence 0.34 of 29 releases,low
 futurism,experimental,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q2195355 subclass of Q1640319,high
@@ -2800,6 +2807,7 @@ mincecore,hardcore-punk,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q18915482 
 minimal,electronic,subgenre_of,discogs,CC0-1.0,derived,co-occurrence 0.99 of 140750 releases,low
 minimal-drum-and-bass,drum-and-bass,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz 8f910197-1389-4924-8428-64d9b6e2905f subgenre of 462f9321-6103-49c9-b6db-96219bce6f62,high
 minimal-drum-and-bass,drum-and-bass,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q106404300 subclass of Q188994,high
+minimal-progressive-psy,progressive-psytrance,subgenre_of,hand,CC-BY-4.0,sourced,https://www.psytranceconnection.com/subgenre/minimal-progressive/ lists Minimal Progressive Psy as part of Progressive Psytrance (checked 2026-12-23),high
 minimal-synth,minimal-wave,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz ada97e23-fc67-462e-ae4f-dc24a93d723a subgenre of 556be6ff-df60-4bb1-bd88-3ec7c69dfa28,high
 minimal-synth,minimal-wave,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q98528171 subclass of Q6865341,high
 minimal-techno,electronic,subgenre_of,discogs,CC0-1.0,derived,co-occurrence 1.00 of 27453 releases,low
@@ -2871,6 +2879,7 @@ mor-lam-sing,mor-lam,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q6908884 subc
 morenada,andean-music,subgenre_of,hand,CC-BY-4.0,sourced,"https://api.congreso.gob.pe/spley-portal-service/archivo/MTE0NTI3/pdf lists it among the genres and styles of Andean music (checked 2026-12-22; candidate from an AI review, verified against the cited page)",high
 morna,folk-world-and-country,subgenre_of,discogs,CC0-1.0,derived,co-occurrence 1.00 of 1199 releases,low
 morna,latin,subgenre_of,discogs,CC0-1.0,derived,co-occurrence 0.35 of 1199 releases,low
+morning-full-on,full-on,subgenre_of,hand,CC-BY-4.0,sourced,https://www.psytranceconnection.com/subgenre/morning-full-on/ lists Morning Full-On as part of Full-On (checked 2026-12-23),high
 motet,classical,subgenre_of,discogs,CC0-1.0,derived,co-occurrence 1.00 of 1686 releases,low
 motet,western-classical,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz 6eb07b1a-25d9-46b4-aa93-4d1206866885 subgenre of bf9955d6-c3eb-466d-95ca-30f3848fc9ea,high
 motet,western-classical,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q188285 subclass of Q9730,high
@@ -2941,6 +2950,7 @@ nashville-sound,country,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz 2684
 nashville-sound,country,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q1751782 subclass of Q83440,high
 native-american-new-age,new-age,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz 67623f54-1090-41d7-836e-3f70a487bf47 subgenre of 6c76d9ec-0924-4fc9-bb22-91a695ca09d6,high
 native-american-new-age,new-age,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q112593424 subclass of Q213121,high
+natural-trance,psytrance,subgenre_of,hand,CC-BY-4.0,sourced,https://www.psytranceconnection.com/subgenre/natural-trance/ says psychedelic trance played wholly or partly on real instruments (checked 2026-12-23),high
 nature-sounds,field-recording,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz ef6ff7e2-de0c-4afe-8a12-2d3b695492a3 subgenre of 95eda19f-fb80-49af-a7e4-4e7c156768e2,high
 nature-sounds,field-recording,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q108064332 subclass of Q360982,high
 natya-sangeet,hindustani-classical,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz a4613018-0372-4f2b-a097-9b88ca6e9482 subgenre of 92ccf7a7-c886-4e06-9aff-e432593653df,high
@@ -2961,6 +2971,7 @@ neo-city-pop,city-pop,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz 5aeffa
 neo-city-pop,city-pop,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q113086512 subclass of Q11307326,high
 neo-classical,classical,subgenre_of,discogs,CC0-1.0,derived,co-occurrence 0.87 of 28647 releases,low
 neo-classical,electronic,subgenre_of,discogs,CC0-1.0,derived,co-occurrence 0.31 of 28647 releases,low
+neo-goa,goa-trance,subgenre_of,hand,CC-BY-4.0,sourced,https://www.psytranceconnection.com/subgenre/neo-goa/ lists Neo-Goa as part of Goa Trance (checked 2026-12-23),high
 neo-grime,grime,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q123009321 subclass of Q1166726,high
 neo-grime,wave,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz 96fc9d7f-0406-4575-ab4d-37f705b1097d subgenre of dc935785-4fbf-4e18-b733-77917cde0c49,high
 neo-grime,wave,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q123009321 subclass of Q106369996,high
@@ -3077,6 +3088,7 @@ nintendocore,electronic,subgenre_of,discogs,CC0-1.0,derived,co-occurrence 0.74 o
 nintendocore,hardcore-punk,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q2035976 subclass of Q10922,high
 nintendocore,post-hardcore,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz e44d6214-36b7-4c2f-b143-ad51c96fa972 subgenre of aec382b7-b635-470c-9051-2f84e0b5ea1e,high
 nintendocore,rock,subgenre_of,discogs,CC0-1.0,derived,co-occurrence 0.98 of 394 releases,low
+nitzhogoa,goa-trance,subgenre_of,hand,CC-BY-4.0,sourced,https://www.psytranceconnection.com/subgenre/nitzhogoa/ lists Nitzhogoa as part of Goa Trance (checked 2026-12-23),high
 nitzhonot,goa-trance,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz 62065a7f-c26c-4c27-8ac6-707437acd52f subgenre of ade8f293-c049-438a-a5f0-b51e6776d9c5,high
 nitzhonot,goa-trance,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q4706203 subclass of Q835131,high
 no-melody-trap,trap,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz 3ed50b54-98da-4854-bb72-807597a0ac2e subgenre of 9a339aa8-a0e5-450c-95a7-b11517bb508f,high
@@ -3180,6 +3192,7 @@ occult-rock,hard-rock,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q55296418 su
 occult-rock,rock,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz 290afc44-ad41-4d51-9ca6-4ee88df0f4f8 subgenre of 0e3fc579-2d24-4f20-9dae-736e1ec78798,high
 odissi-classical,indian-classical,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz dc552f00-d9d9-4ffd-80aa-e6938ed31a95 subgenre of 4a2f8fe1-477a-4dfd-9a40-41c59ca3c0d8,high
 odissi-classical,indian-classical,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q7077860 subclass of Q1323698,high
+offbeat-progressive,progressive-psytrance,subgenre_of,hand,CC-BY-4.0,sourced,https://www.psytranceconnection.com/subgenre/offbeat-progressive/ lists Offbeat Progressive as part of Progressive Psytrance (checked 2026-12-23),high
 oi,punk-rock,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz 221ff39c-4521-49e3-ab52-e4dde85efd1e subgenre of bd7e1d40-43b1-4ba5-97b3-05b891466962,high
 oi,punk-rock,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q274401 subclass of Q3071,high
 oi,rock,subgenre_of,discogs,CC0-1.0,derived,co-occurrence 1.00 of 44496 releases,low
@@ -3532,6 +3545,7 @@ progressive-trance,trance,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz 6b
 progressive-trance,trance,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q2260696 subclass of Q170435,high
 promotional,non-music,subgenre_of,discogs,CC0-1.0,derived,co-occurrence 0.78 of 14974 releases,low
 promotional,pop,subgenre_of,discogs,CC0-1.0,derived,co-occurrence 0.29 of 14974 releases,low
+proto-goa,goa-trance,subgenre_of,hand,CC-BY-4.0,sourced,https://www.psytranceconnection.com/subgenre/proto-goa/ lists Proto-Goa as part of Goa Trance (checked 2026-12-23),high
 proto-punk,punk,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q27190 subclass of Q25554481,high
 proto-punk,rock,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz 048a85aa-0713-40af-915f-7e34937ee23c subgenre of 0e3fc579-2d24-4f20-9dae-736e1ec78798,high
 psichedelia-occulta-italiana,neo-psychedelia,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz 1ef3590b-c610-4ffe-a952-f2d9d3883b14 subgenre of cd99451c-f6d5-47c7-8d49-6c08b51e61aa,high
@@ -3906,6 +3920,7 @@ semi-trot,k-pop,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q108151076 subclas
 semi-trot,trot,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz 69fa8b68-60d8-4c56-8fee-447173a21523 subgenre of 7ac6f9bd-a7f3-4e50-97ae-d8028079f546,high
 semi-trot,trot,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q108151076 subclass of Q485915,high
 sephardic,folk-world-and-country,subgenre_of,discogs,CC0-1.0,derived,co-occurrence 0.97 of 1070 releases,low
+serbian-progressive,progressive-psytrance,subgenre_of,hand,CC-BY-4.0,sourced,https://www.psytranceconnection.com/subgenre/serbian-progressive/ lists Serbian Progressive as part of Progressive Psytrance (checked 2026-12-23),high
 serenade,classical,subgenre_of,discogs,CC0-1.0,derived,co-occurrence 1.00 of 2726 releases,low
 serenade,western-classical,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz df716de8-bf3a-47df-8fed-c412ff21d4e1 subgenre of bf9955d6-c3eb-466d-95ca-30f3848fc9ea,high
 serenade,western-classical,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q215911 subclass of Q9730,high
@@ -4569,6 +4584,7 @@ uk-hardcore,happy-hardcore,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz 4
 uk-hardcore,happy-hardcore,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q2374619 subclass of Q339906,high
 uk-jackin,house,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz 682002e1-0573-4162-8708-369aced0ef97 subgenre of a2782cb6-1cd0-477c-a61d-b3f8b42dd1b3,high
 uk-jackin,house,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q119438497 subclass of Q20502,high
+uk-psychedelic,psytrance,subgenre_of,hand,CC-BY-4.0,sourced,https://www.psytranceconnection.com/subgenre/uk-psychedelic/ lists UK Psychedelic as part of Psytrance (checked 2026-12-23),high
 uk-street-soul,contemporary-r-and-b,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz cd1ad933-1ca9-4de4-a60d-ad5fe143c827 subgenre of 4bb4043a-0ee5-4b84-93fa-6ba4567a6ba0,high
 uk-street-soul,contemporary-r-and-b,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q106876903 subclass of Q850412,high
 uk-street-soul,electronic,subgenre_of,discogs,CC0-1.0,derived,co-occurrence 0.39 of 1746 releases,low

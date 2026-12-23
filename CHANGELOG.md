@@ -64,6 +64,18 @@ All notable changes to the data, schema, documents and tools. The format follows
 - **Genre pages:** a parent or a sub-genre showed once for each source. Each genre now shows once, and every source for the link is a line under it.
 - **Viewer:** the branch "No parent and no child" held 5 genres that have sub-genres in the data. The tree draws those sub-genres under another parent. These genres are now top-level entries, and the detail card has a row "Also parent of" for sub-genres that the tree draws elsewhere.
 
+## [1.4.0] - 2026-12-23
+
+- **16 new genres in the Trance branch.** Each one has one parent link, and each link cites the page that was read.
+  - Under Goa Trance: Classic Goa, Neo-Goa, Nitzhogoa and Proto-Goa.
+  - Under Full-on: Morning Full-On.
+  - Under Progressive Psytrance: Bush Prog, Classic Progressive Psy, Dark Progressive, Forest Progressive, Futureprog, Minimal Progressive Psy, Offbeat Progressive and Serbian Progressive.
+  - Under Psy-Trance: Experimental Psytrance, Natural Trance and UK Psychedelic.
+- **Eight aliases:** "Darkpsy" for Dark Psytrance; "Forest Psy" for Forest Psytrance; "Psyprog", "Prog Psy" and "Psygressive" for Progressive Psytrance; "Psytech", "Psytechno" and "Psytek" for Psychedelic Techno.
+- **Source:** the genre pages of Psytrance Connection (`psytranceconnection.com`). The data holds each genre name, its parent and the page address. It holds no text from the pages. One source states each of these links.
+- **Counts:** <!--count:nodes-->2,472<!--/count--> genres, <!--count:links-->4,798<!--/count--> links, <!--count:aliases-->3,038<!--/count--> aliases.
+- **Method:** a script fetched each cited page and read its "Part of" line. Tree `b33228d9338d`.
+
 ## [1.3.0] - 2026-12-22
 
 ### Added
@@ -80,7 +92,7 @@ All notable changes to the data, schema, documents and tools. The format follows
 
 ### Changed
 
-- **Counts:** <!--count:nodes-->2,456<!--/count--> genres, <!--count:links-->4,782<!--/count--> links, <!--count:aliases-->3,014<!--/count--> aliases. Isolated genres go down to <!--count:isolated-->257<!--/count-->.
+- **Counts:** 2,456 genres, 4,782 links, 3,014 aliases. Isolated genres go down to 257.
 - **Method:** the candidates came from an AI review. A script fetched each cited page and searched it for the quoted words, and a person-readable record holds each decision. An AI answer is never the evidence.
 - **Viewer layout:** the site name is Genre Branch. The top bar is one row: search, Tree and Cloud buttons, and an Options panel (theme, text size, Follow, Zoom). The tools are on the canvas. On a phone the bar is about 60 px high.
 - **Tree text:** names are larger. Each column is as wide as its longest name, so no line crosses a name. A plus or minus sign marks a genre with sub-genres. The selected genre, its path and the genres below it stand out.
@@ -155,6 +167,7 @@ First public release.
 
 `schema_version` 1.0.0, `version` 1.0.0, `tree_version` `47461e523d86`.
 
+[1.4.0]: https://github.com/genrebranch/music-genre-taxonomy/releases/tag/v1.4.0
 [1.3.0]: https://github.com/genrebranch/music-genre-taxonomy/releases/tag/v1.3.0
 [1.2.0]: https://github.com/genrebranch/music-genre-taxonomy/releases/tag/v1.2.0
 [1.1.1]: https://github.com/genrebranch/music-genre-taxonomy/releases/tag/v1.1.1

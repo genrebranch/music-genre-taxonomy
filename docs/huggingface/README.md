@@ -27,7 +27,7 @@ configs:
 
 # Music Genre Taxonomy (Genre Branch)
 
-An open music genre taxonomy: <!--count:nodes-->2,456<!--/count--> genres and subgenres with <!--count:links-->4,782<!--/count--> parent links and <!--count:aliases-->3,014<!--/count--> name spellings. The hierarchy is a directed acyclic graph, so a genre can have more than one parent. Every parent link names its source, its basis, its evidence and a confidence value.
+An open music genre taxonomy: <!--count:nodes-->2,472<!--/count--> genres and subgenres with <!--count:links-->4,798<!--/count--> parent links and <!--count:aliases-->3,038<!--/count--> name spellings. The hierarchy is a directed acyclic graph, so a genre can have more than one parent. Every parent link names its source, its basis, its evidence and a confidence value.
 
 This page is a copy. The home of the data is the [GitHub repository](https://github.com/genrebranch/music-genre-taxonomy). The [viewer](https://genrebranch.com/) shows the tree.
 

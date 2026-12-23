@@ -44,8 +44,8 @@ Then run `python tools/check.py` and `python tools/build_site.py`. The check too
 
 | Item | What |
 | --- | --- |
-| Hand aliases | <!--count:aliases_hand-->24<!--/count--> aliases, source code `hand`, for example `Goa` to `goa-trance` and `Drum n Bass` to `drum-and-bass`. |
-| Hand links | <!--count:links_hand-->50<!--/count--> parent links, source code `hand`. Each reason names the Wikipedia or Wikidata page that states the link. |
+| Hand aliases | <!--count:aliases_hand-->48<!--/count--> aliases, source code `hand`, for example `Goa` to `goa-trance` and `Drum n Bass` to `drum-and-bass`. |
+| Hand links | <!--count:links_hand-->66<!--/count--> parent links, source code `hand`. Each reason names the public page that states the link: Wikipedia, Wikidata or a page on the genre. |
 | An ignore list | A list of source entries that the pipeline skips. It lives in the private pipeline input. |
 | The tag-level rule | A person decided which genres are tag-level. <!--count:tag_level-->136<!--/count--> nodes carry the mark. |
 

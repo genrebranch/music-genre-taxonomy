@@ -2,7 +2,7 @@
 
 This guide shows how to read the genre taxonomy files in code. It lists every field and gives short recipes for the common tasks. For the origin of the data, see [Sources](sources.md).
 
-The data is a directed acyclic graph (DAG) of <!--count:nodes-->2,456<!--/count--> genres. A genre can have more than one parent, so it is not a strict tree.
+The data is a directed acyclic graph (DAG) of <!--count:nodes-->2,472<!--/count--> genres. A genre can have more than one parent, so it is not a strict tree.
 
 ## Files
 
@@ -75,7 +75,7 @@ Confidence rule. The value follows from `source` and `basis` only. It does not c
 
 | Confidence | Links | Rule |
 | --- | --- | --- |
-| `high` | <!--count:links_high-->3,537<!--/count--> | A source states the link: Wikidata one step, MusicBrainz "subgenre of", or a hand link that cites the page |
+| `high` | <!--count:links_high-->3,553<!--/count--> | A source states the link: Wikidata one step, MusicBrainz "subgenre of", or a hand link that cites the page |
 | `medium` | <!--count:links_medium-->152<!--/count--> | A chain of two Wikidata "subclass of" statements |
 | `low` | <!--count:links_low-->1,093<!--/count--> | A statistic: Discogs co-occurrence. Co-occurrence does not state a hierarchy |
 

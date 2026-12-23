@@ -8,7 +8,7 @@ FILE: README.md
 
 # Music Genre Taxonomy
 
-An open music genre taxonomy: <!--count:nodes-->2,456<!--/count--> genres and subgenres in a hierarchy (a directed graph, not a strict tree). It ships as JSON and CSV with MusicBrainz, Discogs and Wikidata ids, and every parent link names its source, licence and evidence.
+An open music genre taxonomy: <!--count:nodes-->2,472<!--/count--> genres and subgenres in a hierarchy (a directed graph, not a strict tree). It ships as JSON and CSV with MusicBrainz, Discogs and Wikidata ids, and every parent link names its source, licence and evidence.
 
 [![CI](https://github.com/genrebranch/music-genre-taxonomy/actions/workflows/ci.yml/badge.svg)](https://github.com/genrebranch/music-genre-taxonomy/actions/workflows/ci.yml)
 [![Data licence: CC BY 4.0](https://img.shields.io/badge/data-CC%20BY%204.0-blue)](LICENSE-docs)
@@ -95,16 +95,16 @@ More recipes (children, all ancestors, alias lookup rules) are in the [data guid
 
 | Item | Count |
 | --- | --- |
-| Genres (nodes) | <!--count:nodes-->2,456<!--/count--> |
-| Parent links | <!--count:links-->4,782<!--/count--> |
-| Name aliases | <!--count:aliases-->3,014<!--/count--> |
+| Genres (nodes) | <!--count:nodes-->2,472<!--/count--> |
+| Parent links | <!--count:links-->4,798<!--/count--> |
+| Name aliases | <!--count:aliases-->3,038<!--/count--> |
 | Tag-level genres | <!--count:tag_level-->136<!--/count--> |
 | Genres with no parent (roots) | <!--count:roots-->307<!--/count--> |
 | Genres with no parent and no child | <!--count:isolated-->257<!--/count--> |
 | Genres with two or more different parents | <!--count:multi_parent-->865<!--/count--> |
 | Names from MusicBrainz / Discogs | <!--count:nodes_musicbrainz-->1,684<!--/count--> / <!--count:nodes_discogs-->766<!--/count--> |
 | Links from Wikidata / MusicBrainz / Discogs | <!--count:links_wikidata-->2,036<!--/count--> / <!--count:links_musicbrainz-->1,603<!--/count--> / <!--count:links_discogs-->1,093<!--/count--> |
-| Links with confidence high / medium / low | <!--count:links_high-->3,537<!--/count--> / <!--count:links_medium-->152<!--/count--> / <!--count:links_low-->1,093<!--/count--> |
+| Links with confidence high / medium / low | <!--count:links_high-->3,553<!--/count--> / <!--count:links_medium-->152<!--/count--> / <!--count:links_low-->1,093<!--/count--> |
 | Genres with a MusicBrainz id / Wikidata id / Discogs name | <!--count:with_musicbrainz_id-->2,221<!--/count--> / <!--count:with_wikidata_id-->2,216<!--/count--> / <!--count:with_discogs_name-->766<!--/count--> |
 
 ## Sources and licences
@@ -176,7 +176,7 @@ FILE: docs/data-guide.md
 
 This guide shows how to read the genre taxonomy files in code. It lists every field and gives short recipes for the common tasks. For the origin of the data, see [Sources](sources.md).
 
-The data is a directed acyclic graph (DAG) of <!--count:nodes-->2,456<!--/count--> genres. A genre can have more than one parent, so it is not a strict tree.
+The data is a directed acyclic graph (DAG) of <!--count:nodes-->2,472<!--/count--> genres. A genre can have more than one parent, so it is not a strict tree.
 
 ## Files
 
@@ -249,7 +249,7 @@ Confidence rule. The value follows from `source` and `basis` only. It does not c
 
 | Confidence | Links | Rule |
 | --- | --- | --- |
-| `high` | <!--count:links_high-->3,537<!--/count--> | A source states the link: Wikidata one step, MusicBrainz "subgenre of", or a hand link that cites the page |
+| `high` | <!--count:links_high-->3,553<!--/count--> | A source states the link: Wikidata one step, MusicBrainz "subgenre of", or a hand link that cites the page |
 | `medium` | <!--count:links_medium-->152<!--/count--> | A chain of two Wikidata "subclass of" statements |
 | `low` | <!--count:links_low-->1,093<!--/count--> | A statistic: Discogs co-occurrence. Co-occurrence does not state a hierarchy |
 
@@ -486,8 +486,8 @@ Then run `python tools/check.py` and `python tools/build_site.py`. The check too
 
 | Item | What |
 | --- | --- |
-| Hand aliases | <!--count:aliases_hand-->24<!--/count--> aliases, source code `hand`, for example `Goa` to `goa-trance` and `Drum n Bass` to `drum-and-bass`. |
-| Hand links | <!--count:links_hand-->50<!--/count--> parent links, source code `hand`. Each reason names the Wikipedia or Wikidata page that states the link. |
+| Hand aliases | <!--count:aliases_hand-->48<!--/count--> aliases, source code `hand`, for example `Goa` to `goa-trance` and `Drum n Bass` to `drum-and-bass`. |
+| Hand links | <!--count:links_hand-->66<!--/count--> parent links, source code `hand`. Each reason names the public page that states the link: Wikipedia, Wikidata or a page on the genre. |
 | An ignore list | A list of source entries that the pipeline skips. It lives in the private pipeline input. |
 | The tag-level rule | A person decided which genres are tag-level. <!--count:tag_level-->136<!--/count--> nodes carry the mark. |
 
@@ -788,7 +788,7 @@ Write documents in Simplified Technical English. This is a short form of the rul
 
 ## Numbers in documents
 
-Write each count from the data as a count marker, for example `<!--count:nodes-->2,456<!--/count-->`. The check tool compares the marker text with the data. To refresh the markers after a build, run:
+Write each count from the data as a count marker, for example `<!--count:nodes-->2,472<!--/count-->`. The check tool compares the marker text with the data. To refresh the markers after a build, run:
 
 ```bash
 uv run --with jsonschema python tools/check.py --fix-counts
@@ -895,6 +895,18 @@ All notable changes to the data, schema, documents and tools. The format follows
 - **Genre pages:** a parent or a sub-genre showed once for each source. Each genre now shows once, and every source for the link is a line under it.
 - **Viewer:** the branch "No parent and no child" held 5 genres that have sub-genres in the data. The tree draws those sub-genres under another parent. These genres are now top-level entries, and the detail card has a row "Also parent of" for sub-genres that the tree draws elsewhere.
 
+## [1.4.0] - 2026-12-23
+
+- **16 new genres in the Trance branch.** Each one has one parent link, and each link cites the page that was read.
+  - Under Goa Trance: Classic Goa, Neo-Goa, Nitzhogoa and Proto-Goa.
+  - Under Full-on: Morning Full-On.
+  - Under Progressive Psytrance: Bush Prog, Classic Progressive Psy, Dark Progressive, Forest Progressive, Futureprog, Minimal Progressive Psy, Offbeat Progressive and Serbian Progressive.
+  - Under Psy-Trance: Experimental Psytrance, Natural Trance and UK Psychedelic.
+- **Eight aliases:** "Darkpsy" for Dark Psytrance; "Forest Psy" for Forest Psytrance; "Psyprog", "Prog Psy" and "Psygressive" for Progressive Psytrance; "Psytech", "Psytechno" and "Psytek" for Psychedelic Techno.
+- **Source:** the genre pages of Psytrance Connection (`psytranceconnection.com`). The data holds each genre name, its parent and the page address. It holds no text from the pages. One source states each of these links.
+- **Counts:** <!--count:nodes-->2,472<!--/count--> genres, <!--count:links-->4,798<!--/count--> links, <!--count:aliases-->3,038<!--/count--> aliases.
+- **Method:** a script fetched each cited page and read its "Part of" line. Tree `b33228d9338d`.
+
 ## [1.3.0] - 2026-12-22
 
 ### Added
@@ -911,7 +923,7 @@ All notable changes to the data, schema, documents and tools. The format follows
 
 ### Changed
 
-- **Counts:** <!--count:nodes-->2,456<!--/count--> genres, <!--count:links-->4,782<!--/count--> links, <!--count:aliases-->3,014<!--/count--> aliases. Isolated genres go down to <!--count:isolated-->257<!--/count-->.
+- **Counts:** 2,456 genres, 4,782 links, 3,014 aliases. Isolated genres go down to 257.
 - **Method:** the candidates came from an AI review. A script fetched each cited page and searched it for the quoted words, and a person-readable record holds each decision. An AI answer is never the evidence.
 - **Viewer layout:** the site name is Genre Branch. The top bar is one row: search, Tree and Cloud buttons, and an Options panel (theme, text size, Follow, Zoom). The tools are on the canvas. On a phone the bar is about 60 px high.
 - **Tree text:** names are larger. Each column is as wide as its longest name, so no line crosses a name. A plus or minus sign marks a genre with sub-genres. The selected genre, its path and the genres below it stand out.
@@ -986,6 +998,7 @@ First public release.
 
 `schema_version` 1.0.0, `version` 1.0.0, `tree_version` `47461e523d86`.
 
+[1.4.0]: https://github.com/genrebranch/music-genre-taxonomy/releases/tag/v1.4.0
 [1.3.0]: https://github.com/genrebranch/music-genre-taxonomy/releases/tag/v1.3.0
 [1.2.0]: https://github.com/genrebranch/music-genre-taxonomy/releases/tag/v1.2.0
 [1.1.1]: https://github.com/genrebranch/music-genre-taxonomy/releases/tag/v1.1.1

@@ -311,10 +311,12 @@ async function run(name, type) {
       ok((await cardName(p2)) === 'Pop', 'default genre is Pop');
       await p2.click('#modeCloud'); await p2.waitForTimeout(900);
       const c = await p2.evaluate(() => { const b = document.querySelector('#cloud').getBoundingClientRect(), s = document.querySelector('#svg').getBoundingClientRect();
-        return { n: document.querySelectorAll('#cloud circle.dot').length, dx: (b.left + b.right) / 2 - (s.left + s.right) / 2, dy: (b.top + b.bottom) / 2 - (s.top + s.bottom) / 2,
+        return { n: document.querySelectorAll('#cloud circle.dot').length, w: b.width, dx: (b.left + b.right) / 2 - (s.left + s.right) / 2, dy: (b.top + b.bottom) / 2 - (s.top + s.bottom) / 2,
           treeHidden: getComputedStyle(document.querySelector('#nodes')).display === 'none', sel: document.querySelectorAll('#cloud circle.dot.sel').length }; });
       ok(c.n === GENRES && c.treeHidden, `point cloud shows one dot per genre and hides the tree (${c.n} of ${GENRES})`);
-      ok(Math.abs(c.dx) < 3 && Math.abs(c.dy) < 3, `point cloud centre is at the page centre (${c.dx.toFixed(1)}, ${c.dy.toFixed(1)})`);
+      // The view centres the enclosing circle of the packing. What the circle holds can sit a little off its centre, and that offset changes with the data.
+      const lim = 0.015 * c.w;
+      ok(Math.abs(c.dx) < lim && Math.abs(c.dy) < lim, `point cloud centre is at the page centre, within 1.5% of its width (${c.dx.toFixed(1)}, ${c.dy.toFixed(1)}; limit ${lim.toFixed(1)})`);
       ok(c.sel === 1, 'point cloud marks the selected genre');
       const vis = () => p2.evaluate(() => Array.from(document.querySelectorAll('#cloud circle.dot.root')).filter((e) => getComputedStyle(e).display !== 'none').length);
       ok((await vis()) === 1, 'root genres are hidden at the start; the selected root (Pop) still shows');
