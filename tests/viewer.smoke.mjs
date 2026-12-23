@@ -211,6 +211,7 @@ async function run(name, type) {
       ok(await vis('#card .links a') && await vis('#card a.page') && await vis('#card a.sug') && await vis('#card .note'), 'links and both actions are visible while More info is closed');
       ok(!(await vis('#card dl')) && !(await vis('#card .jump')), 'card rows are hidden while More info is closed');
       await page.click('#card summary');
+      await page.waitForFunction(() => localStorage.getItem('more') === '1', null, { timeout: 3000 }).catch(() => {});   // the toggle event stores it a moment later
       ok(await vis('#card dl') && await vis('#card .jump') && await page.evaluate(() => localStorage.getItem('more') === '1'), 'card rows show when More info is open, and the state is stored');
       await page.fill('#q', 'house');
       const hh = page.locator('#hits button').filter({ hasText: /^House/ }).first();
@@ -232,6 +233,42 @@ async function run(name, type) {
       ok((await cardName(page)) === parts[1], `breadcrumb click selects ${parts[1]}`);
       await page.fill('#q', 'techno'); await page.locator('#hits button').first().click();
       await page.waitForFunction(() => !window.travelling, null, { timeout: 60000 });   // the search journey ends
+    }
+    { // footer: counts line, grouped navigation, shared brand type, hover, contrast; path-row steps share the type
+      const f = await page.evaluate(() => {
+        const q = (s) => document.querySelector(s), foot = q('footer.foot'), meta = q('#meta'), nav = q('footer.foot nav');
+        const cs = (e) => { const c = getComputedStyle(e); return [c.fontFamily, c.fontWeight, (parseFloat(c.letterSpacing) / parseFloat(c.fontSize)).toFixed(2) + 'em'].join('|'); };   // spacing in em: the size differs
+        return { inFoot: foot.contains(meta), inHead: !!q('header.bar #meta'), above: meta.getBoundingClientRect().bottom <= nav.getBoundingClientRect().top + 1,
+          text: meta.textContent, hrefs: [...nav.querySelectorAll('a')].map((a) => a.getAttribute('href')), labels: [...nav.querySelectorAll('.gl')].map((e) => e.textContent),
+          navLabel: nav.getAttribute('aria-label'), nm: cs(q('.nm')), link: cs(nav.querySelector('a')), step: cs(q('#crumbs button')),
+          lineH: parseFloat(getComputedStyle(foot).lineHeight) || 0, fh: foot.getBoundingClientRect().height, padV: parseFloat(getComputedStyle(foot).paddingTop) + parseFloat(getComputedStyle(foot).paddingBottom),
+          rows: [meta, nav].map((e) => e.getBoundingClientRect().height), note: !!q('.foot-top .note') && q('.foot-top .note').textContent.startsWith('Not affiliated'),
+          pageW: document.documentElement.scrollWidth <= window.innerWidth };
+      });
+      ok(f.inFoot && !f.inHead && f.above, 'footer: the counts line is in the footer, above the links, and the header has none');
+      ok(f.text.startsWith(GENRES.toLocaleString('en-US') + ' genres'), `footer: the counts line starts with the genre count from the data (${f.text.slice(0, 40)})`);
+      ok(f.hrefs.length === 11 && ['genre/', 'data/taxonomy.json', 'about.html', 'method.html', 'about.html#contribute', 'licence.html', 'privacy.html', 'accessibility.html', 'disclaimer.html'].every((h) => f.hrefs.includes(h))
+        && f.hrefs.filter((h) => h.startsWith('https://github.com/genrebranch/music-genre-taxonomy')).length === 2, `footer: all 11 links are present (${f.hrefs.length})`);
+      ok(f.navLabel === 'Site' && f.labels.join(',') === 'Explore,Project,Legal,GitHub', `footer: the nav has four group labels (${f.labels.join(',')})`);
+      ok(f.note, 'footer: the not-affiliated note is on the counts line');
+      ok(f.link === f.nm && f.step === f.nm, `footer links and path steps share the site name type (${f.nm})`);
+      ok(f.fh <= f.padV + 2 * Math.max(f.rows[1], f.lineH) + 8 && f.rows[1] < 2 * Math.max(f.lineH, 20), `footer: two lines at 1280 px (${Math.round(f.fh)} px high; counts line ${Math.round(f.rows[0])}, links ${Math.round(f.rows[1])})`);
+      const sty = (sel) => page.evaluate((s) => { const c = getComputedStyle(document.querySelector(s)); return [c.color, c.backgroundColor, c.boxShadow, c.textDecorationLine].join('|'); }, sel);
+      for (const [label, sel] of [['footer link', 'footer.foot nav a'], ['path step', '#crumbs button']]) {
+        await page.mouse.move(0, 400); const a0 = await sty(sel);
+        const bb = await page.locator(sel).first().boundingBox(); await page.mouse.move(bb.x + bb.width / 2, bb.y + bb.height / 2); await page.waitForTimeout(150);
+        const a1 = await sty(sel);
+        ok(a0 !== a1, `${label}: hover changes colour, background or outline (${a0} -> ${a1})`);
+        await page.mouse.move(0, 400);
+      }
+      const hc = await page.evaluate(() => { const r = document.documentElement, old = r.getAttribute('data-hue'), out = {};
+        for (const h of ['hcl', 'hcd']) { r.setAttribute('data-hue', h); const bg = getComputedStyle(document.querySelector('footer.foot')).backgroundColor, c = getComputedStyle(document.querySelector('footer.foot nav a')).color; out[h] = [c, bg]; }
+        old === null ? r.removeAttribute('data-hue') : r.setAttribute('data-hue', old); return out; });
+      const rgb = (s) => s.match(/\d+/g).slice(0, 3).map(Number);
+      const L = (c) => { const [r, g, b] = c.map((v) => v / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+      const cr = (p) => { const x = L(rgb(p[0])), y = L(rgb(p[1])); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+      ok(cr(hc.hcl) >= 7 && cr(hc.hcd) >= 7, `footer links keep 7:1 in both high contrast themes (${cr(hc.hcl).toFixed(1)}, ${cr(hc.hcd).toFixed(1)})`);
+      ok(await page.evaluate(() => document.documentElement.getAttribute('data-hue') !== 'hcd'), 'footer contrast probe restores the theme');
     }
     ok(await page.locator('#nodes g.node.sel').count() === 1, 'the selected node is drawn');
     ok(await page.locator('#card a.page').getAttribute('href') === 'genre/techno.html', 'card links to the genre page');
@@ -615,6 +652,11 @@ async function run(name, type) {
     ok(jl.length > 0 && jl.every((n) => n === 1), `mobile: each genre name in a card link is on one line (${jl.join(',')})`);
     const fh = await m.locator('.foot a').evaluateAll((as) => as.map((a) => a.getBoundingClientRect().height));
     ok(fh.length > 0 && fh.every((h) => h >= 24), `mobile: footer links are at least 24 px high (${Math.round(Math.min(...fh))})`);
+    ok(await m.evaluate(() => { const f = document.querySelector('footer.foot'), n = f.querySelector('nav'), t = f.querySelector('.foot-top'); return f.scrollWidth > f.clientWidth && f.getBoundingClientRect().height < 56 && Math.abs(n.getBoundingClientRect().top - t.getBoundingClientRect().top) < 20 && n.getBoundingClientRect().left < t.getBoundingClientRect().left; }), 'mobile: the footer is one row that scrolls sideways, links first, then the counts');
+    await m.setViewportSize({ width: 390, height: 664 });   // a phone with the browser bars shown
+    ok(await m.evaluate(() => { const c = document.getElementById('card'), d = c.querySelector('details'); if (d) d.open = false; return !c.hidden && c.scrollHeight <= c.clientHeight + 1; }), 'mobile: at 664 px high the closed card shows all of its links and actions with no scrolling');
+    await m.setViewportSize({ width: 390, height: 844 });
+    ok(await m.evaluate(() => { const t = document.getElementById('meta').textContent; return t.length > 0 && getComputedStyle(document.getElementById('meta')).display !== 'none'; }), 'mobile: the counts line shows in the footer');
     await mctx.close();
     { // phone on its side: the open key stays inside the canvas and its button stays in reach
       const sctx = await browser.newContext({ viewport: { width: 750, height: 342 }, hasTouch: true, isMobile: true, deviceScaleFactor: 2 });

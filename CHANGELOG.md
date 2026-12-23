@@ -25,6 +25,8 @@ All notable changes to the data, schema, documents and tools. The format follows
 
 ### Changed
 
+- **Footer:** the count line moves from the top bar to the first line of the footer. It shows at every width. The footer links sit in four groups (Explore, Project, Legal, GitHub) inside one navigation block, with a label and a thin divider for each group. On a phone the footer is one row that scrolls sideways: the links first, then the counts and the note.
+- **Link style:** the footer links and the steps of the path row use the type of the site name. They have no underline. Hover and keyboard focus show a soft box.
 - **Detail card:** the card is shorter. It shows the name, the key and the "Main genre" mark. The rows are in a "More info" drop-down that is closed at the start. The viewer remembers the choice. Reset options clears it.
 - **Card layout:** the links form a grid of equal buttons. "Open the page for this genre" is the main button. "Suggest a change" is a quieter link beside it. On a phone the drop-down and all buttons are 44 px high.
 - **Point cloud names:** the name of each top genre runs along the top of its circle and fits on it. A name shows only when it is large enough to read. The circle lines are as thin as the tree lines. The Fit view centres on the circles.

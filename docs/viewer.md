@@ -22,10 +22,11 @@ The viewer is a web page that draws the genre tree. Open it at [genrebranch.com]
 | Spacing menu | In Options. Standard, or Wide: taller rows in the tree, more line height, more space between letters and words |
 | Motion menu | In Options. Match my device, Reduced or Full. Reduced switches off every animation, the search journey too. Full animates even if your device asks for less |
 | Focus mode box | In Options. The tree shows only the selected genre, its path from the top and the genres below it. The rest is hidden. With no selection, the whole tree shows |
-| Calm mode box | In Options. One switch for a quiet page: motion is Reduced, the `+N` counts, the count line in the top bar and the first-use tip are hidden, and hover effects stop. The detail card keeps its numbers |
+| Calm mode box | In Options. One switch for a quiet page: motion is Reduced, the `+N` counts, the count line in the footer and the first-use tip are hidden, and hover effects stop. The detail card keeps its numbers |
 | Reset options button | In Options. Clears the theme, text size, order, font, spacing, motion, focus mode, calm mode and More info choices |
 | Show root genres box | In Options, point cloud only. The top genres show as circle names. Tick the box to show their own dots too |
-| Path row | Shows the drawn path from "All genres" to the selected genre. Click a step to go to it |
+| Path row | Shows the drawn path from "All genres" to the selected genre. Click a step to go to it. The steps use the same type as the site name and show a soft box on hover |
+| Footer | The first line shows the counts and the not-affiliated note. The second line is the site navigation in four groups: Explore, Project, Legal and GitHub. On a phone the footer is one row that scrolls sideways: the links first, then the counts and the note |
 | Key and help | Shows the meaning of each mark and how to move. It opens and closes, and the page keeps your choice |
 | Plus and minus buttons | Zoom in and out |
 | Fit | Fit the whole tree in the window |
@@ -98,7 +99,7 @@ The viewer remembers your choice in the local storage of your browser. The genre
 
 - **Deep link:** add `?g=<key>` to the viewer address. The viewer opens that genre. Example: `?g=acid-house`.
 - **Genre page:** each genre has one static page at `genre/<key>.html`. These pages give search engines one address per genre.
-- **Information pages:** `about.html`, `method.html`, `licence.html`, `privacy.html` and `accessibility.html`. The viewer footer and the menu on every generated page link to them.
+- **Information pages:** `about.html`, `method.html`, `licence.html`, `privacy.html`, `accessibility.html` and `disclaimer.html`. The viewer footer and the menu on every generated page link to them.
 
 ## Privacy
 

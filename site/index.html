@@ -84,7 +84,7 @@ a{color:var(--ink)}
 h1{font-size:18px;font-weight:700;margin:0;letter-spacing:-.01em;line-height:1.15;white-space:nowrap}
 /* The tagline is as wide as the name: 10.6px is the start value, the script sets the exact size. */
 h1 small{display:block;width:max-content;font-size:10.6px;font-weight:400;color:var(--muted);letter-spacing:0}
-.meta{color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.meta{color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis}
 .search{position:relative;flex:1 1 240px;max-width:520px;min-width:0;margin:0 auto}
 input,button,select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 10px;min-height:36px}
 input{width:100%}
@@ -116,9 +116,9 @@ button,select{cursor:pointer}
 .crumbs{flex:none;display:flex;align-items:center;gap:2px;overflow-x:auto;white-space:nowrap;scrollbar-width:none;font-size:13px;color:var(--muted);
   padding:0 max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left));border-bottom:1px solid var(--line)}
 .crumbs::-webkit-scrollbar{display:none}
-.crumbs button{all:unset;cursor:pointer;color:var(--ink);padding:8px 4px;border-radius:4px;text-decoration:underline;text-underline-offset:2px}
+.crumbs button{all:unset;cursor:pointer;color:var(--ink);padding:8px 6px;border-radius:6px;text-decoration:none}
 .crumbs button:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
-.crumbs b{color:var(--text);padding:8px 4px;font-weight:650}
+.crumbs b{color:var(--text);padding:8px 6px;font-weight:650}
 .crumbs i{font-style:normal;padding:0 2px}
 .tipbar{flex:none;display:flex;align-items:center;gap:10px;padding:6px max(16px,env(safe-area-inset-right)) 6px max(16px,env(safe-area-inset-left));
   background:var(--text);color:var(--bg);font-size:13px}
@@ -233,12 +233,25 @@ body[data-mode="tree"] .only-cloud,body[data-mode="cloud"] .only-tree{display:no
 #card .sug{display:inline-flex;align-items:center;min-height:34px;color:var(--muted);font-size:13px}
 #card .x{position:absolute;top:6px;right:6px;width:36px;border:0;background:none;font-size:20px;line-height:1;padding:0}
 .pill{display:inline-block;border:1px solid var(--ink);color:var(--ink);border-radius:99px;padding:0 8px;font-size:12px;font-weight:650}
-.foot{padding:6px max(16px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));
-  background:var(--panel);border-top:1px solid var(--line);color:var(--muted);font-size:13px;display:flex;flex-wrap:wrap;gap:2px 16px}
+/* Brand type: one rule keeps the site name, the footer links and the path steps in step. */
+.nm,.foot nav a,.crumbs button{font-family:inherit;font-weight:700;letter-spacing:-.01em}
+:root[data-space="wide"] .foot nav a,:root[data-space="wide"] .crumbs button{letter-spacing:.04em}
+.foot{padding:4px max(16px,env(safe-area-inset-right)) max(4px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));
+  background:var(--panel);border-top:1px solid var(--line);color:var(--muted);font-size:12px;display:flex;flex-direction:column;gap:2px}
+.foot-top{display:flex;align-items:baseline;gap:4px 24px;min-width:0}
+.foot-top .note{margin-left:auto;flex:none;white-space:nowrap}
+.foot nav{display:flex;flex-wrap:nowrap;align-items:center;min-width:0;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+.foot nav::-webkit-scrollbar{display:none}
+.foot .grp{display:flex;align-items:center;flex:none;padding:0 8px;border-left:1px solid var(--line)}
+.foot .grp:first-child{padding-left:0;border-left:0}
+.foot .gl{font-size:10px;font-weight:400;text-transform:uppercase;letter-spacing:.06em;margin-right:4px}
+.foot nav a{display:inline-flex;align-items:center;min-height:24px;padding:0 6px;border-radius:6px;text-decoration:none;font-size:12px}
+.foot nav a:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+:where(:root:not([data-calm])) .foot nav a:hover{background:var(--bg);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink)}
+:where(:root:not([data-calm])) .crumbs button:hover{background:var(--panel);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink)}
 .msg{position:absolute;inset:0;display:none;align-items:center;justify-content:center;padding:24px;text-align:center;z-index:7;background:var(--bg)}
 .msg.on{display:flex}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-@media (max-width:1180px){.meta{display:none}}
 @media (max-width:900px){h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
 @media (max-width:640px),(pointer:coarse){
   input,button,select{min-height:44px}
@@ -252,7 +265,7 @@ body[data-mode="tree"] .only-cloud,body[data-mode="cloud"] .only-tree{display:no
   #card .more{margin-top:8px}
   #card .acts{margin-top:8px}
   #card .jump{min-height:44px;padding:11px 0}
-  .foot a{display:inline-block;padding:6px 0}
+  .foot nav a{min-height:32px}
   #card .x{width:44px;height:44px;top:2px;right:2px}
   #hits button{min-height:44px;align-items:center}
   .fine{display:none}.coarse{display:inline}
@@ -269,17 +282,23 @@ body[data-mode="tree"] .only-cloud,body[data-mode="cloud"] .only-tree{display:no
   .tools .grp{flex-direction:column}
   .tools button + button{border-left:0;border-top:1px solid var(--line)}
   .legend{top:8px;bottom:auto;left:8px;max-width:calc(100% - 68px);max-height:calc(100% - 16px);overflow:auto}
-  #card{top:auto;bottom:0;left:0;right:0;width:auto;max-width:none;max-height:55%;border-radius:14px 14px 0 0;border-width:1px 0 0}
+  #card{top:auto;bottom:0;left:0;right:0;width:auto;max-width:none;max-height:max(62%,min(304px,100% - 96px));border-radius:14px 14px 0 0;border-width:1px 0 0}
   .crumbs{padding:0 10px}
   .crumbs button,.crumbs b{padding:13px 6px}
-  .foot{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;scrollbar-width:none;font-size:12px;padding-left:10px;padding-right:10px}
+  .foot{padding-left:10px;padding-right:10px}
+  /* One footer row: links first, then the counts and the note. It scrolls sideways and leaves the height to the tree. */
+  .foot{flex-direction:row;align-items:center;gap:14px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
   .foot::-webkit-scrollbar{display:none}
+  .foot nav{flex:none;overflow:visible;order:1}
+  .foot-top{flex:none;order:2;gap:14px}
 }
 /* Short window (phone on its side): icon-only tools and a one-line footer leave room for the tree. */
 @media (max-height:480px){
   .tools .t{display:none}
-  .foot{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+  .foot{flex-direction:row;align-items:center;gap:14px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
   .foot::-webkit-scrollbar{display:none}
+  .foot nav{flex:none;overflow:visible;order:1}
+  .foot-top{flex:none;order:2;gap:14px}
 }
 @media (prefers-reduced-motion:reduce){:root:not([data-motion=full]) *{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
@@ -293,7 +312,6 @@ body[data-mode="tree"] .only-cloud,body[data-mode="cloud"] .only-tree{display:no
     <h1><span class="nm">Genre Branch</span> <small class="tag">Music Genre Taxonomy</small></h1>
     <script>(function(){function fit(){var n=document.querySelector('.nm'),s=document.querySelector('.tag');if(!n||!s)return;s.style.fontSize='';var a=n.getBoundingClientRect().width,b=s.getBoundingClientRect().width;if(a>20&&b>20)s.style.fontSize=(parseFloat(getComputedStyle(s).fontSize)*a/b).toFixed(2)+'px';}fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);addEventListener('resize',fit);})();</script>
   </div>
-  <span class="meta" id="meta"></span>
   <div class="search">
     <label class="sr" for="q">Find a genre</label>
     <input id="q" type="search" placeholder="Find a genre, for example Goa Trance" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hits" aria-autocomplete="list">
@@ -414,18 +432,16 @@ body[data-mode="tree"] .only-cloud,body[data-mode="cloud"] .only-tree{display:no
   </div>
 </main>
 <footer class="foot">
-  <a href="genre/">All genres A to Z</a>
-  <a href="https://github.com/genrebranch/music-genre-taxonomy">GitHub repository</a>
-  <a href="data/taxonomy.json">Data file (JSON)</a>
-  <a href="about.html">About</a>
-  <a href="about.html#contribute">Contribute</a>
-  <a href="method.html">Method</a>
-  <a href="licence.html">Licence: CC BY 4.0</a>
-  <a href="privacy.html">Privacy</a>
-  <a href="accessibility.html">Accessibility</a>
-  <a href="disclaimer.html">Disclaimer</a>
-  <a href="https://github.com/genrebranch/music-genre-taxonomy/stargazers">Star on GitHub</a>
-  <span>Not affiliated with Discogs, MetaBrainz, MusicBrainz or the Wikimedia Foundation.</span>
+  <div class="foot-top">
+    <span class="meta" id="meta"></span>
+    <span class="note">Not affiliated with Discogs, MetaBrainz, MusicBrainz or the Wikimedia Foundation.</span>
+  </div>
+  <nav aria-label="Site">
+    <div class="grp"><span class="gl">Explore</span><a href="genre/">All genres A to Z</a><a href="data/taxonomy.json">Data file (JSON)</a></div>
+    <div class="grp"><span class="gl">Project</span><a href="about.html">About</a><a href="method.html">Method</a><a href="about.html#contribute">Contribute</a></div>
+    <div class="grp"><span class="gl">Legal</span><a href="licence.html">Licence: CC BY 4.0</a><a href="privacy.html">Privacy</a><a href="accessibility.html">Accessibility</a><a href="disclaimer.html">Disclaimer</a></div>
+    <div class="grp"><span class="gl">GitHub</span><a href="https://github.com/genrebranch/music-genre-taxonomy">GitHub repository</a><a href="https://github.com/genrebranch/music-genre-taxonomy/stargazers">Star on GitHub</a></div>
+  </nav>
 </footer>
 <script src="vendor/d3.min.js"></script>
 <script>
