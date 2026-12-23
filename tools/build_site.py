@@ -545,13 +545,14 @@ def info_pages(doc: dict, nodes: dict, parents, kids) -> dict:
 <li>The font file loads only after you pick the font. No two tree labels overlap in the Wide spacing.</li>
 <li>With motion set to Reduced, a search moves to the genre in one step. With Full, it animates when your device asks for less.</li>
 <li>Focus mode hides the genres outside the focus set. Calm mode hides the counts and the tip.</li>
+<li>The text size buttons step through four sizes. Each button is off at its end of the range.</li>
 <li>Each choice stays after a reload and applies on the other pages. "Reset options" clears them.</li>
 </ul>
 <h2>Options you can set</h2>
-<p>Open Options in the viewer. Your choices stay in your browser.</p>
+<p>Use the buttons in the top bar of the viewer and the Options panel. On a phone, all of them are in the Options panel. Your choices stay in your browser.</p>
 <ul class="plain">
 <li><strong>Theme:</strong> light and dark themes, two high contrast themes, and one colour-safe theme in blue and orange.</li>
-<li><strong>Text size:</strong> three sizes.</li>
+<li><strong>Text size:</strong> four sizes, with the smaller and larger buttons.</li>
 <li><strong>Font:</strong> Standard, or Atkinson Hyperlegible. The site hosts the font file itself.</li>
 <li><strong>Spacing:</strong> Standard, or Wide. Wide adds row height, line height, and space between letters and words.</li>
 <li><strong>Motion:</strong> Match my device, Reduced or Full.</li>
@@ -563,7 +564,6 @@ def info_pages(doc: dict, nodes: dict, parents, kids) -> dict:
 <h2>What works but has no test</h2>
 <ul class="plain">
 <li>The theme menu has light and dark themes. You can match your device.</li>
-<li>The text size option has three sizes.</li>
 <li>The viewer code reads the reduced-motion setting of your device.</li>
 <li>In the tree, a genre with sub-genres has a larger marker with a plus or minus sign. Main genres have a filled marker. In the point cloud a main genre is also a larger dot. Shape, fill and size carry this meaning, not colour alone.</li>
 </ul>

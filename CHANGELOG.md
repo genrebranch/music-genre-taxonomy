@@ -30,6 +30,8 @@ All notable changes to the data, schema, documents and tools. The format follows
 - **View options in the top bar:** on a screen wider than 640 px, five view options move from the Options panel to icon buttons between the view switch and Options. They are Order, Text size (smaller and larger), Focus mode, Follow the selected genre and Calm mode. On a phone they stay in the panel. The panel and the bar show the same state.
 - **Order menu:** a new choice, "Smallest first", sorts each level by size, smallest first. The default is still Standard.
 - **Text size:** four sizes now: Small, Medium, Large and Extra large. Medium is the old Normal and stays the default. Reset options also sets Follow back to on.
+- **Accessibility page:** the options list names the top bar buttons and the four text sizes. The text size test is in the list of tests.
+- **README and `llms.txt`:** both link to the FAQ page. The README names the forms for a source and an idea.
 - **Footer:** the count line moves from the top bar to the first line of the footer. It shows at every width. The footer links sit in four groups (Explore, Project, Legal, GitHub) inside one navigation block, with a label and a thin divider for each group. On a phone the footer is one row that scrolls sideways: the links first, then the counts and the note.
 - **Link style:** the footer links and the steps of the path row use the type of the site name. They have no underline. Hover and keyboard focus show a soft box.
 - **Detail card:** the card is shorter. It shows the name, the key and the "Main genre" mark. The rows are in a "More info" drop-down that is closed at the start. The viewer remembers the choice. Reset options clears it.

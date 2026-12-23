@@ -29,4 +29,5 @@ Use the JSON file for code. Each node has a stable `key`. Each link goes from `c
 
 - [Full text of all documents](https://raw.githubusercontent.com/genrebranch/music-genre-taxonomy/main/llms-full.txt): README, docs, disclaimer, contributing and changelog in one file
 - [Live viewer](https://genrebranch.com/): browse the tree
+- [FAQ](https://genrebranch.com/faq.html): common questions about the data, the licence and the site
 - [Agent rules](https://github.com/genrebranch/music-genre-taxonomy/blob/main/CLAUDE.md): rules for agents that change this repo

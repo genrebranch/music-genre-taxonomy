@@ -21,7 +21,8 @@ Open the [live viewer](https://genrebranch.com/) to explore the genre tree in yo
 | Validate the file | [JSON Schema](schema/taxonomy.schema.json) |
 | Check sources and licences | [Sources](docs/sources.md) |
 | Give an LLM the whole project | [`llms.txt`](llms.txt) or [`llms-full.txt`](llms-full.txt) |
-| Report a wrong link | [Open an issue](https://github.com/genrebranch/music-genre-taxonomy/issues/new/choose) |
+| Report a wrong link, a source or an idea | [Open an issue](https://github.com/genrebranch/music-genre-taxonomy/issues/new/choose) with a form |
+| Read the common questions | [FAQ](https://genrebranch.com/faq.html) on the site |
 
 ## Use the data
 
