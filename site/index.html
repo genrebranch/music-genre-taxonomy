@@ -206,19 +206,31 @@ body[data-mode="tree"] .only-cloud,body[data-mode="cloud"] .only-tree{display:no
 .fine{display:inline}.coarse{display:none}
 #card{position:absolute;top:12px;right:max(16px,env(safe-area-inset-right));width:310px;max-width:calc(100% - 32px);max-height:calc(100% - 74px);overflow:auto;z-index:4;
   background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;overscroll-behavior:contain}
-#card h2{font-size:18px;margin:0 36px 2px 0;overflow-wrap:anywhere}
+#card h2{font-size:18px;line-height:1.25;margin:0 36px 2px 0;overflow-wrap:anywhere}
 #card code{font-size:12px;color:var(--muted)}
-#card dl{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;margin:10px 0 0;font-size:14px}
+#card .head{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px}
+#card .head h2{flex:1 0 100%}
+#card .head code{overflow-wrap:anywhere}
+#card .more{margin:10px -14px 0}
+#card .more summary{display:flex;align-items:center;justify-content:space-between;min-height:36px;padding:0 14px;cursor:pointer;list-style:none;font-size:13px;font-weight:600;color:var(--text);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+#card .more summary::-webkit-details-marker{display:none}
+#card .more summary::after{content:"";width:7px;height:7px;border:solid var(--muted);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-2px,-2px);flex:none}
+#card .more[open] summary::after{transform:rotate(-135deg) translate(-2px,-2px)}
+:where(:root:not([data-calm])) #card .more summary:hover{background:var(--bg);color:var(--ink)}
+#card .more summary:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+#card .more .body{padding:0 14px 2px}
+#card dl{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;margin:10px 0 8px;font-size:14px}
 #card dt{color:var(--muted)}
 #card dd{margin:0;min-width:0;overflow-wrap:anywhere}
 #card .jump{display:block;border:0;background:none;padding:2px 0;min-height:0;color:var(--ink);text-decoration:underline;text-align:left}
 #card .jump small{color:var(--muted);text-decoration:none}
-#card .links{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
-#card .links a{color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 10px;text-decoration:none;font-size:13px}
+#card .links{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
+#card .links a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:32px;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:4px 8px;text-decoration:none;font-size:13px}
 :where(:root:not([data-calm])) #card .links a:hover{border-color:var(--ink);color:var(--ink)}
-#card .note{color:var(--muted);font-size:12px;margin:8px 0 0}
-#card .page,#card .sug{display:inline-block;margin-top:10px}
-#card .sug{margin-left:14px}
+#card .note{color:var(--muted);font-size:12px;margin:6px 0 0}
+#card .acts{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:10px}
+#card .page{display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:4px 12px;border:1px solid var(--ink);border-radius:8px;background:var(--ink);color:var(--panel);text-decoration:none;font-size:13px;font-weight:600}
+#card .sug{display:inline-flex;align-items:center;min-height:34px;color:var(--muted);font-size:13px}
 #card .x{position:absolute;top:6px;right:6px;width:36px;border:0;background:none;font-size:20px;line-height:1;padding:0}
 .pill{display:inline-block;border:1px solid var(--ink);color:var(--ink);border-radius:99px;padding:0 8px;font-size:12px;font-weight:650}
 .foot{padding:6px max(16px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));
@@ -234,7 +246,11 @@ body[data-mode="tree"] .only-cloud,body[data-mode="cloud"] .only-tree{display:no
   input,select{font-size:max(16px,1em)} /* iOS Safari zooms the page on focus below 16px */
   .tools button{min-width:44px}
   .tipbar button{min-height:36px}
-  #card .links a{display:inline-flex;align-items:center;min-height:44px}
+  #card .links a,#card .page,#card .sug,#card .more summary{min-height:44px}
+  #card .links{grid-template-columns:repeat(3,1fr);gap:4px;margin-top:8px}
+  #card .links a{padding:2px 4px;font-size:12px;line-height:1.2}
+  #card .more{margin-top:8px}
+  #card .acts{margin-top:8px}
   #card .jump{min-height:44px;padding:11px 0}
   .foot a{display:inline-block;padding:6px 0}
   #card .x{width:44px;height:44px;top:2px;right:2px}
@@ -553,7 +569,7 @@ function start(D){
   onLook = function(){ setSize(FS); draw(); if (sel && mode === 'tree') centre(sel, false); };
   if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', onLook);
   $('resetOpts').addEventListener('click', function(){
-    ['hue', 'fs', 'sort', 'font', 'space', 'motion', 'focus', 'calm'].forEach(function(k){ try { localStorage.removeItem(k); } catch (e) {} });
+    ['hue', 'fs', 'sort', 'font', 'space', 'motion', 'focus', 'calm', 'more'].forEach(function(k){ try { localStorage.removeItem(k); } catch (e) {} });
     setHue(''); setSize(null); setOrder('def'); fmode = false; $('focusMode').checked = false; applyLook();
   });
   $('fs').addEventListener('change', function(){ setSize($('fs').value); store('fs', String(FS)); draw(); if (sel && mode === 'tree') centre(sel, false); });
@@ -901,12 +917,12 @@ function start(D){
     var n = d.data.ref;
     card.hidden = false; card.textContent = '';
     var x = el('button', '×', 'x'); x.type = 'button'; x.setAttribute('aria-label', 'Close details'); x.addEventListener('click', closeCard); card.append(x);
-    card.append(el('h2', d.data.name));
+    var hd = el('div', null, 'head'); hd.append(el('h2', d.data.name)); card.append(hd);
     if (!n) { card.append(el('p', d.size.toLocaleString('en-US') + ' genres below.')); setUrl(null); return; }
-    card.append(el('code', n.key));
+    hd.append(el('code', n.key)); if (n.tag) hd.append(el('span', 'Main genre', 'pill'));
     var dl = el('dl');
     function row(k, v){ dl.append(el('dt', k)); var dd = el('dd'); if (typeof v === 'string') dd.textContent = v; else dd.append.apply(dd, v); dl.append(dd); }
-    row('Level', n.tag ? [el('span', 'Main genre', 'pill')] : 'Not a main genre');
+    if (!n.tag) row('Level', 'Not a main genre');
     row('Name from', SRC[n.source] || n.source);
     if (n.seen.length) row('Seen in', n.seen.map(function(c){ return SRC[c] || c; }).join(', '));
     if (n.parents.length) row(n.parents.length > 1 ? 'Parents' : 'Parent', n.parents.map(function(p){
@@ -926,7 +942,10 @@ function start(D){
       return b;
     }).concat(far.length > 12 ? [el('span', 'and ' + (far.length - 12) + ' more', 'note')] : []));
     if (n.aka.length) row('Also known as', n.aka.slice(0, 8).join(', ') + (n.aka.length > 8 ? ', and ' + (n.aka.length - 8) + ' more' : ''));
-    card.append(dl);
+    var more = el('details', null, 'more'), sm = el('summary', 'More info'), bd = el('div', null, 'body');
+    more.open = store('more') === '1';
+    more.addEventListener('toggle', function(){ store('more', more.open ? '1' : '0'); });
+    bd.append(dl); more.append(sm, bd); card.append(more);
     var L = [], e = n.ext;
     if (e.wikidata_id) {
       L.push(['Wikipedia', 'https://www.wikidata.org/wiki/Special:GoToLinkedPage/enwiki/' + e.wikidata_id]);
@@ -938,9 +957,9 @@ function start(D){
     var box = el('div', null, 'links');
     L.forEach(function(p){ var a = el('a', p[0] + ' ↗'); a.href = p[1]; a.target = '_blank'; a.rel = 'noopener noreferrer'; box.append(a); });
     card.append(box, el('p', 'Each link opens in a new tab.', 'note'));
-    var pg = el('a', 'Open the page for this genre', 'page'); pg.href = 'genre/' + encodeURIComponent(n.key) + '.html'; card.append(pg);
+    var acts = el('div', null, 'acts'), pg = el('a', 'Open the page for this genre', 'page'); pg.href = 'genre/' + encodeURIComponent(n.key) + '.html'; acts.append(pg);
     var sg = el('a', 'Suggest a change', 'sug'); sg.href = 'https://github.com/genrebranch/music-genre-taxonomy/issues/new?template=suggest-link.yml&change=' + encodeURIComponent('Add a parent') + '&child=' + encodeURIComponent(n.key) + '&title=' + encodeURIComponent('Suggest: ' + n.name);
-    sg.target = '_blank'; sg.rel = 'noopener noreferrer'; sg.title = 'Opens in a new tab'; card.append(sg);
+    sg.target = '_blank'; sg.rel = 'noopener noreferrer'; sg.title = 'Opens in a new tab'; acts.append(sg); card.append(acts);
     setUrl(n.key);
   }
 

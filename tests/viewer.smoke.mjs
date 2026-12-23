@@ -205,6 +205,23 @@ async function run(name, type) {
       });
       ok(r.n >= 3 && r.want > 1 && r.open === r.want, `a search result opens ${r.n} levels below the found genre (${r.open} of ${r.want} open)`);
     }
+    { // More info: closed at the start, links and actions stay visible, rows toggle, state persists
+      const vis = (sel) => page.locator(sel).first().isVisible();
+      ok(await page.evaluate(() => !document.querySelector('#card details.more').open && localStorage.getItem('more') === null), 'More info drop-down is closed at the start');
+      ok(await vis('#card .links a') && await vis('#card a.page') && await vis('#card a.sug') && await vis('#card .note'), 'links and both actions are visible while More info is closed');
+      ok(!(await vis('#card dl')) && !(await vis('#card .jump')), 'card rows are hidden while More info is closed');
+      await page.click('#card summary');
+      ok(await vis('#card dl') && await vis('#card .jump') && await page.evaluate(() => localStorage.getItem('more') === '1'), 'card rows show when More info is open, and the state is stored');
+      await page.fill('#q', 'house');
+      const hh = page.locator('#hits button').filter({ hasText: /^House/ }).first();
+      await hh.waitFor(); await hh.click();
+      await page.waitForFunction(() => !window.travelling, null, { timeout: 60000 });
+      ok(await page.evaluate(() => document.querySelector('#card details.more').open), 'More info stays open when another genre is selected');
+      await page.reload(); await ready(page);
+      await page.fill('#q', 'techno'); await page.locator('#hits button').filter({ hasText: /^Techno/ }).first().click();
+      await page.waitForFunction(() => !window.travelling, null, { timeout: 60000 });
+      ok(await page.evaluate(() => document.querySelector('#card details.more').open), 'More info stays open after a reload');
+    }
     const par = await page.locator('#card dl').innerText();
     ok(/Parents/.test(par) && /Electronic/.test(par), 'card lists its parents (Electronic)');
     ok(page.url().endsWith('?g=techno'), 'URL updated to ?g=techno');
@@ -483,8 +500,9 @@ async function run(name, type) {
           ok(JSON.stringify(a) === JSON.stringify(['hcd', 'atkinson', 'wide', 'reduced', null]) && (await pg.evaluate(() => getComputedStyle(document.body).backgroundColor)) === HUES.hcd && /Atkinson/.test(await pg.evaluate(() => getComputedStyle(document.body).fontFamily)), `${u}: theme, font, spacing and motion apply from the stored choice`);
         }
         await pg.goto(BASE + '/'); await ready(pg);
+        await pg.evaluate(() => localStorage.setItem('more', '1'));
         await pg.click('#opts'); await pg.click('#resetOpts'); await pg.waitForTimeout(300);
-        const keys = await pg.evaluate(() => ['hue', 'fs', 'sort', 'font', 'space', 'motion', 'focus', 'calm'].map((k) => localStorage.getItem(k)));
+        const keys = await pg.evaluate(() => ['hue', 'fs', 'sort', 'font', 'space', 'motion', 'focus', 'calm', 'more'].map((k) => localStorage.getItem(k)));
         const a2 = await attrs(pg);
         ok(keys.every((k) => k === null) && a2.every((x) => x === null) && (await pg.inputValue('#fs')) === '13' && (await pg.inputValue('#font')) === 'std', 'Reset options clears every stored look choice and the page returns to the default');
         await c.close();
@@ -539,7 +557,7 @@ async function run(name, type) {
         ok(await pg.evaluate(() => document.getElementById('calm').checked && document.documentElement.hasAttribute('data-calm')), 'calm mode survives a reload');
         await pg.goto(BASE + '/privacy.html');
         ok((await attrs(pg))[4] === '1' && (await attrs(pg))[3] === 'reduced', 'calm mode reaches the generated pages');
-        const mp = await newPage(c, errs); await mp.goto(BASE + '/?g=techno'); await ready(mp); await mp.waitForTimeout(600);
+        const mp = await newPage(c, errs); await mp.goto(BASE + '/?g=techno'); await ready(mp); await mp.waitForTimeout(600); await mp.click('#card summary');
         ok(/\d/.test(await mp.locator('#card').innerText()), 'calm mode: the detail card keeps its numbers');
         await c.close();
       }
@@ -577,6 +595,15 @@ async function run(name, type) {
     const cb = await m.locator('#card').boundingBox();
     ok(cb.x >= 0 && cb.x + cb.width <= 390.5 && cb.y + cb.height <= 844.5 && cb.y > 150, `mobile: card is a bottom sheet (${Math.round(cb.width)}x${Math.round(cb.height)})`);
     ok((await cardName(m)) === 'Techno', 'mobile: card shows Techno after a tap');
+    { // closed sheet is shorter than the open sheet; the summary is a 44 px target
+      const sb = await m.locator('#card summary').boundingBox(), h0 = (await m.locator('#card').boundingBox()).height;
+      const fits = await m.evaluate(() => { const k = document.getElementById('card'); return k.scrollHeight <= k.clientHeight + 1; });   // closed: no scrolling needed
+      await m.tap('#card summary');
+      const h1 = (await m.locator('#card').boundingBox()).height;
+      ok(sb.height >= 43.5 && h0 < h1 && fits, `mobile: More info summary is ${Math.round(sb.height)} px high; closed sheet ${Math.round(h0)} px, open sheet ${Math.round(h1)} px`);
+      const ab = await m.locator('#card a.page, #card a.sug').evaluateAll((as) => as.map((a) => a.getBoundingClientRect().height));
+      ok(ab.length === 2 && ab.every((h) => h >= 43.5), 'mobile: the two card actions are at least 44 px high');
+    }
     const lb = await m.locator('#card .links a').evaluateAll((as) => as.map((a) => a.getBoundingClientRect().height));
     ok(lb.every((h) => h >= 43.5), 'mobile: card links are at least 44 px high');
     const xb = await m.locator('#card .x').boundingBox();

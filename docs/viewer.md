@@ -23,7 +23,7 @@ The viewer is a web page that draws the genre tree. Open it at [genrebranch.com]
 | Motion menu | In Options. Match my device, Reduced or Full. Reduced switches off every animation, the search journey too. Full animates even if your device asks for less |
 | Focus mode box | In Options. The tree shows only the selected genre, its path from the top and the genres below it. The rest is hidden. With no selection, the whole tree shows |
 | Calm mode box | In Options. One switch for a quiet page: motion is Reduced, the `+N` counts, the count line in the top bar and the first-use tip are hidden, and hover effects stop. The detail card keeps its numbers |
-| Reset options button | In Options. Clears the theme, text size, order, font, spacing, motion, focus mode and calm mode choices |
+| Reset options button | In Options. Clears the theme, text size, order, font, spacing, motion, focus mode, calm mode and More info choices |
 | Show root genres box | In Options, point cloud only. The top genres show as circle names. Tick the box to show their own dots too |
 | Path row | Shows the drawn path from "All genres" to the selected genre. Click a step to go to it |
 | Key and help | Shows the meaning of each mark and how to move. It opens and closes, and the page keeps your choice |
@@ -59,7 +59,11 @@ The tree is one tab stop. Press Tab to reach it, then use these keys.
 
 ## Detail card
 
-The card shows the name, the parents and the ids. The tree draws each genre once, under its most confident parent. If the genre is also a parent of genres that the tree draws elsewhere, the card lists them in the row "Also parent of". Its links open in a new tab:
+The card always shows the name, the key and the "Main genre" mark. Below them it shows the links, the two actions and a "More info" drop-down.
+
+The drop-down is closed at the start. Select "More info" to open it. It holds the level, the source of the name, the parents, the genres below and the other names. The viewer remembers the choice. Reset options clears it.
+
+The tree draws each genre once, under its most confident parent. If the genre is also a parent of genres that the tree draws elsewhere, the card lists them in the row "Also parent of". Its links open in a new tab:
 
 - Wikipedia
 - Wikidata

@@ -25,6 +25,8 @@ All notable changes to the data, schema, documents and tools. The format follows
 
 ### Changed
 
+- **Detail card:** the card is shorter. It shows the name, the key and the "Main genre" mark. The rows are in a "More info" drop-down that is closed at the start. The viewer remembers the choice. Reset options clears it.
+- **Card layout:** the links form a grid of equal buttons. "Open the page for this genre" is the main button. "Suggest a change" is a quieter link beside it. On a phone the drop-down and all buttons are 44 px high.
 - **Point cloud names:** the name of each top genre runs along the top of its circle and fits on it. A name shows only when it is large enough to read. The circle lines are as thin as the tree lines. The Fit view centres on the circles.
 - **Escape at the top level:** when Escape closes the last open level, the view zooms to show all genres.
 - **Label:** the viewer and the pages say "Main genre" where they said "Tag level". A main genre is a good value for a file's genre tag. The data field `tag_level` keeps its name.
