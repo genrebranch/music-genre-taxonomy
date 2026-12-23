@@ -1,0 +1,68 @@
+name: Research note
+description: Share research on one or more genres - checked data, new sources, a correction or an addition. A maintainer reads it. No automatic change.
+title: "Research: "
+labels: ["research"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form when you have used the data and you found something that helps other users.
+        A maintainer reads each note. Nothing changes in the data automatically.
+        For one parent link, the "Suggest a link" form is faster.
+  - type: textarea
+    id: keys
+    attributes:
+      label: Genre keys
+      description: One key per line, for example acid-house. Write "new" for a genre that is not in the data.
+    validations:
+      required: true
+  - type: textarea
+    id: found
+    attributes:
+      label: What you found
+      description: Say what is wrong, missing or confirmed, and what the data must say.
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Public sources
+      description: One https address per line. Each source must be public. Do not use a closed source.
+    validations:
+      required: true
+  - type: textarea
+    id: provenance
+    attributes:
+      label: How you found it
+      description: Say how you got from the sources to your result, for example which pages you read and what you compared.
+    validations:
+      required: true
+  - type: dropdown
+    id: confidence
+    attributes:
+      label: Confidence
+      description: How sure are you that your result is correct?
+      options:
+        - High
+        - Medium
+        - Low
+    validations:
+      required: true
+  - type: dropdown
+    id: tool
+    attributes:
+      label: Software tools
+      description: Did a software tool or an LLM write a part of this note? Say so. The answer does not block the note.
+      options:
+        - No tool wrote a part of this note
+        - A tool wrote a part, and a person checked each source
+        - A tool wrote a part, and the sources are not checked
+    validations:
+      required: true
+  - type: checkboxes
+    id: licence
+    attributes:
+      label: Licence
+      options:
+        - label: I agree that this note is published under CC BY 4.0.
+          required: true

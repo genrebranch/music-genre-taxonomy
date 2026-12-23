@@ -149,6 +149,10 @@ Use [`CITATION.cff`](CITATION.cff). GitHub shows a "Cite this repository" button
 
 Found a wrong link? Use the "Suggest a change" link on a genre page or in the viewer. For a missing genre, open an issue with the form. Read [CONTRIBUTING.md](CONTRIBUTING.md) first.
 
+Did you use the data and find an error or a better source? Send a [research note](https://github.com/genrebranch/music-genre-taxonomy/issues/new?template=research-note.yml). This is [a request, not a condition](CONTRIBUTING.md#a-request-not-a-condition) of the licence.
+
+If the project helps you, a star on GitHub helps other people to find it.
+
 ## Licence
 
 - **Data, schema and documents:** [CC BY 4.0](LICENSE-docs). Credit "music-genre-taxonomy contributors" and link to this repo.

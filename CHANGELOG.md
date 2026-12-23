@@ -14,6 +14,11 @@ All notable changes to the data, schema, documents and tools. The format follows
 - **Information pages:** the site has About, Method, Licence, Privacy and Accessibility pages. The build writes them from the data, so each count is current. They are in `sitemap.xml`.
 - **Six themes:** Press, Acid, Cobalt, Grove, Orchid and Mono join the Theme menu of the viewer.
 - **Tests:** the browser test checks the new pages, the shared menu, the ten themes and the stored theme on a genre page and an information page.
+- **Feedback request:** `CONTRIBUTING.md` has the section "A request, not a condition". It asks people and tools that use the data to report errors and sources. The README, the About page and `llms.txt` point to it. The licence does not change.
+- **Research note form:** a new issue form for research on one or more genres. It asks for sources, provenance, confidence and tool use. No automatic check runs on it.
+- **Suggest form:** two optional fields, "How you found it" and "Confidence". The automatic check does not read them.
+- **Star link:** the viewer footer, the page footer, the About page and the README have a plain link to the GitHub star page. The site loads nothing from GitHub.
+- **Publishing:** `docs/publishing.md` gives the maintainer steps for a copy on Hugging Face and on Zenodo, with a dataset card in `docs/huggingface/` and `.zenodo.json`. No copy is live yet.
 
 ### Changed
 

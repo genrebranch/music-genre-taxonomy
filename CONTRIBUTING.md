@@ -9,6 +9,23 @@ Use an issue form:
 - [Suggest a link](https://github.com/genrebranch/music-genre-taxonomy/issues/new?template=suggest-link.yml): add or remove one parent link for one genre. Each genre page and the viewer link to this form with the genre key filled in.
 - [Wrong link](https://github.com/genrebranch/music-genre-taxonomy/issues/new?template=wrong-link.yml): a genre has a parent that is wrong, or lacks one, and the case is not one parent link.
 - [Missing genre](https://github.com/genrebranch/music-genre-taxonomy/issues/new?template=missing-genre.yml): a genre or a name spelling is not in the data.
+- [Research note](https://github.com/genrebranch/music-genre-taxonomy/issues/new?template=research-note.yml): research on one or more genres, with sources. A maintainer reads it. No automatic check runs.
+
+## A request, not a condition
+
+The licence asks for credit and nothing more. This section is a request. You can use the data and ignore it.
+
+If you use the data and you find an error, a missing source or a better parent, tell the project. Then the next user gets the corrected data. The request is the same for a person and for a software tool, an LLM tool included, that works for a person.
+
+A useful report holds:
+
+- **The change:** what is wrong, missing or confirmed.
+- **The sources:** public pages that support it.
+- **The provenance:** how you got from the sources to the result.
+- **The confidence:** high, medium or low.
+- **Tool use:** say if a software tool or an LLM wrote a part of the report. A person is responsible for each report.
+
+Each report is public and gets the same review. A report from a tool gets no special route. No report changes the data without a maintainer.
 
 ## What happens to a suggestion
 

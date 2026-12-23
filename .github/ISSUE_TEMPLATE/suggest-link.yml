@@ -38,6 +38,20 @@ body:
       description: A public page that states the link, for example a Wikipedia, Wikidata or MusicBrainz page. Use https. Do not use a closed source.
     validations:
       required: true
+  - type: input
+    id: provenance
+    attributes:
+      label: How you found it
+      description: Optional. For example, you read the page, you compared two sources, or a software tool found it and you checked it.
+  - type: dropdown
+    id: confidence
+    attributes:
+      label: Confidence
+      description: Optional. How sure are you that the link is correct?
+      options:
+        - High
+        - Medium
+        - Low
   - type: textarea
     id: note
     attributes:

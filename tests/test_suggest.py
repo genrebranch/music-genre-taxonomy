@@ -209,3 +209,33 @@ def test_real_data_smoke(tmp_path):
     C.ROOT = tmp_path
     assert C.check_contrib(doc) is not None
     assert C.errors == []
+
+
+FORMS = Path(__file__).resolve().parent.parent / ".github" / "ISSUE_TEMPLATE"
+
+
+def test_extra_form_fields_do_not_change_a_suggestion():
+    extra = body() + "\n".join(["### How you found it", "", "I read the page.", "", "### Confidence", "", "High", ""])
+    assert S.parse_issue(extra) == S.parse_issue(body())
+    assert S.validate(S.parse_issue(extra), DOC, S.empty_contrib()) == []
+
+
+def test_only_the_suggest_form_starts_the_automatic_check():
+    import yaml
+    forms = {p.name: yaml.safe_load(p.read_text(encoding="utf-8")) for p in FORMS.glob("*.yml") if p.name != "config.yml"}
+    assert [n for n, f in forms.items() if "suggestion" in f["labels"]] == ["suggest-link.yml"]
+    for n, f in forms.items():
+        ids = [b["id"] for b in f["body"] if "id" in b]
+        assert len(ids) == len(set(ids)), n
+    labels = [b["attributes"]["label"] for b in forms["suggest-link.yml"]["body"] if "id" in b]
+    for lab in ("Change", "Genre key", "Parent key", "Public source URL", "Note", "Licence"):   # the parser reads these labels
+        assert lab in labels
+
+
+def test_research_note_asks_for_sources_provenance_confidence_and_tool_use():
+    import yaml
+    f = yaml.safe_load((FORMS / "research-note.yml").read_text(encoding="utf-8"))
+    need = {b["id"]: b for b in f["body"] if "id" in b}
+    for k in ("keys", "found", "sources", "provenance", "confidence", "tool"):
+        assert need[k]["validations"]["required"] is True, k
+    assert need["licence"]["attributes"]["options"][0]["required"] is True

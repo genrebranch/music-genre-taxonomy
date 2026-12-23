@@ -19,8 +19,9 @@ Use the JSON file for code. Each node has a stable `key`. Each link goes from `c
 - [Data guide](https://github.com/genrebranch/music-genre-taxonomy/blob/main/docs/data-guide.md): every field, the normal form, walk recipes, DAG caveats, SKOS map, version and pin rule
 - [Sources](https://github.com/genrebranch/music-genre-taxonomy/blob/main/docs/sources.md): each source, its licence, how the tree is built, what is hand-made, known limits
 - [Viewer guide](https://github.com/genrebranch/music-genre-taxonomy/blob/main/docs/viewer.md): controls, themes, deep links, privacy
+- [Publishing](https://github.com/genrebranch/music-genre-taxonomy/blob/main/docs/publishing.md): maintainer steps for a copy on Hugging Face and on Zenodo; no copy is live yet
 - [Disclaimer](https://github.com/genrebranch/music-genre-taxonomy/blob/main/DISCLAIMER.md): no tie to any service, data as is
-- [Contributing](https://github.com/genrebranch/music-genre-taxonomy/blob/main/CONTRIBUTING.md): report a wrong link, privacy and writing rules, checks
+- [Contributing](https://github.com/genrebranch/music-genre-taxonomy/blob/main/CONTRIBUTING.md): report a wrong link, send a research note, privacy and writing rules, checks. It holds a request, not a licence condition, to people and tools that use the data: report errors and sources
 - [Changelog](https://github.com/genrebranch/music-genre-taxonomy/blob/main/CHANGELOG.md): releases
 - [Citation](https://github.com/genrebranch/music-genre-taxonomy/blob/main/CITATION.cff): how to cite
 

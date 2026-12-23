@@ -211,7 +211,7 @@ def foot(rel: str) -> str:
     return (
         "<footer>\n"
         f"<p>{NOT_AFFILIATED}</p>\n"
-        f"<p><a href=\"{REPO}\">GitHub repository</a> · <a href=\"{rel}data/taxonomy.json\">Data file (JSON)</a> · "
+        f"<p><a href=\"{REPO}\">GitHub repository</a> · <a href=\"{REPO}/stargazers\">Star on GitHub</a> · <a href=\"{rel}data/taxonomy.json\">Data file (JSON)</a> · "
         f"<a href=\"{rel}licence.html\">Licence</a></p>\n</footer>\n"
     )
 
@@ -246,6 +246,7 @@ def info_pages(doc: dict, nodes: dict, parents, kids) -> dict:
 <li>Open a genre page from the {a("genre/", "A to Z list")}.</li>
 <li>Download the data files. The list is below.</li>
 <li>{a(sug, "Suggest a link")}. You need a GitHub account.</li>
+<li>{a(REPO + "/issues/new?template=research-note.yml", "Send a research note")} with your sources.</li>
 </ul>
 <h2>Data files</h2>
 <ul class="plain">
@@ -255,6 +256,9 @@ def info_pages(doc: dict, nodes: dict, parents, kids) -> dict:
 </ul>
 <h2>Open source</h2>
 <p>The data, the code and the history are in the {a(REPO, "GitHub repository")}. Read the {a("method.html", "method")} to see where the links come from.</p>
+<p>If the project helps you, {a(REPO, "a star on GitHub")} helps other people to find it.</p>
+<h2>A request, not a condition</h2>
+<p>The licence asks for credit and nothing more. If you use the data and you find an error, a missing source or a better parent, tell the project. Then the next user gets the corrected data. The request is the same for a person and for a software tool that works for a person. You can ignore it. {a(REPO + "/blob/main/CONTRIBUTING.md#a-request-not-a-condition", "Read what a useful report holds")}.</p>
 """)
     P["method"] = ("Method: sources, links and confidence", "Where the genres and parent links of Genre Branch come from, what sourced, derived and confidence mean, and the known limits.", "Method", f"""\
 <h2>Where the data comes from</h2>

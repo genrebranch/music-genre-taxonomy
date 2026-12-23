@@ -1,0 +1,36 @@
+{
+  "title": "Music Genre Taxonomy (Genre Branch)",
+  "upload_type": "dataset",
+  "description": "<p>An open music genre taxonomy: genres and subgenres in a hierarchy (a directed acyclic graph) as JSON and CSV. It joins MusicBrainz, Discogs and Wikidata. Every parent link names its source, licence and evidence. Genres carry MusicBrainz and Wikidata ids and Discogs names, plus name aliases for tag matching.</p><p>Data, schema and documents: CC BY 4.0. Code: MIT. Not affiliated with Discogs, MetaBrainz, MusicBrainz or the Wikimedia Foundation. The data is supplied as is, and genre classification is opinion.</p>",
+  "creators": [
+    {
+      "name": "music-genre-taxonomy contributors"
+    }
+  ],
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "keywords": [
+    "music genres",
+    "genre taxonomy",
+    "genre hierarchy",
+    "subgenres",
+    "genre ontology",
+    "dataset",
+    "MusicBrainz",
+    "Discogs",
+    "Wikidata",
+    "open data"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/genrebranch/music-genre-taxonomy",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://genrebranch.com/",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    }
+  ]
+}
