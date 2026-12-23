@@ -426,6 +426,18 @@ async function run(name, type) {
       ok(/template=suggest-link\.yml/.test(sh) && /child=techno(&|$)/.test(sh) && /change=Add\+a\+parent/.test(sh), 'genre page has the prefilled suggest link');
       const sa = await page.goto(BASE + '/genre/acid-house.html');
       ok(sa.status() === 200 && /child=acid-house(&|$)/.test(await page.locator('main a', { hasText: 'Suggest a parent' }).getAttribute('href')), 'acid-house page suggest link uses child=acid-house');
+      { // each address in the evidence text of a link is a link on the genre page
+        const strip = (u) => { while (/[.,;:!?]$/.test(u) || (u.endsWith(')') && u.split(')').length > u.split('(').length)) u = u.slice(0, -1); return u; };
+        const withUrl = JSON.parse(readFileSync(new URL('../data/taxonomy.json', import.meta.url), 'utf8')).links.filter((l) => /https?:\/\//.test(l.evidence || ''));
+        const child = (withUrl.find((l) => /[;,.)]$/.test(l.evidence.match(/https?:\/\/\S+/)[0])) || withUrl[0]).child;
+        const want = withUrl.filter((l) => l.child === child).flatMap((l) => l.evidence.match(/https?:\/\/[^\s<>]+/g)).map(strip);
+        await page.goto(BASE + '/genre/' + encodeURIComponent(child) + '.html');
+        const got = await page.locator('ul.ev a').evaluateAll((as) => as.map((x) => ({ h: x.getAttribute('href'), t: x.textContent, rel: x.rel, tg: x.target })));
+        ok(want.length >= 1 && want.every((u) => got.some((g) => g.h === u && g.t === u)) && got.length === want.length && got.every((g) => g.rel === 'noopener noreferrer' && g.tg === '_blank'),
+          `genre page ${child}: ${want.length} evidence address(es) are links, end punctuation outside the link`);
+        ok(!/https?:\/\//.test(await page.locator('ul.ev').evaluateAll((us) => us.map((u) => { const c = u.cloneNode(true); c.querySelectorAll('a').forEach((x) => x.remove()); return c.textContent; }).join(' '))),
+          `genre page ${child}: no address is left as plain text`);
+      }
       await page.goto(BASE + '/genre/techno.html');
     }
     await page.click('text=Open in the tree viewer');

@@ -102,6 +102,16 @@ def fold(s: str) -> str:
     return unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().casefold()
 
 
+def linkify(text: str) -> str:
+    """Escape text and turn each http(s) address in it into a link. End punctuation and an unpaired ')' stay outside the link."""
+    def one(m):
+        u = m.group(0)
+        while u and (u[-1] in ".,;:!?" or (u[-1] == ")" and u.count(")") > u.count("("))):
+            u = u[:-1]
+        return f'<a href="{u}" target="_blank" rel="noopener noreferrer">{u}</a>' + m.group(0)[len(u):]
+    return re.sub(r"https?://[^\s<>]+", one, escape(text))
+
+
 def url_key(key: str) -> str:
     return quote(key, safe="")
 
@@ -784,7 +794,7 @@ def main() -> int:
                 h.append(f"<li><a href=\"{url_key(pkey)}.html\">{escape(nodes[pkey]['name'])}</a>"
                          f" <span class=\"small\">{len(rows)} source{'s' if len(rows) != 1 else ''}</span>\n<ul class=\"ev\">\n")
                 for l in rows:
-                    h.append(f"<li>{escape(SRC_NAMES.get(l['source'], l['source']))}, {escape(l['basis'])}, {escape(l['confidence'])} confidence. {escape(l['evidence'])}</li>\n")
+                    h.append(f"<li>{escape(SRC_NAMES.get(l['source'], l['source']))}, {escape(l['basis'])}, {escape(l['confidence'])} confidence. {linkify(l['evidence'])}</li>\n")
                 h.append("</ul></li>\n")
             h.append("</ul>\n")
         else:
