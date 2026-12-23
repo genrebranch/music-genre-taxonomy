@@ -155,7 +155,8 @@ def top(rel: str, cur: str) -> str:
     """Skip link, brand and main nav. cur: id of the page; 'az-sub' marks a genre page (section, not page)."""
     items = [("tree", "Tree", rel or "./"), ("az", "A to Z", rel + "genre/"), ("about", "About", rel + "about.html"),
              ("method", "Method", rel + "method.html"), ("licence", "Licence", rel + "licence.html"),
-             ("privacy", "Privacy", rel + "privacy.html"), ("accessibility", "Accessibility", rel + "accessibility.html")]
+             ("privacy", "Privacy", rel + "privacy.html"), ("accessibility", "Accessibility", rel + "accessibility.html"),
+             ("disclaimer", "Disclaimer", rel + "disclaimer.html")]
     li = []
     for i, label, href in items:
         a = ' aria-current="page"' if i == cur else ' aria-current="true"' if (i, cur) == ("az", "az-sub") else ""
@@ -212,13 +213,51 @@ def foot(rel: str) -> str:
         "<footer>\n"
         f"<p>{NOT_AFFILIATED}</p>\n"
         f"<p><a href=\"{REPO}\">GitHub repository</a> · <a href=\"{REPO}/stargazers\">Star on GitHub</a> · <a href=\"{rel}data/taxonomy.json\">Data file (JSON)</a> · "
-        f"<a href=\"{rel}licence.html\">Licence</a></p>\n</footer>\n"
+        f"<a href=\"{rel}licence.html\">Licence</a> · <a href=\"{rel}disclaimer.html\">Disclaimer</a></p>\n</footer>\n"
     )
 
 
 def page(title: str, desc: str, canon: str, cur: str, rel: str, h1: str, body: str, css: str, noindex: bool = False, ld=None) -> str:
     return (head(title, desc, canon, css=css, noindex=noindex, extra=ld_script(ld) if ld else "") + "<body>\n" + top(rel, cur)
             + f"<main id=\"main\">\n<h1>{h1}</h1>\n{body}</main>\n{foot(rel)}</body>\n</html>\n")
+
+
+INFO_IDS = ("about", "method", "licence", "privacy", "accessibility", "disclaimer")   # the information pages, in menu order
+
+
+def md_page(path: Path) -> str:
+    """HTML body of a small Markdown document: h2, paragraphs, lists, bold, code and links. The h1 line is dropped.
+    A link to a file of the repository goes to that file on GitHub. Fails on a line it does not know."""
+    def inline(t: str) -> str:
+        t = escape(t, quote=False)
+        t = re.sub(r"`([^`]+)`", r"<code>\1</code>", t)
+        t = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", t)
+        def link(m):
+            href = m.group(2)
+            if not re.match(r"https?://|#", href):
+                href = f"{REPO}/blob/main/" + re.sub(r"^(\./)+", "", href)
+            return f'<a href="{escape(href, quote=True)}">{m.group(1)}</a>'
+        return re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", link, t)
+    out, items = [], []
+    def flush():
+        if items:
+            out.append("<ul class=\"plain\">\n" + "".join(f"<li>{i}</li>\n" for i in items) + "</ul>\n")
+            items.clear()
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if line.startswith("- "):
+            items.append(inline(line[2:]))
+            continue
+        flush()
+        if not line.strip() or line.startswith("# "):
+            continue
+        if line.startswith("## "):
+            out.append(f"<h2>{inline(line[3:])}</h2>\n")
+        elif line[0] in "#|>*" or line.startswith("  "):
+            sys.exit(f"error: {path.name}: md_page does not know this line: {line[:60]}")
+        else:
+            out.append(f"<p>{inline(line)}</p>\n")
+    flush()
+    return "".join(out)
 
 
 # The issue forms, in one place: (template file, link text, what it is for). The About page lists them.
@@ -274,6 +313,8 @@ def info_pages(doc: dict, nodes: dict, parents, kids) -> dict:
 <h2>A request, not a condition</h2>
 <p>The licence asks for credit and nothing more. If you use the data and you find an error, a missing source or a better parent, tell the project. Then the next user gets the corrected data. The request is the same for a person and for a software tool that works for a person. You can ignore it. {a(REPO + "/blob/main/CONTRIBUTING.md#a-request-not-a-condition", "Read what a useful report holds")}.</p>
 """)
+    # One home: the text of this page is DISCLAIMER.md in the repository root.
+    P["disclaimer"] = ("Disclaimer: data as is, no tie to any service", "Genre Branch is a data set and a viewer, not a service. The data comes as is, genre classification is opinion, and the project has no tie to any named service.", "Disclaimer", md_page(ROOT / "DISCLAIMER.md"))
     P["method"] = ("Method: sources, links and confidence", "Where the genres and parent links of Genre Branch come from, what sourced, derived and confidence mean, and the known limits.", "Method", f"""\
 <h2>Where the data comes from</h2>
 <ul class="plain">
@@ -652,7 +693,7 @@ def main() -> int:
     (out / "404.html").write_text(nf, encoding="utf-8")
     # ---- sitemap: lastmod only where the data version has a date and the page comes from the data ----
     from_data = {BASE + "genre/"} | {page_url(n["key"]) for n in ordered}
-    urls = [BASE, BASE + "genre/"] + [BASE + p + ".html" for p in ("about", "method", "licence", "privacy", "accessibility")] + [page_url(n["key"]) for n in ordered]
+    urls = [BASE, BASE + "genre/"] + [BASE + p + ".html" for p in INFO_IDS] + [page_url(n["key"]) for n in ordered]
     lm = lambda u: f"<lastmod>{dmod}</lastmod>" if dmod and u in from_data else ""
     (out / "sitemap.xml").write_text(
         "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n"

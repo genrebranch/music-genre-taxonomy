@@ -14,6 +14,7 @@ All notable changes to the data, schema, documents and tools. The format follows
 - **Information pages:** the site has About, Method, Licence, Privacy and Accessibility pages. The build writes them from the data, so each count is current. They are in `sitemap.xml`.
 - **Six themes:** Press, Acid, Cobalt, Grove, Orchid and Mono join the Theme menu of the viewer.
 - **Tests:** the browser test checks the new pages, the shared menu, the ten themes and the stored theme on a genre page and an information page.
+- **Disclaimer page:** the site has a Disclaimer page in the menu and in both footers. The build writes it from `DISCLAIMER.md`, so the text has one home. `DISCLAIMER.md` has new sections: how the project is made (tool use), not advice, other sites, availability, errors and rights.
 - **Feedback request:** `CONTRIBUTING.md` has the section "A request, not a condition". It asks people and tools that use the data to report errors and sources. The README, the About page and `llms.txt` point to it. The licence does not change.
 - **Research note form:** a new issue form for research on one or more genres. It asks for sources, provenance, confidence and tool use. No automatic check runs on it.
 - **Two more forms:** "Suggest a source" for a public source on a genre or a parent link, and "Idea or feedback" as the suggestion box. No automatic check runs on them.

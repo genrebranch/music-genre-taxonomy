@@ -18,7 +18,7 @@ const HUES = { chalk: 'rgb(244, 242, 236)', frost: 'rgb(232, 240, 247)', slate: 
 // WCAG contrast from two #rrggbb strings.
 const lum = (h) => { const c = h.trim().slice(1).match(/../g).map((x) => parseInt(x, 16) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
 const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
-const INFO = ['about', 'method', 'licence', 'privacy', 'accessibility'];
+const INFO = ['about', 'method', 'licence', 'privacy', 'accessibility', 'disclaimer'];
 const HOSTS = { Wikipedia: 'www.wikidata.org', Wikidata: 'www.wikidata.org', MusicBrainz: 'musicbrainz.org', Discogs: 'www.discogs.com', 'Beatport search': 'www.beatport.com' };
 
 // A page that records console errors, page errors and non-local requests.
@@ -395,7 +395,7 @@ async function run(name, type) {
           cur: document.querySelectorAll('nav[aria-label="Main"] a[aria-current="page"]').length, links: document.querySelectorAll('nav[aria-label="Main"] a').length,
           skip: !!document.querySelector('a.skip[href="#main"]') && !!document.querySelector('main#main'), brand: document.querySelector('.site').innerText.startsWith('Genre Branch'),
           noindex: !!document.querySelector('meta[name="robots"][content="noindex"]') }));
-        ok(r.status() === 200 && info.h1 === 1 && info.links === 7 && info.skip && info.brand, `${i}.html: 200, one h1, 7 nav links, skip link, brand`);
+        ok(r.status() === 200 && info.h1 === 1 && info.links === INFO.length + 2 && info.skip && info.brand, `${i}.html: 200, one h1, ${INFO.length + 2} nav links (Tree, A to Z and one per information page), skip link, brand`);
         ok(i === '404' ? info.cur === 0 && info.noindex : info.cur === 1 && !info.noindex, `${i}.html: aria-current ${i === '404' ? 'absent, noindex' : 'on the current page'}`);
       }
       await page.goto(BASE + '/licence.html');
@@ -657,7 +657,7 @@ async function run(name, type) {
     { // meta data: one page of each type has its own title and description, the live canonical, JSON-LD that parses
       const LIVE = 'https://genrebranch.com';
       const DATA = JSON.parse(readFileSync(new URL('../data/taxonomy.json', import.meta.url), 'utf8'));
-      const types = { viewer: '/', genre: '/genre/techno.html', 'a-z': '/genre/', about: '/about.html', method: '/method.html', licence: '/licence.html', privacy: '/privacy.html', accessibility: '/accessibility.html' };
+      const types = { viewer: '/', genre: '/genre/techno.html', 'a-z': '/genre/', about: '/about.html', method: '/method.html', licence: '/licence.html', privacy: '/privacy.html', accessibility: '/accessibility.html', disclaimer: '/disclaimer.html' };
       const mp = await browser.newPage();
       const seen = { title: new Map(), description: new Map() };
       for (const [type, path] of Object.entries(types)) {
