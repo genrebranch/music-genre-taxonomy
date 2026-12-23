@@ -101,6 +101,24 @@ button,select{cursor:pointer}
 .seg button[aria-pressed="true"]{background:var(--text);color:var(--bg)}
 #opts{display:inline-flex;align-items:center;gap:6px;flex:none}
 #opts[aria-expanded="true"]{border-color:var(--ink)}
+/* Quick view options: five controls move from the Options panel into the bar on wide screens. */
+.quick{display:flex;flex:none;align-items:center;gap:6px}
+.quick button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:34px;padding:6px 8px}
+.quick button[aria-pressed="true"]{background:var(--text);color:var(--bg)}
+.quick button:disabled{opacity:.45;cursor:default}
+.ord{position:relative}
+#qOrder[aria-expanded="true"]{border-color:var(--ink)}
+#ordMenu{position:absolute;top:calc(100% + 6px);left:0;z-index:9;min-width:180px;margin:0;padding:4px;list-style:none;background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+#ordMenu li{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:6px;cursor:pointer;white-space:nowrap}
+#ordMenu li::before{content:"";width:14px;flex:none}
+#ordMenu li[aria-checked="true"]::before{content:"\2713";color:var(--ink);font-weight:700}
+#ordMenu li:focus-visible{outline-offset:-2px}
+:where(:root:not([data-calm])) #ordMenu li:hover{background:var(--bg)}
+@media (min-width:641px){#panel .q5.q5{display:none}}
+@media (max-width:640px){.quick{display:none}}
+@media (max-width:1100px){#qOrderT{display:none}}
+@media (max-width:840px){.seg .t,#opts .t{display:none}}
+@media (pointer:coarse){.quick button{min-height:44px;min-width:44px}#ordMenu li{min-height:44px}}
 #panel{position:absolute;top:calc(100% + 6px);right:max(16px,env(safe-area-inset-right));width:320px;max-width:calc(100vw - 20px);z-index:9;display:grid;gap:10px;
   background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;box-shadow:0 8px 24px rgba(0,0,0,.18);max-height:calc(100dvh - 72px);overflow-y:auto}
 #panel .hint{color:var(--muted);font-size:12px;margin:-6px 0 0}
@@ -322,6 +340,17 @@ body[data-mode="tree"] .only-cloud,body[data-mode="cloud"] .only-tree{display:no
     <button type="button" id="modeTree" aria-pressed="true" title="Tree view"><svg class="ico" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h5M8 9l6-5M8 9l6 5"/><circle cx="3" cy="9" r="1.4"/></svg><span class="t">Tree</span><span class="sr">view</span></button>
     <button type="button" id="modeCloud" aria-pressed="false" title="Point cloud view"><svg class="ico" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7"/><circle cx="6.5" cy="8" r="1"/><circle cx="11" cy="6.5" r="1"/><circle cx="10.5" cy="11.5" r="1"/></svg><span class="t">Cloud</span><span class="sr">view</span></button>
   </div>
+  <div class="quick" role="toolbar" aria-label="View options">
+    <div class="ord">
+      <button type="button" id="qOrder" aria-haspopup="menu" aria-expanded="false" aria-controls="ordMenu" title="Order of the genres"><svg class="ico" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 3v12M4 15l-2-2.4M4 15l2-2.4M9 4h7M9 9h5M9 14h3"/></svg><span class="t" id="qOrderT">Standard</span></button>
+      <ul id="ordMenu" role="menu" aria-label="Order of the genres" hidden></ul>
+    </div>
+    <button type="button" id="qSmaller" title="Smaller text"><svg class="ico" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 15l3.5-9 3.5 9M3.4 11.8h4.2M12 6h4"/></svg></button>
+    <button type="button" id="qLarger" title="Larger text"><svg class="ico" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 16l5-12 5 12M4 11.8h6M14 8v6M11 11h6"/></svg></button>
+    <button type="button" id="qFocus" aria-pressed="false" title="Focus mode: show only the selected genre, its path and its sub-genres"><svg class="ico" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 6V2h4M12 2h4v4M16 12v4h-4M6 16H2v-4"/><circle cx="9" cy="9" r="2"/></svg></button>
+    <button type="button" id="qFollow" aria-pressed="true" title="Follow the selected genre"><svg class="ico" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="4.5"/><path d="M9 1.5v4M9 12.5v4M1.5 9h4M12.5 9h4"/></svg></button>
+    <button type="button" id="qCalm" aria-pressed="false" title="Calm mode: no motion, no counts, no tip"><svg class="ico" viewBox="0 0 18 18" aria-hidden="true"><path d="M15 10.5A6.5 6.5 0 0 1 7.5 3a6.5 6.5 0 1 0 7.5 7.5z"/></svg></button>
+  </div>
   <button type="button" id="opts" aria-expanded="false" aria-controls="panel" title="Options"><svg class="ico" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h8M14 5h2M2 13h2M8 13h8"/><circle cx="12" cy="5" r="2"/><circle cx="6" cy="13" r="2"/></svg><span class="t">Options</span></button>
   <div id="panel" hidden>
     <h2>Options</h2>
@@ -342,18 +371,20 @@ body[data-mode="tree"] .only-cloud,body[data-mode="cloud"] .only-tree{display:no
         <option value="hcd">High contrast: dark</option>
         <option value="safe">Colour-safe: light, blue and orange</option>
       </select></label>
-    <label class="row"><span>Text size</span>
+    <label class="row q5"><span>Text size</span>
       <select id="fs">
-        <option value="13">Normal</option>
+        <option value="12">Small</option>
+        <option value="13">Medium</option>
         <option value="15">Large</option>
-        <option value="17">Largest</option>
+        <option value="17">Extra large</option>
       </select></label>
-    <label class="row"><span>Order</span>
+    <label class="row q5"><span>Order</span>
       <select id="sort" title="Order of the genres in each level of the tree">
         <option value="def">Standard</option>
         <option value="az">A to Z</option>
         <option value="za">Z to A</option>
         <option value="size">Largest first</option>
+        <option value="small">Smallest first</option>
         <option value="tag">Main genres first</option>
       </select></label>
     <label class="row"><span>Font</span>
@@ -373,9 +404,9 @@ body[data-mode="tree"] .only-cloud,body[data-mode="cloud"] .only-tree{display:no
         <option value="full">Full</option>
       </select></label>
     <p class="hint" id="motionHint">Full animates even if your device asks for less.</p>
-    <label class="chk"><input type="checkbox" id="focusMode"> Focus mode: show only the selected genre, its path and its sub-genres</label>
-    <label class="chk"><input type="checkbox" id="calm"> Calm mode: no motion, no counts, no tip</label>
-    <label class="chk"><input type="checkbox" id="follow" checked> Follow the selected genre</label>
+    <label class="chk q5"><input type="checkbox" id="focusMode"> Focus mode: show only the selected genre, its path and its sub-genres</label>
+    <label class="chk q5"><input type="checkbox" id="calm"> Calm mode: no motion, no counts, no tip</label>
+    <label class="chk q5"><input type="checkbox" id="follow" checked> Follow the selected genre</label>
     <label class="row" id="zoomBox"><span>Zoom</span><input type="range" id="zoomLvl" min="0" max="100" value="53" aria-label="Zoom level for the selected genre"></label>
     <label class="chk" id="rootsBox" hidden><input type="checkbox" id="roots"> Show root genres</label>
     <button type="button" id="resetOpts">Reset options</button>
@@ -561,9 +592,9 @@ function start(D){
   var layout = d3.tree();
   /* Text width from a canvas, at the widest style a name can take (selected). Cached per string. */
   var cx2 = document.createElement('canvas').getContext('2d'), tws = new Map();
-  /* Text size option: Normal, Large, Largest. It sets the name size, the row height and the column widths. */
+  /* Text size option: Small, Medium, Large, Extra large. It sets the name size, the row height and the column widths. */
   function setSize(v){
-    FS = [13, 15, 17].indexOf(+v) < 0 ? 13 : +v; $('fs').value = FS;
+    FS = [12, 13, 15, 17].indexOf(+v) < 0 ? 13 : +v; $('fs').value = FS; syncBar();
     document.documentElement.style.setProperty('--fs', FS + 'px');
     var wide = document.documentElement.getAttribute('data-space') === 'wide';   /* Wide spacing: taller rows, spaced text */
     ROW = Math.round((coarse ? 28 : 22) * FS / 13 * (wide ? 1.4 : 1)); layout.nodeSize([ROW, 230]);
@@ -580,13 +611,13 @@ function start(D){
     for (var c = sel; c.parent; c = c.parent) { var p = c.parent; if (p.children && p.children.length > 1 && p.children.indexOf(c) >= 0) { FCUT.push([p, p.children, [c]]); p.children = FCUT[FCUT.length - 1][2]; } }
   }
   function shown(d){ for (var x = d; x.parent; x = x.parent) if (!x.parent.children || x.parent.children.indexOf(x) < 0) return false; return true; }
-  $('focusMode').addEventListener('change', function(){ fmode = $('focusMode').checked; store('focus', fmode ? '1' : '0'); halt(); draw(true); if (sel && mode === 'tree') centre(sel, false); });
+  $('focusMode').addEventListener('change', function(){ fmode = $('focusMode').checked; store('focus', fmode ? '1' : '0'); syncBar(); halt(); draw(true); if (sel && mode === 'tree') centre(sel, false); });
   /* A look change: new row height and text widths, then a redraw. The font file arrives later: measure again then. */
-  onLook = function(){ setSize(FS); draw(); if (sel && mode === 'tree') centre(sel, false); };
+  onLook = function(){ syncBar(); setSize(FS); draw(); if (sel && mode === 'tree') centre(sel, false); };
   if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', onLook);
   $('resetOpts').addEventListener('click', function(){
     ['hue', 'fs', 'sort', 'font', 'space', 'motion', 'focus', 'calm', 'more'].forEach(function(k){ try { localStorage.removeItem(k); } catch (e) {} });
-    setHue(''); setSize(null); setOrder('def'); fmode = false; $('focusMode').checked = false; applyLook();
+    setHue(''); setSize(null); setOrder('def'); fmode = false; $('focusMode').checked = false; setFollow(true); applyLook();
   });
   $('fs').addEventListener('change', function(){ setSize($('fs').value); store('fs', String(FS)); draw(); if (sel && mode === 'tree') centre(sel, false); });
   function tw(s){ var w = tws.get(s); if (w == null) { w = Math.ceil(cx2.measureText(s).width); tws.set(s, w); } return w; }
@@ -628,11 +659,12 @@ function start(D){
     az: byNm,
     za: function(a, b){ return byNm(b, a); },
     size: function(a, b){ return b.size - a.size || byNm(a, b); },
+    small: function(a, b){ return a.size - b.size || byNm(a, b); },
     tag: function(a, b){ return isTag(b) - isTag(a) || byNm(a, b); }
   };
   function setOrder(v){
     if (!ORDERS[v]) v = 'def';
-    $('sort').value = v;
+    $('sort').value = v; syncBar();
     root.each(function(d){ if (d._kids) d._kids.sort(function(a, b){ return (a.data.id === '*lone') - (b.data.id === '*lone') || ORDERS[v](a, b); }); });
   }
   $('sort').addEventListener('change', function(){ setOrder($('sort').value); store('sort', $('sort').value); draw(true); if (sel && mode === 'tree') centre(sel, false); });
@@ -761,7 +793,7 @@ function start(D){
     draw(true); follow(f);
   }
   document.addEventListener('keydown', function(e){
-    if (e.key !== 'Escape' || e.escUsed || mode !== 'tree' || (e.target.closest && e.target.closest('.search, #panel'))) return;
+    if (e.key !== 'Escape' || e.escUsed || mode !== 'tree' || (e.target.closest && e.target.closest('.search, #panel, #ordMenu'))) return;
     if (e.shiftKey) closeOthers(); else closeLevel();
   });
   /* A click on an empty area clears the selection. d3 stops the click that ends a drag. */
@@ -868,7 +900,50 @@ function start(D){
   }
   $('modeTree').addEventListener('click', function(){ if (mode !== 'tree') setMode('tree'); });
   $('modeCloud').addEventListener('click', function(){ if (mode !== 'cloud') setMode('cloud'); });
-  $('follow').addEventListener('change', function(){ $('zoomBox').hidden = !$('follow').checked; if (sel) follow(sel); });
+  function setFollow(on){ $('follow').checked = on; $('zoomBox').hidden = !on; syncBar(); }
+  $('follow').addEventListener('change', function(){ setFollow($('follow').checked); if (sel) follow(sel); });
+  /* ---- quick bar: the five options as buttons. The panel controls hold the state; a bar button sets its control and fires 'change'. ---- */
+  var ORD = [['tag', 'Main genres first', 'Main first'], ['az', 'A to Z', 'A to Z'], ['za', 'Z to A', 'Z to A'], ['size', 'Largest first', 'Largest'], ['small', 'Smallest first', 'Smallest'], ['def', 'Standard', 'Standard']];
+  var SIZES = [[12, 'Small'], [13, 'Medium'], [15, 'Large'], [17, 'Extra large']], qReady = false, lastSize = null;
+  var ordMenu = $('ordMenu'), qOrder = $('qOrder');
+  function fire(id){ $(id).dispatchEvent(new Event('change', {bubbles:true})); }
+  function syncBar(){
+    if (!qReady) return;
+    var o = ORD.filter(function(x){ return x[0] === $('sort').value; })[0] || ORD[5];
+    $('qOrderT').textContent = o[2]; qOrder.setAttribute('aria-label', 'Order: ' + o[1] + '. Change the order');
+    Array.prototype.forEach.call(ordMenu.children, function(li){ li.setAttribute('aria-checked', li.dataset.v === o[0] ? 'true' : 'false'); li.tabIndex = -1; });
+    var i = SIZES.map(function(x){ return x[0]; }).indexOf(FS), nm = SIZES[i][1];
+    $('qSmaller').disabled = i === 0; $('qLarger').disabled = i === SIZES.length - 1;
+    $('qSmaller').setAttribute('aria-label', 'Smaller text. Now ' + nm); $('qLarger').setAttribute('aria-label', 'Larger text. Now ' + nm);
+    if (lastSize !== null && lastSize !== FS) $('live').textContent = 'Text size: ' + nm;
+    lastSize = FS;
+    [['qFocus', 'focusMode'], ['qFollow', 'follow'], ['qCalm', 'calm']].forEach(function(p){ $(p[0]).setAttribute('aria-pressed', $(p[1]).checked ? 'true' : 'false'); });
+  }
+  ORD.forEach(function(o){
+    var li = document.createElement('li'); li.setAttribute('role', 'menuitemradio'); li.dataset.v = o[0]; li.textContent = o[1]; ordMenu.appendChild(li);
+  });
+  function showOrd(on){ ordMenu.hidden = !on; qOrder.setAttribute('aria-expanded', on ? 'true' : 'false'); }
+  function ordFocus(i){ var l = ordMenu.children; (l[(i + l.length) % l.length]).focus(); }
+  function ordPick(li){ $('sort').value = li.dataset.v; fire('sort'); showOrd(false); qOrder.focus(); }
+  qOrder.addEventListener('click', function(){ var on = ordMenu.hidden; showOrd(on); if (on) ordFocus(Array.prototype.findIndex.call(ordMenu.children, function(l){ return l.getAttribute('aria-checked') === 'true'; })); });
+  qOrder.addEventListener('keydown', function(e){ if (e.key === 'ArrowDown' && ordMenu.hidden) { e.preventDefault(); qOrder.click(); } });
+  ordMenu.addEventListener('click', function(e){ var li = e.target.closest('li'); if (li) ordPick(li); });
+  ordMenu.addEventListener('keydown', function(e){
+    var l = Array.prototype.slice.call(ordMenu.children), i = l.indexOf(document.activeElement), k = e.key;
+    if (k === 'ArrowDown') ordFocus(i + 1); else if (k === 'ArrowUp') ordFocus(i - 1); else if (k === 'Home') ordFocus(0); else if (k === 'End') ordFocus(l.length - 1);
+    else if ((k === 'Enter' || k === ' ') && i >= 0) ordPick(l[i]); else if (k === 'Tab') showOrd(false); else return;
+    e.preventDefault();
+  });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !ordMenu.hidden) { showOrd(false); qOrder.focus(); e.escUsed = true; } });
+  document.addEventListener('click', function(e){ if (!ordMenu.hidden && !e.target.closest('.ord')) showOrd(false); });
+  $('q').addEventListener('focus', function(){ showOrd(false); });
+  function step(d){ var i = SIZES.map(function(x){ return x[0]; }).indexOf(FS) + d; if (i < 0 || i >= SIZES.length) return; $('fs').value = SIZES[i][0]; fire('fs'); }
+  $('qSmaller').addEventListener('click', function(){ step(-1); });
+  $('qLarger').addEventListener('click', function(){ step(1); });
+  [['qFocus', 'focusMode'], ['qFollow', 'follow'], ['qCalm', 'calm']].forEach(function(p){
+    $(p[0]).addEventListener('click', function(){ $(p[1]).checked = !$(p[1]).checked; fire(p[1]); });
+  });
+  qReady = true; syncBar();
   $('zoomLvl').addEventListener('input', function(){ if (sel) follow(sel); });
   $('roots').addEventListener('change', function(){ gc.classed('noroots', !$('roots').checked); fit(); });
   /* Tree start view on a wide screen: the root is at one third of the width. */

@@ -12,18 +12,18 @@ The viewer is a web page that draws the genre tree. Open it at [genrebranch.com]
 | Click a plus or minus mark | Open or close the branch of that genre. The selection does not change, unless it is in a branch that closes. Then it moves up to that genre |
 | Type in the search box | Find a genre. The view zooms out, goes to the genre one level at a time, opens three levels below it and zooms in |
 | Tree and Cloud buttons | Change between the tree and the point cloud. The point cloud shows each genre as one dot. A circle holds a genre and its sub-genres, and each large circle is one top genre. Names appear as you zoom in. Click a dot to show its detail card. Add `view=cloud` to the address to open it at the start The name of a top genre runs along the top of its circle. A name shows only when it is large enough to read, so zoom in to see more names |
-| Options button | Opens a panel with the theme, the text size, the order, Follow and Zoom |
+| Options button | Opens a panel with the theme, font, spacing, motion, Zoom and Reset. On a phone it also holds the five view options |
 | Theme menu | In Options. Change the colour theme (light or dark) |
-| Text size menu | In Options. Normal, Large or Largest names in the tree |
-| Order menu | In Options. The order of the genres in each level of the tree: Standard (largest families at the top level, then A to Z), A to Z, Z to A, Largest first, or Main genres first. "No parent and no child" stays last |
-| Follow the selected genre box | In Options. On at the start. The view moves to each genre that you select |
+| Text size buttons | In the top bar: smaller and larger. Four sizes: Small, Medium (the start), Large and Extra large. A button is off at its end of the range. The new size is announced. On a phone: the Text size menu in Options |
+| Order button | In the top bar. It opens a menu. On a phone: the Order menu in Options. The order of the genres in each level of the tree: Standard (largest families at the top level, then A to Z), A to Z, Z to A, Largest first, Smallest first, or Main genres first. "No parent and no child" stays last |
+| Follow button | In the top bar, with the crosshair icon. On at the start. The view moves to each genre that you select. On a phone: the Follow box in Options |
 | Zoom slider | In Options. Shows when Follow is on. It sets the zoom for the selected genre: 0.5x to 3x in the tree, 0.8x to 6x in the point cloud |
 | Font menu | In Options. Standard, or Atkinson Hyperlegible. The browser asks for the font files only after you pick it |
 | Spacing menu | In Options. Standard, or Wide: taller rows in the tree, more line height, more space between letters and words |
 | Motion menu | In Options. Match my device, Reduced or Full. Reduced switches off every animation, the search journey too. Full animates even if your device asks for less |
-| Focus mode box | In Options. The tree shows only the selected genre, its path from the top and the genres below it. The rest is hidden. With no selection, the whole tree shows |
-| Calm mode box | In Options. One switch for a quiet page: motion is Reduced, the `+N` counts, the count line in the footer and the first-use tip are hidden, and hover effects stop. The detail card keeps its numbers |
-| Reset options button | In Options. Clears the theme, text size, order, font, spacing, motion, focus mode, calm mode and More info choices |
+| Focus mode button | In the top bar, with the target icon. On a phone: the Focus mode box in Options. The tree shows only the selected genre, its path from the top and the genres below it. The rest is hidden. With no selection, the whole tree shows |
+| Calm mode button | In the top bar, with the moon icon. On a phone: the Calm mode box in Options. One switch for a quiet page: motion is Reduced, the `+N` counts, the count line in the footer and the first-use tip are hidden, and hover effects stop. The detail card keeps its numbers |
+| Reset options button | In Options. Resets the five view options and clears the theme, text size, order, font, spacing, motion, focus mode, calm mode and More info choices |
 | Show root genres box | In Options, point cloud only. The top genres show as circle names. Tick the box to show their own dots too |
 | Path row | Shows the drawn path from "All genres" to the selected genre. Click a step to go to it. The steps use the same type as the site name and show a soft box on hover |
 | Footer | The first line shows the counts and the not-affiliated note. The second line is the site navigation in four groups: Explore, Project, Legal and GitHub. On a phone the footer is one row that scrolls sideways: the links first, then the counts and the note |

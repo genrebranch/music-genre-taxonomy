@@ -33,6 +33,8 @@ async function newPage(ctx, errs) {
   return page;
 }
 const ready = (page) => page.waitForFunction(() => window.__tree && window.__tree.ready, null, { timeout: 20000 });
+// Pick an order from the bar menu by its visible name.
+const pickOrder = async (page, name) => { await page.click('#qOrder'); await page.click('#ordMenu li:text-is("' + name + '")'); };
 const cardName = (page) => page.locator('#card h2').innerText();
 
 async function run(name, type) {
@@ -61,7 +63,7 @@ async function run(name, type) {
       await p5.click('#tipOk'); await p5.reload(); await p5.waitForFunction(() => window.__tree && window.__tree.ready);
       ok(!(await p5.isVisible('#tip')) && await p5.isVisible('#keyBody'), 'the closed tip and the open key are kept after a reload');
       const fs = () => p5.evaluate(() => parseFloat(getComputedStyle(document.querySelector('#nodes g.node:not(.sel):not(.open) text')).fontSize));
-      const f0 = await fs(); await p5.click('#opts'); await p5.selectOption('#fs', '17'); await p5.keyboard.press('Escape');
+      const f0 = await fs(); await p5.click('#qLarger'); await p5.click('#qLarger');
       ok(f0 === 13 && (await fs()) === 17, `text size option changes the names from ${f0} to 17 px`);
       ok((await p5.locator('#nodes g.node[tabindex="0"]').count()) === 1, 'the tree is one tab stop');
       await p5.locator('#nodes g.node.sel').focus();
@@ -112,11 +114,11 @@ async function run(name, type) {
       const kids = () => p6.evaluate(() => { const t = d3.select('#nodes g.node.sel').datum(); return (t._kids || []).map((c) => c.data.name); });   // Techno is selected, not opened
       const top = () => p6.evaluate(() => d3.select('#nodes g.node').datum().children.map((c) => c.data.name));
       const k0 = await kids(), t0 = await top();
-      await p6.click('#opts'); await p6.selectOption('#sort', 'za'); await p6.waitForTimeout(700);
+      await pickOrder(p6, 'Z to A'); await p6.waitForTimeout(700);
       const k1 = await kids(), t1 = await top();
       ok(k0.length > 3 && k1.join('|') === k0.slice().reverse().join('|'), `order Z to A reverses the ${k0.length} sub-genres of Techno`);
       ok(t1[t1.length - 1] === 'No parent and no child' && t0[t0.length - 1] === 'No parent and no child', '"No parent and no child" stays last in each order');
-      await p6.selectOption('#sort', 'tag'); await p6.waitForTimeout(700);
+      await pickOrder(p6, 'Main genres first'); await p6.waitForTimeout(700);
       const tags = await p6.evaluate(() => d3.select('#nodes g.node.sel').datum()._kids.map((c) => (c.data.ref.tag ? 1 : 0)).join(''));
       ok(/^1*0*$/.test(tags) && tags.includes('1'), `order "Main genres first" puts main genres first (${tags})`);
       await p6.reload(); await p6.waitForFunction(() => window.__tree && window.__tree.ready);
@@ -345,7 +347,7 @@ async function run(name, type) {
       const before = await X();
       await p3.locator('#nodes g.node', { hasText: 'Moombahton' }).first().dispatchEvent('click'); await p3.waitForTimeout(600);
       ok((await cardName(p3)) === 'Moombahton' && (await X()) !== before, 'a click on a genre moves the view to it');
-      await p3.click('#opts'); await p3.uncheck('#follow');
+      await p3.click('#qFollow'); await p3.click('#opts');
       ok(!(await p3.isVisible('#zoomLvl')), 'Follow off hides the slider');
       const still = await X();
       await p3.locator('#nodes g.node', { hasText: 'Nortec' }).first().dispatchEvent('click'); await p3.waitForTimeout(600);
@@ -523,7 +525,7 @@ async function run(name, type) {
         const overlaps = () => pg.evaluate(() => { const r = [...document.querySelectorAll('#nodes g.node:not(.out) text')].map((t) => t.getBoundingClientRect()); let n = 0;
           for (let i = 0; i < r.length; i++) for (let j = i + 1; j < r.length; j++) if (Math.min(r[i].right, r[j].right) - Math.max(r[i].left, r[j].left) > 1 && Math.min(r[i].bottom, r[j].bottom) - Math.max(r[i].top, r[j].top) > 1) n++; return n; });
         const r0 = await rowsOf();
-        await pg.click('#opts'); await pg.selectOption('#fs', '17'); await pg.selectOption('#space', 'wide'); await pg.waitForTimeout(400);
+        await pg.click('#qLarger'); await pg.click('#qLarger'); await pg.click('#opts'); await pg.selectOption('#space', 'wide'); await pg.waitForTimeout(400);
         const r1 = await rowsOf(), lh = await pg.evaluate(() => getComputedStyle(document.body).lineHeight);
         ok(r1 > r0 * 1.2 && (await overlaps()) === 0, `spacing: Wide rows ${r0} to ${r1} px, no two tree labels overlap (largest text)`);
         ok(parseFloat(lh) > 15 * 1.6, `spacing: Wide line height is ${lh}`);
@@ -568,23 +570,23 @@ async function run(name, type) {
           return { n: ds.length, outside: ds.filter((d) => !ok.has(d)).length, tab: document.querySelectorAll('#nodes g.node[tabindex="0"]').length }; });
         const before = await shown();
         await pg.keyboard.press('Tab'); await pg.focus('#nodes g.node.sel'); await pg.keyboard.press('ArrowDown');   // the keyboard focus moves to a sibling
-        await pg.click('#opts'); await pg.check('#focusMode'); await pg.waitForTimeout(800);
+        await pg.click('#qFocus'); await pg.waitForTimeout(800);
         const on = await shown();
         ok(before.outside > 0 && on.outside === 0 && on.n < before.n, `focus mode: ${before.n} genres shown become ${on.n}, none outside the focus set`);
         ok(on.tab === 1, 'focus mode: the keyboard focus does not stay on a hidden genre (one tab stop)');
-        await pg.keyboard.press('Escape'); await pg.focus('#nodes g.node.sel'); await pg.keyboard.press('ArrowLeft'); await pg.waitForTimeout(200);
+        await pg.focus('#nodes g.node.sel'); await pg.keyboard.press('ArrowLeft'); await pg.waitForTimeout(200);
         ok(await pg.evaluate(() => !!document.activeElement.closest('#nodes g.node')), 'focus mode: arrow keys still move to a shown genre');
         await pg.reload(); await ready(pg); await pg.waitForTimeout(900);
         ok((await shown()).outside === 0 && await pg.evaluate(() => document.getElementById('focusMode').checked), 'focus mode survives a reload');
-        await pg.click('#opts'); await pg.uncheck('#focusMode'); await pg.waitForTimeout(800);
-        ok((await shown()).n >= before.n, 'focus mode off: the other genres show again');
+        await pg.click('#qFocus'); await pg.waitForTimeout(800);
+        const off = await shown(); ok(off.n >= before.n, `focus mode off: the other genres show again (${off.n} of ${before.n})`);
         await c.close();
       }
       { // calm mode: no badges, no count line, no tip, no hover effects; the card keeps its numbers
         const { c, pg } = await look();
         const bad = () => pg.evaluate(() => document.querySelectorAll('#nodes g.node:not(.out) text .cnt').length);
         const b0 = await bad(), t0 = await pg.isVisible('#tip'), m0 = await pg.evaluate(() => getComputedStyle(document.getElementById('meta')).display);
-        await pg.click('#opts'); await pg.check('#calm'); await pg.waitForTimeout(300);
+        await pg.click('#qCalm'); await pg.waitForTimeout(300);
         ok(b0 > 0 && t0 && (await bad()) === 0 && !(await pg.isVisible('#tip')) && (await pg.evaluate(() => getComputedStyle(document.getElementById('meta')).display)) === 'none', `calm mode: ${b0} badges, the tip and the count line are hidden (count line was ${m0})`);
         ok(await pg.evaluate(() => window.reduce === true && document.getElementById('motion').disabled && document.getElementById('motion').value === 'reduced'), 'calm mode: motion is forced to Reduced');
         await pg.keyboard.press('Escape');
@@ -611,6 +613,112 @@ async function run(name, type) {
         await c.close();
       }
     }
+
+      const look = async (w = 1280) => {   // a fresh visitor at a width
+        const c = await browser.newContext({ viewport: { width: w, height: 800 }, colorScheme: 'light' });
+        const pg = await newPage(c, errs); await pg.goto(BASE + '/'); await ready(pg); await pg.waitForTimeout(300);
+        return { c, pg };
+      };
+      { // quick bar: the five view options
+        const { c, pg } = await look();
+        const pos = await pg.evaluate(() => { const bar = document.querySelector('.bar'), k = [...bar.children], q = document.querySelector('.quick'); const r = (e) => e.getBoundingClientRect();
+          return { dom: k.indexOf(document.querySelector('.seg')) + 1 === k.indexOf(q) && k.indexOf(q) + 1 === k.indexOf(document.getElementById('opts')), scr: r(document.querySelector('.seg')).right <= r(q).left + 1 && r(q).right <= r(document.getElementById('opts')).left + 1, role: q.getAttribute('role'), lab: q.getAttribute('aria-label') }; });
+        ok(pos.dom && pos.scr && pos.role === 'toolbar' && pos.lab === 'View options', 'quick bar: the toolbar sits between the view switch and Options, in the page and on screen');
+        const names = ['Main genres first', 'A to Z', 'Z to A', 'Largest first', 'Smallest first', 'Standard'];
+        await pg.click('#qOrder');
+        const items = await pg.locator('#ordMenu li').allInnerTexts();
+        ok(JSON.stringify(items) === JSON.stringify(names) && (await pg.getAttribute('#ordMenu', 'role')) === 'menu' && (await pg.getAttribute('#ordMenu li', 'role')) === 'menuitemradio', 'order menu: six choices in the set order, as a menu of radio items');
+        ok((await pg.locator('#ordMenu li[aria-checked="true"]').innerText()) === 'Standard', 'order menu: Standard is the default and is marked');
+        await pg.keyboard.press('Escape');
+        const level = () => pg.evaluate(() => d3.select('#nodes g.node').datum().children.map((d) => d.data.name).filter((n) => n !== 'No parent and no child'));
+        const sizes = () => pg.evaluate(() => d3.select('#nodes g.node').datum().children.filter((d) => d.data.id !== '*lone').map((d) => d.size));
+        const seen = {};
+        for (const n of names) { await pickOrder(pg, n); await pg.waitForTimeout(500); seen[n] = { names: await level(), sizes: await sizes(), v: await pg.inputValue('#sort'), t: await pg.locator('#qOrder').getAttribute('aria-label') }; }
+        const A = seen['A to Z'].names;
+        ok(A.length > 3 && JSON.stringify(A) === JSON.stringify(A.slice().sort((x, y) => x.localeCompare(y))), 'order: A to Z sorts the first level');
+        ok(JSON.stringify(seen['Z to A'].names) === JSON.stringify(A.slice().reverse()), 'order: Z to A reverses the first level');
+        const asc = seen['Smallest first'].sizes, desc = seen['Largest first'].sizes;
+        ok(asc.length > 3 && asc.every((x, i) => !i || asc[i - 1] <= x) && desc.every((x, i) => !i || desc[i - 1] >= x) && asc[0] < asc[asc.length - 1] && JSON.stringify(asc) === JSON.stringify(desc.slice().reverse()), 'order: Smallest first ascends and Largest first descends by size');
+        ok(JSON.stringify(seen['Standard'].sizes) === JSON.stringify(desc), 'order: Standard puts the largest family first at the top level');
+        ok(seen['Main genres first'].v === 'tag' && Object.values(seen).every((x) => /^Order: /.test(x.t)), 'order: the menu sets the stored option and the button name says the order');
+        // keyboard: open, arrows, Enter; Escape returns focus and closes no tree level
+        await pg.focus('#qOrder'); await pg.keyboard.press('Enter');
+        ok(await pg.evaluate(() => document.activeElement.getAttribute('role') === 'menuitemradio' && document.activeElement.textContent === 'Standard'), 'order menu: Enter opens it and focus lands on the current choice');
+        await pg.keyboard.press('ArrowUp'); await pg.keyboard.press('ArrowUp'); await pg.keyboard.press('Enter'); await pg.waitForTimeout(400);
+        ok((await pg.inputValue('#sort')) === 'size' && !(await pg.isVisible('#ordMenu')) && (await pg.evaluate(() => document.activeElement.id)) === 'qOrder', 'order menu: arrow keys move, Enter picks and returns the focus to the button');
+        await pg.click('#lvl'); await pg.waitForTimeout(500);
+        const cnt = () => pg.locator('#nodes g.node:not(.out)').count();
+        const n0 = await cnt();
+        await pg.focus('#qOrder'); await pg.keyboard.press('Space');
+        ok(await pg.isVisible('#ordMenu'), 'order menu: Space opens it');
+        await pg.keyboard.press('Escape'); await pg.waitForTimeout(500);
+        ok(!(await pg.isVisible('#ordMenu')) && (await pg.evaluate(() => document.activeElement.id)) === 'qOrder' && (await cnt()) === n0, 'order menu: Escape closes it, returns focus and keeps every tree level');
+        await pg.click('#qOrder'); await pg.mouse.click(640, 500);
+        ok(!(await pg.isVisible('#ordMenu')), 'order menu: a click outside closes it');
+        // text size
+        const nm = () => pg.locator('#qLarger').getAttribute('aria-label');
+        const fsz = () => pg.evaluate(() => parseFloat(getComputedStyle(document.querySelector('#nodes g.node:not(.sel):not(.open) text')).fontSize));
+        const steps = [];
+        await pg.click('#qSmaller');
+        steps.push([await fsz(), await nm(), await pg.isDisabled('#qSmaller')]);
+        for (let i = 0; i < 3; i++) { await pg.click('#qLarger'); steps.push([await fsz(), await nm(), await pg.isDisabled('#qLarger')]); }
+        ok(JSON.stringify(steps.map((x) => x[0])) === '[12,13,15,17]', `text size: the buttons step through four sizes (${steps.map((x) => x[0]).join(' ')} px)`);
+        ok(steps[0][2] === true && steps[3][2] === true && steps[1][2] === false, 'text size: each button is disabled at its end of the range');
+        ok(!!(await pg.getAttribute('#qSmaller', 'title')) && !!(await pg.getAttribute('#qLarger', 'title')), 'text size: both buttons have a title');
+        ok(/Extra large/.test(steps[3][1]), 'text size: the accessible name says the current size');
+        await pg.click('#qSmaller'); ok(/Text size: Large/.test(await pg.locator('#live').innerText()), 'text size: the change is announced in the status region');
+        ok((await pg.inputValue('#fs')) === '15', 'text size: the stored option follows the bar');
+        // toggles
+        for (const [b, o] of [['#qFocus', '#focusMode'], ['#qFollow', '#follow'], ['#qCalm', '#calm']]) {
+          const a0 = await pg.getAttribute(b, 'aria-pressed'), c0 = await pg.isChecked(o);
+          await pg.click(b); await pg.waitForTimeout(300);
+          const a1 = await pg.getAttribute(b, 'aria-pressed'), c1 = await pg.isChecked(o);
+          ok(a0 !== a1 && c0 !== c1 && (a1 === 'true') === c1 && !!(await pg.getAttribute(b, 'title')), `toggle ${b}: aria-pressed flips and the option follows (${a0} to ${a1})`);
+        }
+        const fx = await pg.evaluate(() => ({ calm: document.documentElement.hasAttribute('data-calm'), zoom: document.getElementById('zoomBox').hidden, focus: document.getElementById('focusMode').checked }));
+        ok(fx.calm && fx.zoom && fx.focus, 'toggles: Calm sets data-calm, Follow off hides the zoom slider, Focus is on');
+        // reload keeps sort, size, focus and calm; Follow is not stored today
+        await pg.reload(); await ready(pg); await pg.waitForTimeout(600);
+        const st = await pg.evaluate(() => ({ s: document.getElementById('sort').value, f: document.getElementById('fs').value, p: ['qFocus', 'qCalm'].map((i) => document.getElementById(i).getAttribute('aria-pressed')), o: document.getElementById('qOrder').getAttribute('aria-label') }));
+        ok(st.s === 'size' && st.f === '15' && st.p.join() === 'true,true' && /Largest first/.test(st.o), `state survives a reload and the bar matches it (${JSON.stringify(st)})`);
+        // Reset options resets all five
+        await pg.click('#opts'); await pg.click('#resetOpts'); await pg.waitForTimeout(500);
+        const rs = await pg.evaluate(() => ({ s: document.getElementById('sort').value, f: document.getElementById('fs').value, p: ['qFocus', 'qFollow', 'qCalm'].map((i) => document.getElementById(i).getAttribute('aria-pressed')), o: document.getElementById('qOrderT').textContent }));
+        ok(rs.s === 'def' && rs.f === '13' && rs.p.join() === 'false,true,false' && rs.o === 'Standard', `Reset options resets all five and the bar follows (${JSON.stringify(rs)})`);
+        // panel on a wide screen: the five are gone, the rest stays
+        if (await pg.isHidden('#panel')) await pg.click('#opts');
+        const vis = await pg.evaluate(() => Object.fromEntries(['fs', 'sort', 'focusMode', 'calm', 'follow', 'hue', 'font', 'space', 'motion', 'zoomLvl', 'resetOpts'].map((i) => [i, !!document.getElementById(i).offsetParent])));
+        ok(['fs', 'sort', 'focusMode', 'calm', 'follow'].every((i) => !vis[i]) && ['hue', 'font', 'space', 'motion', 'zoomLvl', 'resetOpts'].every((i) => vis[i]), `panel at 1280 px: the five options are gone, the others stay (${JSON.stringify(vis)})`);
+        await pg.focus('#hue'); const tabs = []; for (let i = 0; i < 8; i++) { await pg.keyboard.press('Tab'); tabs.push(await pg.evaluate(() => document.activeElement.id)); }
+        ok(!tabs.some((i) => ['fs', 'sort', 'focusMode', 'calm', 'follow'].includes(i)), `panel at 1280 px: the five options are not focusable (${tabs.join(' ')})`);
+        await c.close();
+      }
+      { // bar fit at five widths, and the phone layout
+        const { c, pg } = await look();
+        for (const w of [1280, 1024, 900, 700]) {
+          await pg.setViewportSize({ width: w, height: 800 }); await pg.waitForTimeout(250);
+          const m = await pg.evaluate(() => { const bar = document.querySelector('.bar'), kids = [...bar.children].filter((e) => e.offsetParent && !e.matches('#panel')); const tops = kids.map((e) => Math.round(e.getBoundingClientRect().top));
+            return { flow: document.documentElement.scrollWidth <= window.innerWidth && bar.scrollWidth <= bar.clientWidth, one: Math.max(...tops) - Math.min(...tops) < 14, h: bar.getBoundingClientRect().height, q: document.querySelector('#q').getBoundingClientRect().width }; });
+          ok(m.flow && m.one && m.h < 70 && m.q >= 180, `bar at ${w} px: no overflow, one row (${Math.round(m.h)} px high), search ${Math.round(m.q)} px wide`);
+        }
+        await pg.setViewportSize({ width: 390, height: 800 }); await pg.waitForTimeout(250);
+        ok(!(await pg.isVisible('.quick')) && (await pg.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)), 'bar at 390 px: the toolbar is hidden and nothing overflows');
+        await pg.click('#opts');
+        const ph = await pg.evaluate(() => Object.fromEntries(['fs', 'sort', 'focusMode', 'calm', 'follow'].map((i) => [i, !!document.getElementById(i).offsetParent])));
+        const opt = await pg.evaluate(() => ({ f: [...document.querySelectorAll('#fs option')].map((o) => o.textContent), s: [...document.querySelectorAll('#sort option')].map((o) => o.textContent) }));
+        ok(Object.values(ph).every(Boolean) && opt.f.length === 4 && opt.s.length === 6 && opt.s.includes('Smallest first'), `panel at 390 px: all five options show, ${opt.f.length} sizes and ${opt.s.length} orders`);
+        await pg.selectOption('#sort', 'small'); await pg.waitForTimeout(400);
+        await pg.setViewportSize({ width: 1280, height: 800 }); await pg.waitForTimeout(300);
+        ok(/Smallest/.test(await pg.locator('#qOrderT').innerText()), 'the panel and the bar show the same order after a resize');
+        await c.close();
+      }
+      { // touch: bar buttons are 44 px high
+        const c = await browser.newContext({ viewport: { width: 1024, height: 800 }, hasTouch: true });
+        const pg = await newPage(c, errs); await pg.goto(BASE + '/'); await ready(pg);
+        const hs = await pg.evaluate(() => matchMedia('(pointer:coarse)').matches ? [...document.querySelectorAll('.quick button')].map((b) => b.getBoundingClientRect().height) : null);
+        ok(hs === null || hs.every((h) => h >= 43.5), 'touch: the bar buttons are at least 44 px high');
+        await c.close();
+      }
     // mobile
     const mctx = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, deviceScaleFactor: 2 });
     const m = await newPage(mctx, errs);
