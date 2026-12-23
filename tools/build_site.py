@@ -699,7 +699,9 @@ def main() -> int:
     # Date of the data version: the release heading in CHANGELOG.md. None if there is none; then no date is written.
     m = re.search(r"^## \[" + re.escape(doc["version"]) + r"\] - (\d{4}-\d\d-\d\d)", (ROOT / "CHANGELOG.md").read_text(encoding="utf-8"), re.M)
     dmod = m.group(1) if m else None
-    website = {"@type": "WebSite", "@id": SITE_ID, "name": SITE_NAME, "alternateName": TAGLINE, "url": BASE, "inLanguage": "en"}
+    # Google's Dataset check accepts only a Dataset in isPartOf, so the WebSite names the dataset with hasPart.
+    website = {"@type": "WebSite", "@id": SITE_ID, "name": SITE_NAME, "alternateName": TAGLINE, "url": BASE, "inLanguage": "en",
+               "hasPart": {"@id": DATA_ID}}
     ref_site = {"@id": SITE_ID}
     csvs = sorted((ROOT / "data").glob("*.csv"))
     dataset = {"@type": "Dataset", "@id": DATA_ID, "name": doc["name"],
@@ -707,10 +709,11 @@ def main() -> int:
                               f"{len(doc['aliases']):,} aliases and links to Discogs, MusicBrainz and Wikidata.",
                "url": BASE, "version": doc["version"], "license": LICENCE_URL, "isAccessibleForFree": True, "inLanguage": "en",
                "keywords": ["music genres", "subgenres", "taxonomy", "genre tree", "music metadata", "Discogs", "MusicBrainz", "Wikidata", "open data"],
-               "creator": {"@type": "Organization", "name": CREATOR, "url": REPO}, "sameAs": [REPO], "isPartOf": ref_site,
-               "isBasedOn": [{"@type": "Dataset", "name": "Discogs data dumps (genres and styles)", "url": "https://data.discogs.com/"},
-                             {"@type": "Dataset", "name": "MusicBrainz genres", "url": "https://musicbrainz.org/genres"},
-                             {"@type": "Dataset", "name": "Wikidata", "url": "https://www.wikidata.org/"}],
+               "creator": {"@type": "Organization", "name": CREATOR, "url": REPO}, "sameAs": [REPO],
+               # Sources are CreativeWork: a nested Dataset is read as a dataset of this page and needs its own description.
+               "isBasedOn": [{"@type": "CreativeWork", "name": "Discogs data dumps (genres and styles)", "url": "https://data.discogs.com/"},
+                             {"@type": "CreativeWork", "name": "MusicBrainz genres", "url": "https://musicbrainz.org/genres"},
+                             {"@type": "CreativeWork", "name": "Wikidata", "url": "https://www.wikidata.org/"}],
                "distribution": [{"@type": "DataDownload", "name": "taxonomy.json", "encodingFormat": "application/json", "contentUrl": BASE + "data/taxonomy.json"}]
                                + [{"@type": "DataDownload", "name": c.name, "encodingFormat": "text/csv", "contentUrl": BASE + "data/" + c.name} for c in csvs]}
     if dmod:

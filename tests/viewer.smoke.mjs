@@ -962,6 +962,9 @@ async function run(name, type) {
           ok(parsed.some((j) => j['@type'] === 'WebSite' && j.name === 'Genre Branch'), 'viewer: JSON-LD has a WebSite block');
           ok(ds && ds.version === DATA.version && ds.license === 'https://creativecommons.org/licenses/by/4.0/' && ds.creator.name === 'Genre Branch contributors' && ds.sameAs.length >= 1, 'viewer: Dataset version equals the data file version, with licence, creator and repository');
           ok(ds && ds.description.includes(DATA.nodes.length.toLocaleString('en-US')) && ds.distribution.some((d) => d.encodingFormat === 'application/json') && ds.distribution.filter((d) => d.encodingFormat === 'text/csv').length >= 3, 'viewer: Dataset names the genre count and has JSON and CSV downloads');
+          const ws = parsed.find((j) => j['@type'] === 'WebSite');
+          ok(ds && !('isPartOf' in ds) && ws && ws.hasPart && ws.hasPart['@id'] === ds['@id'], 'viewer: the WebSite names the Dataset with hasPart; the Dataset has no isPartOf');
+          ok(ds && ds.isBasedOn.length === 3 && ds.isBasedOn.every((b) => b['@type'] === 'CreativeWork' && b.name && b.url), 'viewer: Dataset sources are CreativeWork, not nested Datasets');
           for (const d of ds.distribution) ok((await mp.request.get(d.contentUrl.replace(LIVE, BASE))).status() === 200, `viewer: Dataset download ${d.contentUrl} gives a file`);
         }
         if (type === 'genre') ok(parsed.some((j) => j['@type'] === 'DefinedTerm' && j.inDefinedTermSet && j.sameAs?.length) && parsed.some((j) => j['@type'] === 'BreadcrumbList'), 'genre: DefinedTerm with a term set and sameAs, and BreadcrumbList');
