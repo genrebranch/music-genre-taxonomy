@@ -617,7 +617,10 @@ The viewer remembers your choice in the local storage of your browser. The genre
 
 - **Deep link:** add `?g=<key>` to the viewer address. The viewer opens that genre. Example: `?g=acid-house`.
 - **Genre page:** each genre has one static page at `genre/<key>.html`. These pages give search engines one address per genre.
-- **Information pages:** `about.html`, `method.html`, `licence.html`, `privacy.html`, `accessibility.html` and `disclaimer.html`. The viewer footer and the menu on every generated page link to them.
+- **Information pages:** `about.html`, `method.html`, `faq.html`, `licence.html`, `privacy.html`, `accessibility.html` and `disclaimer.html`. The viewer footer and the menu on every generated page link to them. `faq.html` answers common questions and links to the page or file that holds the detail.
+- **Breadcrumbs:** each generated page, except the 404 page, shows a path under the header. The last item is the current page and is not a link. A genre page shows Home, All genres A to Z, the parents and the genre.
+- **Back and next:** an information page ends with two buttons, in menu order. The first page goes back to the tree. The last page goes on to the A to Z page. A genre page has buttons for the genres before and after it in A to Z order, and a link to its letter on the A to Z page.
+- **Footer:** the generated pages show the same four link groups as the viewer footer. The list is in `tools/build_site.py`. The build stops if `site/index.html` has other links.
 
 ## Privacy
 
@@ -833,6 +836,7 @@ All notable changes to the data, schema, documents and tools. The format follows
 
 ### Added
 
+- **FAQ page:** `faq.html` answers 17 common questions: sources, main genres, more than one parent, confidence, reports, reuse and credit, files and versions, matching tags, changes over time, API, affiliation, tracking and LLM tools. Each answer links to the page or file that holds the detail. The page has `FAQPage` JSON-LD from the same list. It is in the menu, both footers and `sitemap.xml`.
 - **Accessibility options:** the Options panel has two high contrast themes, one colour-safe theme (blue and orange), a font menu (Atkinson Hyperlegible, self-hosted in `site/vendor/`), Wide spacing, a Motion menu (Match my device, Reduced, Full), Focus mode, Calm mode and a Reset options button. Each choice is stored, and the information and genre pages apply the theme, font, spacing, motion and calm choices. In the point cloud a main genre is also a larger dot. The Accessibility and Privacy pages list the options. Tests compute the contrast ratios.
 - **Meta data:** every page has its own title and description, `og:locale`, `og:image:alt`, a Twitter image alt and links to the JSON data file and `llms.txt`. Genre descriptions come from the data (parents, subgenres, aliases, link sources). The build fails on a duplicate title or description.
 - **Structured data:** the viewer has `Dataset` (version, date, licence, creator, downloads for JSON and CSV) and `WebSite`, both written from the data at build time. Genre pages add `sameAs` for Discogs and a `DefinedTermSet`. The A to Z page has `CollectionPage`. Information pages have `WebPage` or `AboutPage`.
@@ -852,6 +856,7 @@ All notable changes to the data, schema, documents and tools. The format follows
 
 ### Changed
 
+- **Navigation of the generated pages:** each page, except the 404 page, has a breadcrumb row. Information pages end with Previous and Next buttons in menu order. Genre pages end with buttons for the genres before and after in A to Z order, and a link to the letter. The menu has nine items and fits one row at 1280 px and a 3 by 3 grid on a phone. The page footer has the four link groups of the viewer footer, built from one list. The viewer footer has a new FAQ link. The build stops if the two footers differ. The breadcrumb and the menu use the type and the hover box of the viewer footer. `BreadcrumbList` is on the information pages and the A to Z page.
 - **View options in the top bar:** on a screen wider than 640 px, five view options move from the Options panel to icon buttons between the view switch and Options. They are Order, Text size (smaller and larger), Focus mode, Follow the selected genre and Calm mode. On a phone they stay in the panel. The panel and the bar show the same state.
 - **Order menu:** a new choice, "Smallest first", sorts each level by size, smallest first. The default is still Standard.
 - **Text size:** four sizes now: Small, Medium, Large and Extra large. Medium is the old Normal and stays the default. Reset options also sets Follow back to on.

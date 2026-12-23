@@ -3,7 +3,7 @@
 
 Usage: python tools/build_site.py [--out DIR]
 Copies site/, data/, schema/, llms.txt and llms-full.txt. Writes one page per genre, the A to Z index,
-five information pages, site.css, sitemap.xml, robots.txt, 404.html and .nojekyll. Writes the JSON-LD of the
+the information pages, site.css, sitemap.xml, robots.txt, 404.html and .nojekyll. Writes the JSON-LD of the
 viewer from the data. Fails on a duplicate title or description.
 The theme colours come from site/index.html (one home); site.css copies them at build time. Stdlib only. Output is
 deterministic: same input, same bytes.
@@ -17,7 +17,7 @@ import shutil
 import sys
 import unicodedata
 from collections import defaultdict, deque
-from html import escape
+from html import escape, unescape
 from pathlib import Path
 from urllib.parse import quote, urlencode
 
@@ -40,21 +40,27 @@ CSS = """\
 body{margin:0;background:var(--bg);color:var(--text);font:calc(var(--fs,13px)*16/13)/1.55 var(--font)}
 a{color:var(--ink)}
 :focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-header,main,footer{max-width:46rem;margin:0 auto;padding:0 16px}
+header,main,footer,nav.crumbs{max-width:46rem;margin:0 auto;padding:0 16px}
 header{padding-top:12px;padding-bottom:8px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px}
 .site{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-weight:700;text-decoration:none;color:var(--text)}
 .site .mark{width:30px;height:30px;flex:none;color:var(--text)}
 .site>span{display:block;line-height:1.15}
 .site small{display:block;width:max-content;font-weight:400;color:var(--muted);font-size:.6em}   /* start value; the script fits it to the name width */
-nav.main ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:0 4px}
-nav.main a{display:inline-flex;align-items:center;min-height:44px;padding:0 8px;color:var(--text);text-decoration:none;border-bottom:2px solid transparent}
-:where(:root:not([data-calm])) nav.main a:hover{border-bottom-color:var(--line)}
-nav.main a[aria-current]{border-bottom-color:var(--ink);font-weight:650}
+nav.main{flex:1 1 100%}
+nav.main ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:0 2px}
+nav.main a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px;color:var(--text);text-decoration:none;border-bottom:2px solid transparent}
+nav.main a[aria-current]{border-bottom-color:var(--ink)}
+.nm,nav.main a,nav.crumbs a,.pager a,footer nav a{font-family:inherit;font-weight:700;letter-spacing:-.01em}   /* one link type, as the viewer footer */
+:root[data-space="wide"] nav.main a,:root[data-space="wide"] nav.crumbs a,:root[data-space="wide"] .pager a,:root[data-space="wide"] footer nav a{letter-spacing:.04em}
+:where(:root:not([data-calm])) :is(nav.main a,nav.crumbs a,.pager a,footer nav a):hover{background:var(--panel);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink)}
+@media (max-width:760px){nav.main ul{display:grid;grid-template-columns:repeat(3,1fr);gap:0}nav.main a{justify-content:center;padding:0 2px;text-align:center;overflow-wrap:anywhere}}
 .skip{position:absolute;left:8px;top:-60px;z-index:10;background:var(--panel);color:var(--text);padding:10px 14px;border:1px solid var(--ink);border-radius:6px}
 .skip:focus{top:8px}
-nav.crumbs{color:var(--muted);font-size:14px;margin:4px 0 0}
-nav.crumbs ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:2px 6px}
-nav.crumbs li+li::before{content:"/";margin-right:6px;color:var(--muted)}
+nav.crumbs{color:var(--muted);font-size:14px;padding-top:4px;padding-bottom:0}
+nav.crumbs ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:0 2px}
+nav.crumbs li+li::before{content:"›";margin:0 4px 0 2px}
+nav.crumbs a{display:inline-flex;align-items:center;min-height:32px;padding:0 6px;border-radius:6px;color:var(--text);text-decoration:none}
+nav.crumbs [aria-current]{padding:0 6px;overflow-wrap:anywhere}
 h1{font-size:2rem;line-height:1.2;margin:16px 0 4px;overflow-wrap:anywhere}
 h2{font-size:1.15rem;margin:28px 0 6px}
 .key{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;color:var(--muted)}
@@ -72,7 +78,16 @@ ul.ev li{margin:2px 0;overflow-wrap:anywhere}
 .az a{display:inline-block;min-width:44px;min-height:44px;line-height:42px;text-align:center;border:1px solid var(--line);border-radius:6px;text-decoration:none}
 footer{margin-top:40px;padding-top:16px;padding-bottom:32px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
 footer p{margin:4px 0}
-footer a{display:inline-block;padding:10px 4px}
+footer nav{display:flex;flex-wrap:wrap;gap:4px 0;margin-top:8px}
+footer .grp{display:flex;flex-wrap:wrap;align-items:center;padding:0 8px;border-left:1px solid var(--line)}
+footer .grp:first-child{padding-left:0;border-left:0}
+footer .gl{font-size:11px;text-transform:uppercase;letter-spacing:.06em;margin-right:4px}
+footer nav a{display:inline-flex;align-items:center;min-height:32px;padding:0 6px;border-radius:6px;text-decoration:none;color:inherit}
+@media (pointer:coarse){footer nav a,nav.crumbs a{min-height:44px}}
+@media (max-width:600px){footer nav{flex-direction:column}footer .grp{padding:0;border-left:0}footer .gl{width:4.5rem;flex:none}}
+nav.pager{display:flex;flex-wrap:wrap;gap:8px;margin:32px 0 0}
+.pager a{display:inline-flex;align-items:center;min-height:44px;max-width:100%;padding:8px 14px;border:1px solid var(--line);border-radius:6px;color:var(--text);text-decoration:none;overflow-wrap:anywhere}
+.pager a[rel=next]{margin-left:auto;text-align:right}
 main p,main li{max-width:40rem}
 @media (prefers-reduced-motion:reduce){:root:not([data-motion=full]) *{transition:none!important;animation:none!important}}
 """
@@ -151,12 +166,21 @@ MARK = ('<svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><path d="M0 
         '<circle cx="28" cy="50" r="15" fill="var(--accent)"/></svg>')
 
 
+INFO_IDS = ("about", "method", "faq", "licence", "privacy", "accessibility", "disclaimer")   # the information pages, in menu order
+INFO_LABEL = {"about": "About", "method": "Method", "faq": "FAQ", "licence": "Licence", "privacy": "Privacy",
+              "accessibility": "Accessibility", "disclaimer": "Disclaimer"}
+# Footer links, one home: (group label, ((text, href from the site root), ...)). site/index.html holds the same hrefs; main() checks it.
+FOOT_GROUPS = (
+    ("Explore", (("All genres A to Z", "genre/"), ("Data file (JSON)", "data/taxonomy.json"))),
+    ("Project", (("About", "about.html"), ("Method", "method.html"), ("FAQ", "faq.html"), ("Contribute", "about.html#contribute"))),
+    ("Legal", (("Licence: CC BY 4.0", "licence.html"), ("Privacy", "privacy.html"), ("Accessibility", "accessibility.html"), ("Disclaimer", "disclaimer.html"))),
+    ("GitHub", (("GitHub repository", REPO), ("Star on GitHub", REPO + "/stargazers"))),
+)
+
+
 def top(rel: str, cur: str) -> str:
     """Skip link, brand and main nav. cur: id of the page; 'az-sub' marks a genre page (section, not page)."""
-    items = [("tree", "Tree", rel or "./"), ("az", "A to Z", rel + "genre/"), ("about", "About", rel + "about.html"),
-             ("method", "Method", rel + "method.html"), ("licence", "Licence", rel + "licence.html"),
-             ("privacy", "Privacy", rel + "privacy.html"), ("accessibility", "Accessibility", rel + "accessibility.html"),
-             ("disclaimer", "Disclaimer", rel + "disclaimer.html")]
+    items = [("tree", "Tree", rel or "./"), ("az", "A to Z", rel + "genre/")] + [(i, INFO_LABEL[i], rel + i + ".html") for i in INFO_IDS]
     li = []
     for i, label, href in items:
         a = ' aria-current="page"' if i == cur else ' aria-current="true"' if (i, cur) == ("az", "az-sub") else ""
@@ -165,6 +189,19 @@ def top(rel: str, cur: str) -> str:
             f'<a class="site" href="{rel or "./"}">{MARK}<span><span class="nm">{SITE_NAME}</span> <small class="tag">{TAGLINE}</small></span></a>\n'
             f'<script>{TAG_FIT}</script>\n'
             '<nav class="main" aria-label="Main"><ul>' + "".join(li) + "</ul></nav>\n</header>\n")
+
+
+def crumbs_html(items: list) -> str:
+    """Breadcrumb row. items: (label html, href or None); the last item is the current page and has no link."""
+    li = "".join(f'<li><a href="{h}">{t}</a></li>\n' if h else f'<li aria-current="page">{t}</li>\n' for t, h in items)
+    return f'<nav class="crumbs" aria-label="Breadcrumb"><ol>\n{li}</ol></nav>\n'
+
+
+def pager_html(label: str, prev, nxt, mid=None) -> str:
+    """Back and next buttons. prev, nxt, mid: (text, href) or None. rel only on prev and next."""
+    a = lambda t, h, r="": '<a' + (' rel="' + r + '"' if r else "") + f' href="{h}">{t}</a>\n'
+    return (f'<nav class="pager" aria-label="{label}">\n' + (a("← Previous: " + escape(prev[0]), prev[1], "prev") if prev else "")
+            + (a(*mid) if mid else "") + (a("Next: " + escape(nxt[0]) + " →", nxt[1], "next") if nxt else "") + "</nav>\n")
 
 
 def alternates() -> str:
@@ -209,20 +246,20 @@ def head(title: str, desc: str, canon: str, extra: str = "", css: str = "../site
 
 
 def foot(rel: str) -> str:
-    return (
-        "<footer>\n"
-        f"<p>{NOT_AFFILIATED}</p>\n"
-        f"<p><a href=\"{REPO}\">GitHub repository</a> · <a href=\"{REPO}/stargazers\">Star on GitHub</a> · <a href=\"{rel}data/taxonomy.json\">Data file (JSON)</a> · "
-        f"<a href=\"{rel}licence.html\">Licence</a> · <a href=\"{rel}disclaimer.html\">Disclaimer</a></p>\n</footer>\n"
-    )
+    """Page footer: the not-affiliated note and the four link groups of FOOT_GROUPS."""
+    href = lambda h: h if h.startswith("http") else rel + h
+    grp = "".join(f'<div class="grp"><span class="gl">{g}</span>' + "".join(f'<a href="{href(h)}">{escape(t)}</a>' for t, h in ls) + "</div>\n"
+                  for g, ls in FOOT_GROUPS)
+    return f'<footer>\n<p>{NOT_AFFILIATED}</p>\n<nav aria-label="Site">\n{grp}</nav>\n</footer>\n'
 
 
-def page(title: str, desc: str, canon: str, cur: str, rel: str, h1: str, body: str, css: str, noindex: bool = False, ld=None) -> str:
-    return (head(title, desc, canon, css=css, noindex=noindex, extra=ld_script(ld) if ld else "") + "<body>\n" + top(rel, cur)
-            + f"<main id=\"main\">\n<h1>{h1}</h1>\n{body}</main>\n{foot(rel)}</body>\n</html>\n")
-
-
-INFO_IDS = ("about", "method", "licence", "privacy", "accessibility", "disclaimer")   # the information pages, in menu order
+def page(title: str, desc: str, canon: str, cur: str, rel: str, h1: str, body: str, css: str, noindex: bool = False, ld=None,
+         crumbs=None, pager: str = "") -> str:
+    """ld: one JSON-LD object or a list. crumbs: crumbs_html items, or None (404). The pager ends the main content."""
+    lds = ld if isinstance(ld, list) else [ld] if ld else []
+    return (head(title, desc, canon, css=css, noindex=noindex, extra="".join(ld_script(x) for x in lds)) + "<body>\n" + top(rel, cur)
+            + (crumbs_html(crumbs) if crumbs else "")
+            + f"<main id=\"main\">\n<h1>{h1}</h1>\n{body}{pager}</main>\n{foot(rel)}</body>\n</html>\n")
 
 
 def md_page(path: Path) -> str:
@@ -271,8 +308,115 @@ FORMS = (
 )
 
 
+def faq_items(doc: dict, nodes: dict, parents) -> list:
+    """The FAQ, one list: (question, answer as HTML). The page and its FAQPage JSON-LD both come from it.
+    Each fact is from README.md, docs/ or DISCLAIMER.md; every count comes from the data."""
+    f = lambda n: f"{n:,}"
+    nn, nl, na = len(nodes), len(doc["links"]), len(doc["aliases"])
+    conf = {c: sum(1 for l in doc["links"] if l["confidence"] == c) for c in ("high", "medium", "low")}
+    hand = sum(1 for l in doc["links"] if l["source"] == "hand")
+    tag = sum(1 for n in nodes.values() if n["tag_level"])
+    multi = sum(1 for ls in parents.values() if len({l["parent"] for l in ls}) >= 2)
+    a = lambda href, t: f'<a href="{href}">{t}</a>'
+    doc_ = lambda path, t: a(f"{REPO}/blob/main/{path}", t)
+    forms = "".join(f'<li>{a(REPO + "/issues/new?template=" + t, n)}: {d}.</li>' for t, n, d in FORMS[:4])
+    return [
+        ("What is Genre Branch?",
+         f"<p>Genre Branch is an open map of {f(nn)} music genres and subgenres. It holds {f(nl)} parent links, and each link names its source.</p>"
+         f"<p>It has a {a('./', 'tree viewer')}, one page for each genre and data files in JSON and CSV. Read the {a('about.html', 'About page')} for more.</p>"),
+        ("Where does the data come from?",
+         "<p>Genre names come from MusicBrainz and Discogs. Parent links come from Wikidata, MusicBrainz and Discogs.</p>"
+         f"<p>A person added {f(hand)} links by hand. Each one names a public page that states the link.</p>"
+         f"<p>Read the {a('method.html', 'Method page')} and {doc_('docs/sources.md', 'Sources')}.</p>"),
+        ("What is a main genre?",
+         f"<p>A main genre is a good value for the genre tag of a music file. {f(tag)} genres are marked as main genres.</p>"
+         "<p>A person decided which genres count, and one rule applies to all of them. Your use can need a different cut. "
+         f"The data field is <code>tag_level</code>. See the {doc_('docs/data-guide.md', 'data guide')}.</p>"),
+        ("Why can a genre have more than one parent?",
+         f"<p>The data is a directed graph, not a strict tree. {f(multi)} genres have two or more different parents.</p>"
+         "<p>Sources can name different parents. This project keeps all of them. The tree viewer draws each genre once, under its most confident parent. "
+         "The genre page lists every parent with its sources.</p>"),
+        ("How sure is a parent link?",
+         "<p>Each link has a basis and a confidence level.</p><ul class=\"plain\">"
+         "<li><strong>Sourced:</strong> the source states the link. <strong>Derived:</strong> this project computed the link from source data.</li>"
+         f"<li><strong>High ({f(conf['high'])}):</strong> a source states the link.</li>"
+         f"<li><strong>Medium ({f(conf['medium'])}):</strong> a chain of two Wikidata statements.</li>"
+         f"<li><strong>Low ({f(conf['low'])}):</strong> a statistic from Discogs. Co-occurrence does not state a hierarchy.</li></ul>"
+         f"<p>Read the {a('method.html', 'Method page')}.</p>"),
+        ("What do the marks in the tree and the circles in the cloud mean?",
+         "<ul class=\"plain\"><li><strong>Filled dot:</strong> a main genre. <strong>Hollow dot:</strong> a genre that is not a main genre.</li>"
+         "<li><strong>Large dot with a plus sign:</strong> the genre has subgenres and is closed. <strong>Minus sign:</strong> it is open.</li>"
+         "<li><strong>Solid line:</strong> the parent comes from Wikidata or MusicBrainz. <strong>Dashed line:</strong> the parent comes from Discogs.</li>"
+         "<li><strong>Cloud:</strong> each genre is one dot. A circle holds a genre and its subgenres. Each large circle is one top genre.</li></ul>"
+         f"<p>See {doc_('docs/viewer.md#reading-the-tree', 'Reading the tree')} in the viewer guide.</p>"),
+        ("Why is a genre under a parent that I do not agree with?",
+         "<p>Genre classification is a matter of opinion. A link here is a statement by a source or a statistic. It is not an authority on what a genre is.</p>"
+         "<p>A Discogs link comes from a count of releases. Wikidata contains errors, and this project passes them on. "
+         "A hand link is the judgement of the maintainers.</p>"
+         f"<p>If you have a public source, report it. See the next question and the {a('disclaimer.html', 'Disclaimer')}.</p>"),
+        ("A genre or a link is wrong or missing: how do I report it?",
+         f"<p>Use a form on GitHub. You need a GitHub account. Each report is public, and each one needs a public source. A maintainer reads each report.</p>"
+         f"<ul class=\"plain\">{forms}</ul>"
+         "<p>Many links come from Wikidata. A fix there also helps every other user of Wikidata. "
+         "A change in this data appears at the next data release, not when a maintainer merges it.</p>"
+         f"<p>Read {a('about.html#contribute', 'Contribute')} and {doc_('CONTRIBUTING.md', 'CONTRIBUTING.md')}.</p>"),
+        ("Can I use the data in my own app, also a commercial one?",
+         "<p>Yes. The data, the schema and the documents are CC BY 4.0. The code is MIT. The licence asks for credit and nothing more. "
+         "CC BY 4.0 does not bar commercial use.</p>"
+         "<p>This answer is short and is not the licence. Read the licence text. The data comes as is, with no warranty, and it is no advice. "
+         f"Read the {a('licence.html', 'Licence page')} and the {a('disclaimer.html', 'Disclaimer')} before you rely on it.</p>"),
+        ("How do I give credit?",
+         f"<p>Use the line on the {a('licence.html', 'Licence page')}:</p>"
+         f"<blockquote><p>Genre data from {a(REPO, 'Genre Branch')}, licensed {a(LICENCE_URL, 'CC BY 4.0')}. Built from MusicBrainz, Discogs and Wikidata (CC0).</p></blockquote>"
+         "<p>The source data is CC0 and asks for no credit. This project gives credit anyway. "
+         f"The repository also has a {doc_('CITATION.cff', 'citation file')}.</p>"),
+        ("Which file do I download, and how do I pin a version?",
+         "<ul class=\"plain\"><li>"
+         f"{a('data/taxonomy.json', 'taxonomy.json')} holds everything. {a('schema/taxonomy.schema.json', 'taxonomy.schema.json')} is its JSON Schema.</li>"
+         f"<li>For a spreadsheet, use {a('data/nodes.csv', 'nodes.csv')}, {a('data/links.csv', 'links.csv')} and {a('data/aliases.csv', 'aliases.csv')}.</li></ul>"
+         "<p>To pin a version, read the file at a release tag in the repository, and compare the <code>tree_version</code> field. "
+         "Keys are stable and never reused, unless a major release says otherwise. "
+         f"Read {doc_('docs/data-guide.md#versions-and-pinning', 'Versions and pinning')}.</p>"),
+        ("How do I match the genre tags of my music files to this data?",
+         f"<p>Use the aliases. The data holds {f(na)} name spellings. Each one has a normal form in the <code>normal</code> field.</p>"
+         "<ol><li>Make the normal form of your tag: normalise the text (Unicode NFKC), use lower case, change \"&amp;\" to \"and\", and keep only letters and digits.</li>"
+         "<li>Look it up in the <code>normal</code> field of the aliases. The result is a genre key.</li>"
+         "<li>To get a main genre, walk up the parents until a genre is marked as a main genre.</li></ol>"
+         "<p>One spelling can map to more than one genre in a later release, so handle a list. Some common spellings have no alias yet. "
+         f"See {doc_('docs/data-guide.md#normal-form-for-alias-lookup', 'Normal form for alias lookup')}.</p>"),
+        ("How often does the data change?",
+         "<p>The documents give no fixed release schedule. Each release adds an entry to the "
+         f"{doc_('CHANGELOG.md', 'changelog')} with the version, the counts and the <code>tree_version</code>.</p>"
+         "<p>The version number shows the size of a change. A major version means that a key is removed or renamed, or that the schema breaks. "
+         "A minor version adds genres, links or aliases. A patch corrects data. "
+         f"The site and the files can also change, move or go offline without notice. See the {a('disclaimer.html', 'Disclaimer')}.</p>"),
+        ("Is there an API?",
+         "<p>The documents describe no API. The data are static files. Download them, or read them from the repository or from this site.</p>"
+         f"<p>See the {doc_('README.md#use-the-data', 'examples')} in the README. They load the JSON file in Python, JavaScript and with <code>curl</code>.</p>"),
+        ("Is the project affiliated with MusicBrainz, Discogs or Wikidata?",
+         "<p>No. The project has no tie to Discogs, MetaBrainz or MusicBrainz, the Wikimedia Foundation or Wikidata, or any other named service. "
+         "None of them checked or endorsed it.</p>"
+         f"<p>The names are trademarks of their owners. This project uses them only to say where data comes from. See the {a('disclaimer.html', 'Disclaimer')}.</p>"),
+        ("Does the site track me?",
+         "<p>No. The site has no analytics, no tracker, no cookies and no account. The viewer keeps your look options in your browser only.</p>"
+         "<p>GitHub Pages hosts the site, and GitHub can log technical data, such as your IP address. A link to another site loads only when you open it. "
+         f"See the {a('privacy.html', 'Privacy page')}.</p>"),
+        ("Can an LLM tool use the data, and did LLM tools help to make the project?",
+         f"<p>Yes to both. {a('llms.txt', 'llms.txt')} and {a('llms-full.txt', 'llms-full.txt')} give a model the whole project.</p>"
+         "<p>Software tools, LLM tools included, helped to write the code and the documents and to find sources. A maintainer accepted each change. Errors are possible. "
+         "Automatic checks test the data format and the viewer. They do not test if a genre link is true.</p>"
+         f"<p>An answer from an AI tool is not a source. See the {a('disclaimer.html', 'Disclaimer')} and {doc_('CONTRIBUTING.md#a-request-not-a-condition', 'a request, not a condition')}.</p>"),
+    ]
+
+
+def plain(html_: str) -> str:
+    """Text of an HTML snippet, for JSON-LD."""
+    t = re.sub(r"</(p|li)>", " ", html_)
+    return re.sub(r"\s+", " ", unescape(re.sub(r"<[^>]+>", "", t))).strip()
+
+
 def info_pages(doc: dict, nodes: dict, parents, kids) -> dict:
-    """The five information pages: id -> (title, description, h1, body). Every count comes from the data."""
+    """The information pages: id -> (title, description, h1, body). Every count comes from the data."""
     f = lambda n: f"{n:,}"
     nn, nl = len(nodes), len(doc["links"])
     conf = {c: sum(1 for l in doc["links"] if l["confidence"] == c) for c in ("high", "medium", "low")}
@@ -343,6 +487,9 @@ def info_pages(doc: dict, nodes: dict, parents, kids) -> dict:
 </ul>
 <p>Details: {a(REPO + "/blob/main/docs/sources.md", "Sources")} and {a(REPO + "/blob/main/docs/data-guide.md", "Data guide")}.</p>
 """)
+    qa = faq_items(doc, nodes, parents)
+    P["faq"] = (f"FAQ: {len(qa)} questions and answers", f"Answers to {len(qa)} questions about Genre Branch: sources, confidence, reuse and credit, matching tags, reports, privacy and LLM tools.", "Frequently asked questions",
+                "".join(f"<h2>{escape(q)}</h2>\n{ans}\n" for q, ans in qa))
     P["licence"] = ("Licence: CC BY 4.0 data, MIT code", "Genre Branch data is CC BY 4.0 and the code is MIT. How to give credit, and the licences of the MusicBrainz, Discogs and Wikidata source data.", "Licence", f"""\
 <p>© 2026 Genre Branch contributors</p>
 <ul class="plain">
@@ -579,6 +726,24 @@ def main() -> int:
     PAGES.append((vt, vd, BASE))
     ordered = sorted(nodes.values(), key=lambda n: (fold(n["name"]), n["key"]))
 
+    # A to Z order: letter groups, "#" last. The pager of a genre page follows it.
+    groups = defaultdict(list)
+    for n in ordered:
+        c = fold(n["name"])[:1].upper()
+        groups[c if c.isalpha() else "#"].append(n)
+    letters = sorted(groups, key=lambda c: (c == "#", c))
+    az_order = [n for c in letters for n in groups[c]]
+    az_pos = {n["key"]: i for i, n in enumerate(az_order)}
+    letter_of = {n["key"]: c for c in letters for n in groups[c]}
+    lid = lambda c: "0" if c == "#" else c
+    AZ_NAME = "All genres A to Z"
+
+    # The viewer footer must hold the same links as FOOT_GROUPS (one list, two homes).
+    vfoot = re.search(r'<nav aria-label="Site">(.*?)</nav>', index_src, re.S)
+    vh = re.findall(r'<a href="([^"]+)"', vfoot.group(1)) if vfoot else []
+    if vh != [h for _, ls in FOOT_GROUPS for _, h in ls]:
+        sys.exit("error: the footer links of site/index.html differ from FOOT_GROUPS in tools/build_site.py")
+
     # ---- genre pages ----
     for n in ordered:
         key, name = n["key"], n["name"]
@@ -598,15 +763,13 @@ def main() -> int:
         if same:
             term["sameAs"] = same
         crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement":
-                  [{"@type": "ListItem", "position": 1, "name": SITE_NAME, "item": BASE}] +
-                  [{"@type": "ListItem", "position": i + 2, "name": nodes[k]["name"], "item": page_url(k)} for i, k in enumerate(path)]}
+                  [{"@type": "ListItem", "position": 1, "name": SITE_NAME, "item": BASE},
+                   {"@type": "ListItem", "position": 2, "name": AZ_NAME, "item": BASE + "genre/"}] +
+                  [{"@type": "ListItem", "position": i + 3, "name": nodes[k]["name"], "item": page_url(k)} for i, k in enumerate(path)]}
         extra = ld_script(term) + ld_script(crumbs)
 
-        h = [head(title, desc, canon, extra), "<body>\n", top("../", "az-sub"), "<main id=\"main\">\n",
-             "<nav class=\"crumbs\" aria-label=\"Breadcrumb\"><ol>\n<li><a href=\"../\">Home</a></li>\n"]
-        for k in path[:-1]:
-            h.append(f"<li><a href=\"{url_key(k)}.html\">{escape(nodes[k]['name'])}</a></li>\n")
-        h.append(f"<li aria-current=\"page\">{escape(name)}</li>\n</ol></nav>\n")
+        cr = [("Home", "../"), (AZ_NAME, "./")] + [(escape(nodes[k]["name"]), f"{url_key(k)}.html") for k in path[:-1]] + [(escape(name), None)]
+        h = [head(title, desc, canon, extra), "<body>\n", top("../", "az-sub"), crumbs_html(cr), "<main id=\"main\">\n"]
         h.append(f"<h1>{escape(name)}</h1>\n<div class=\"key\">{escape(key)}</div>\n")
 
         h.append("<h2>Parent genres</h2>\n")
@@ -651,23 +814,24 @@ def main() -> int:
                  f"<p><a class=\"btn\" href=\"{escape(sug, quote=True)}\">Suggest a parent for this genre</a> "
                  f"<a href=\"{REPO}/issues/new/choose\">Report another problem</a></p>\n"
                  "<p class=\"small\">You need a GitHub account. Each suggestion needs a public source.</p>\n")
+        i = az_pos[key]
+        pv, nx = (az_order[i - 1] if i else None), (az_order[i + 1] if i + 1 < len(az_order) else None)
+        h.append(pager_html("Previous and next genre", pv and (pv["name"], f"{url_key(pv['key'])}.html"), nx and (nx["name"], f"{url_key(nx['key'])}.html"),
+                            (f"Back to A to Z, letter {escape(letter_of[key])}", f"./#l-{lid(letter_of[key])}")))
         h.append(f"</main>\n{foot('../')}</body>\n</html>\n")
         (out / "genre" / f"{key}.html").write_text("".join(h), encoding="utf-8")
 
     # ---- A to Z index ----
-    groups = defaultdict(list)
-    for n in ordered:
-        c = fold(n["name"])[:1].upper()
-        groups[c if c.isalpha() else "#"].append(n)
-    letters = sorted(groups, key=lambda c: (c == "#", c))
     idx_desc = (f"All {len(nodes):,} music genres and subgenres in {SITE_NAME}, from A to Z. {n_tag} are main genres. "
                 "Each page lists parents, subgenres, aliases and sources.")
     # CollectionPage: the page is a list. Its main entity is the term set that each genre page names in inDefinedTermSet.
     az_ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": f"All {len(nodes):,} music genres, A to Z", "description": idx_desc,
              "url": BASE + "genre/", "isPartOf": ref_site, "inLanguage": "en",
              "mainEntity": {"@type": "DefinedTermSet", "@id": SET_ID, "name": doc["name"], "url": BASE + "genre/"}}
-    h = [head(f"All {len(nodes):,} music genres A to Z | {SITE_NAME}", idx_desc, BASE + "genre/", ld_script(az_ld)),
-         "<body>\n", top("../", "az"), "<main id=\"main\">\n",
+    az_crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": SITE_NAME, "item": BASE}, {"@type": "ListItem", "position": 2, "name": AZ_NAME, "item": BASE + "genre/"}]}
+    h = [head(f"All {len(nodes):,} music genres A to Z | {SITE_NAME}", idx_desc, BASE + "genre/", ld_script(az_ld) + ld_script(az_crumbs)),
+         "<body>\n", top("../", "az"), crumbs_html([("Home", "../"), (AZ_NAME, None)]), "<main id=\"main\">\n",
          f"<h1>All {len(nodes):,} music genres, A to Z</h1>\n<p>Main genres are marked <span class=\"pill\">main</span>. "
          "Open a genre for its parents, subgenres and links, or use the <a href=\"../\">tree viewer</a>.</p>\n",
          "<ul class=\"az\">" + "".join(f"<li><a href=\"#l-{'0' if c == '#' else c}\">{escape(c)}</a></li>" for c in letters) + "</ul>\n"]
@@ -681,10 +845,23 @@ def main() -> int:
     (out / "genre" / "index.html").write_text("".join(h), encoding="utf-8")
 
     # ---- information pages ----
-    for pid, (t, d, h1, body) in info_pages(doc, nodes, parents, kids).items():
+    info = info_pages(doc, nodes, parents, kids)
+    qa = faq_items(doc, nodes, parents)
+    for ix, pid in enumerate(INFO_IDS):
+        t, d, h1, body = info[pid]
         ld = {"@context": "https://schema.org", "@type": "AboutPage" if pid == "about" else "WebPage", "name": f"{t} | {SITE_NAME}",
               "description": d, "url": BASE + f"{pid}.html", "isPartOf": ref_site, "inLanguage": "en"}
-        (out / f"{pid}.html").write_text(page(f"{t} | {SITE_NAME}", d, BASE + f"{pid}.html", pid, "", h1, body, "site.css", ld=ld), encoding="utf-8")
+        lds = [ld]
+        if pid == "faq":   # same list as the page body
+            lds.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+                {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": plain(ans)}} for q, ans in qa]})
+        lds.append({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": SITE_NAME, "item": BASE},
+            {"@type": "ListItem", "position": 2, "name": INFO_LABEL[pid], "item": BASE + f"{pid}.html"}]})
+        prev = ("Tree", "./") if ix == 0 else (INFO_LABEL[INFO_IDS[ix - 1]], f"{INFO_IDS[ix - 1]}.html")
+        nxt = (AZ_NAME, "genre/") if ix == len(INFO_IDS) - 1 else (INFO_LABEL[INFO_IDS[ix + 1]], f"{INFO_IDS[ix + 1]}.html")
+        (out / f"{pid}.html").write_text(page(f"{t} | {SITE_NAME}", d, BASE + f"{pid}.html", pid, "", h1, body, "site.css", ld=lds,
+                                              crumbs=[("Home", "./"), (INFO_LABEL[pid], None)], pager=pager_html("Previous and next page", prev, nxt)), encoding="utf-8")
 
     # ---- 404 (any depth: absolute paths) ----
     nf = page(f"Page not found | {SITE_NAME}", "This page does not exist. Use the tree viewer or the A to Z list to find a music genre on Genre Branch.", BASE + "404.html", "", "/", "Page not found",

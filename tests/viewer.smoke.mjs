@@ -18,7 +18,7 @@ const HUES = { chalk: 'rgb(244, 242, 236)', frost: 'rgb(232, 240, 247)', slate: 
 // WCAG contrast from two #rrggbb strings.
 const lum = (h) => { const c = h.trim().slice(1).match(/../g).map((x) => parseInt(x, 16) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
 const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
-const INFO = ['about', 'method', 'licence', 'privacy', 'accessibility', 'disclaimer'];
+const INFO = ['about', 'method', 'faq', 'licence', 'privacy', 'accessibility', 'disclaimer'];
 const HOSTS = { Wikipedia: 'www.wikidata.org', Wikidata: 'www.wikidata.org', MusicBrainz: 'musicbrainz.org', Discogs: 'www.discogs.com', 'Beatport search': 'www.beatport.com' };
 
 // A page that records console errors, page errors and non-local requests.
@@ -249,8 +249,8 @@ async function run(name, type) {
       });
       ok(f.inFoot && !f.inHead && f.above, 'footer: the counts line is in the footer, above the links, and the header has none');
       ok(f.text.startsWith(GENRES.toLocaleString('en-US') + ' genres'), `footer: the counts line starts with the genre count from the data (${f.text.slice(0, 40)})`);
-      ok(f.hrefs.length === 11 && ['genre/', 'data/taxonomy.json', 'about.html', 'method.html', 'about.html#contribute', 'licence.html', 'privacy.html', 'accessibility.html', 'disclaimer.html'].every((h) => f.hrefs.includes(h))
-        && f.hrefs.filter((h) => h.startsWith('https://github.com/genrebranch/music-genre-taxonomy')).length === 2, `footer: all 11 links are present (${f.hrefs.length})`);
+      ok(f.hrefs.length === 12 && ['genre/', 'data/taxonomy.json', 'about.html', 'method.html', 'faq.html', 'about.html#contribute', 'licence.html', 'privacy.html', 'accessibility.html', 'disclaimer.html'].every((h) => f.hrefs.includes(h))
+        && f.hrefs.filter((h) => h.startsWith('https://github.com/genrebranch/music-genre-taxonomy')).length === 2, `footer: all 12 links are present (${f.hrefs.length})`);
       ok(f.navLabel === 'Site' && f.labels.join(',') === 'Explore,Project,Legal,GitHub', `footer: the nav has four group labels (${f.labels.join(',')})`);
       ok(f.note, 'footer: the not-affiliated note is on the counts line');
       ok(f.link === f.nm && f.step === f.nm, `footer links and path steps share the site name type (${f.nm})`);
@@ -472,6 +472,99 @@ async function run(name, type) {
       await page.goto(BASE + '/about.html');
       ok((await page.evaluate(() => parseFloat(getComputedStyle(document.body).fontSize))) > 20, 'stored text size Largest enlarges a generated page');
       await page.evaluate(() => { localStorage.removeItem('hue'); localStorage.removeItem('fs'); });
+    }
+
+    { // navigation of the generated pages: FAQ, breadcrumbs, pager, footer, link type, overflow, contrast
+      const crumbPages = INFO.map((i) => `/${i}.html`).concat(['/genre/']);
+      const r = await page.goto(BASE + '/faq.html');
+      const fq = await page.evaluate(() => ({ h1: document.querySelectorAll('h1').length, h2: [...document.querySelectorAll('main h2')].map((e) => e.textContent),
+        ld: [...document.querySelectorAll('script[type="application/ld+json"]')].map((x) => JSON.parse(x.textContent)) }));
+      const fl = fq.ld.find((j) => j['@type'] === 'FAQPage');
+      ok(r.status() === 200 && fq.h1 === 1 && fq.h2.length >= 12, `faq.html: 200, one h1, ${fq.h2.length} questions as h2 (12 needed)`);
+      ok(fl && fl.mainEntity.length === fq.h2.length && fl.mainEntity[0].name === fq.h2[0] && fl.mainEntity.every((q, k) => q.name === fq.h2[k] && q.acceptedAnswer.text.length > 20),
+        `faq.html: FAQPage JSON-LD holds the same ${fl ? fl.mainEntity.length : 0} questions as the h2 headings, in order, each with an answer`);
+      const r404 = await page.goto(BASE + '/404.html');
+      ok(r404.status() === 200 && (await page.locator('nav[aria-label="Breadcrumb"]').count()) === 0, '404.html has no breadcrumb row');
+      for (const u of crumbPages) {
+        await page.goto(BASE + u);
+        const c = await page.evaluate(() => { const n = document.querySelectorAll('nav[aria-label="Breadcrumb"]'), li = n[0] ? [...n[0].querySelectorAll('ol > li')] : [], last = li[li.length - 1];
+          return { n: n.length, items: li.length, ordered: !!n[0] && !!n[0].querySelector('ol'), cur: last && last.getAttribute('aria-current'), lastLink: last ? last.querySelectorAll('a').length : -1,
+            others: li.slice(0, -1).every((x) => x.querySelectorAll('a').length === 1 && !x.hasAttribute('aria-current')), after: n[0] ? !!(document.querySelector('header').compareDocumentPosition(n[0]) & Node.DOCUMENT_POSITION_FOLLOWING) : false }; });
+        ok(c.n === 1 && c.ordered && c.items === 2 && c.cur === 'page' && c.lastLink === 0 && c.others && c.after, `${u}: one breadcrumb row after the header, Home then the page, last item is the current page with no link`);
+      }
+      await page.goto(BASE + '/genre/techno.html');
+      const sep = await page.evaluate(() => getComputedStyle(document.querySelector('nav[aria-label="Breadcrumb"] li + li'), '::before').content);
+      ok(sep === '"\u203a"', `breadcrumb: the separator between two steps is one angle mark (${sep})`);
+      const gc = await page.evaluate(() => ({ items: [...document.querySelectorAll('nav[aria-label="Breadcrumb"] li')].map((x) => x.textContent.trim()), h1: document.querySelector('h1').textContent,
+        last: document.querySelector('nav[aria-label="Breadcrumb"] li:last-child').getAttribute('aria-current') }));
+      ok(gc.items.length >= 3 && gc.items[0] === 'Home' && gc.items[1] === 'All genres A to Z' && gc.items[gc.items.length - 1] === gc.h1 && gc.last === 'page', `genre page breadcrumb: ${gc.items.join(' > ')}`);
+
+      // pager of the information pages: menu order, first = Tree, last = A to Z; each target answers 200
+      for (const [ix, i] of INFO.entries()) {
+        await page.goto(BASE + `/${i}.html`);
+        const pg = await page.evaluate(() => { const n = document.querySelectorAll('main nav.pager'), a = (r) => n[0] && n[0].querySelector(`a[rel="${r}"]`);
+          return { n: n.length, prev: a('prev') && a('prev').getAttribute('href'), next: a('next') && a('next').getAttribute('href'), pt: a('prev') && a('prev').textContent, nt: a('next') && a('next').textContent,
+            end: !!n[0] && n[0].nextElementSibling === null }; });
+        const wp = ix === 0 ? './' : `${INFO[ix - 1]}.html`, wn = ix === INFO.length - 1 ? 'genre/' : `${INFO[ix + 1]}.html`;
+        ok(pg.n === 1 && pg.prev === wp && pg.next === wn && pg.end, `${i}.html: pager goes to ${wp} and ${wn}, at the end of the main content`);
+        ok(pg.pt.startsWith('← Previous: ') && pg.nt.startsWith('Next: ') && pg.nt.endsWith(' →'), `${i}.html: pager text is "${pg.pt}" and "${pg.nt}"`);
+        const codes = [];
+        for (const h of [pg.prev, pg.next]) codes.push((await page.request.get(new URL(h, BASE + `/${i}.html`).href)).status());
+        ok(codes.every((c) => c === 200), `${i}.html: the pager targets answer ${codes.join(', ')}`);
+      }
+      // pager of a genre page: neighbours in A to Z order, read from the A to Z page; back link at the letter
+      await page.goto(BASE + '/genre/');
+      const az = await page.evaluate(() => [...document.querySelectorAll('main ul.cols')].flatMap((ul) => [...ul.querySelectorAll('li > a')].map((a) => ({ href: a.getAttribute('href'), name: a.textContent, letter: ul.previousElementSibling.id }))));
+      for (const ix of [0, 1, Math.floor(az.length / 2), az.length - 2, az.length - 1]) {
+        await page.goto(BASE + '/genre/' + az[ix].href);
+        const g = await page.evaluate(() => { const n = document.querySelector('main nav.pager'), at = (s) => n.querySelector(s) && n.querySelector(s).getAttribute('href');
+          return { prev: at('a[rel="prev"]'), next: at('a[rel="next"]'), back: [...n.querySelectorAll('a:not([rel])')].map((a) => a.getAttribute('href')), pt: n.querySelector('a[rel="prev"]') && n.querySelector('a[rel="prev"]').textContent }; });
+        ok(g.prev === (ix ? az[ix - 1].href : null) && g.next === (ix < az.length - 1 ? az[ix + 1].href : null) && g.back.length === 1 && g.back[0] === './#' + az[ix].letter,
+          `genre page ${az[ix].href}: pager links to its A to Z neighbours and back to letter ${az[ix].letter}`);
+        if (g.prev) ok(g.pt === '← Previous: ' + az[ix - 1].name, `genre page ${az[ix].href}: previous button names ${az[ix - 1].name}`);
+      }
+
+      // footer: the page footer and the viewer footer hold the same links and labels
+      const ft = () => page.evaluate(() => ({ hrefs: [...document.querySelectorAll('footer nav[aria-label="Site"] a')].map((a) => a.href), labels: [...document.querySelectorAll('footer nav .gl')].map((e) => e.textContent),
+        note: document.querySelector('footer').textContent.includes('Not affiliated with') }));
+      await page.goto(BASE + '/'); const vf = await ft();
+      for (const u of ['/about.html', '/faq.html', '/genre/techno.html', '/genre/', '/404.html']) {
+        await page.goto(BASE + u); const pf = await ft();
+        ok(JSON.stringify(pf.hrefs) === JSON.stringify(vf.hrefs) && pf.labels.join() === vf.labels.join() && pf.labels.join() === 'Explore,Project,Legal,GitHub' && pf.note, `${u}: page footer holds the same ${pf.hrefs.length} links in the same four groups as the viewer footer, and the note`);
+      }
+
+      // one link type: menu, breadcrumb, pager, footer match the brand name; hover changes a menu link
+      await page.goto(BASE + '/faq.html');
+      const ty = await page.evaluate(() => { const cs = (e) => { const c = getComputedStyle(e); return c.fontWeight + '|' + (parseFloat(c.letterSpacing) / parseFloat(c.fontSize)).toFixed(2) + 'em'; };
+        const q = (s) => document.querySelector(s); return { nm: cs(q('.nm')), menu: cs(q('nav.main a')), crumb: cs(q('nav.crumbs a')), pager: cs(q('.pager a')), foot: cs(q('footer nav a')) }; });
+      ok(ty.menu === ty.nm && ty.crumb === ty.nm && ty.pager === ty.nm && ty.foot === ty.nm, `menu, breadcrumb, pager and footer links share the name type (${ty.nm})`);
+      const one = await page.evaluate(() => { const t = [...document.querySelectorAll('nav.main li a')].map((a) => Math.round(a.getBoundingClientRect().top)); return { n: t.length, rows: new Set(t).size }; });
+      ok(one.n === 2 + INFO.length && one.rows === 1, `menu: ${one.n} items in one row at 1280 px`);
+      const sty = () => page.evaluate(() => { const c = getComputedStyle(document.querySelector('nav.main li a')); return [c.color, c.backgroundColor, c.boxShadow].join('|'); });
+      await page.mouse.move(0, 600); const h0 = await sty();
+      const bb = await page.locator('nav.main li a').first().boundingBox(); await page.mouse.move(bb.x + bb.width / 2, bb.y + bb.height / 2); await page.waitForTimeout(150);
+      const h1 = await sty(); await page.mouse.move(0, 600);
+      ok(h0 !== h1, `menu link: hover changes colour, background or outline (${h0} -> ${h1})`);
+
+      // 390 px: no horizontal overflow; menu inside the screen; pager buttons 44 px high
+      await page.setViewportSize({ width: 390, height: 800 });
+      for (const u of ['/faq.html', '/about.html', '/genre/techno.html', '/genre/']) {
+        await page.goto(BASE + u);
+        const o = await page.evaluate(() => ({ w: document.documentElement.scrollWidth, iw: window.innerWidth, menu: Math.max(...[...document.querySelectorAll('nav.main a')].map((a) => a.getBoundingClientRect().right)),
+          pager: Math.min(...[...document.querySelectorAll('.pager a')].map((a) => a.getBoundingClientRect().height).concat([99])) }));
+        ok(o.w <= o.iw && o.menu <= o.iw && o.pager >= 44, `${u} at 390 px: no horizontal overflow (${o.w} of ${o.iw}), menu inside, pager buttons ${Math.round(o.pager)} px high`);
+      }
+      await page.setViewportSize({ width: 1280, height: 800 });
+
+      // high contrast dark: breadcrumb and pager link text keep 7:1 against the page background
+      await page.goto(BASE + '/faq.html'); await page.evaluate(() => localStorage.setItem('hue', 'hcd'));
+      const hx = (c) => '#' + c.match(/\d+/g).slice(0, 3).map((v) => (+v).toString(16).padStart(2, '0')).join('');
+      for (const u of ['/faq.html', '/genre/techno.html']) {
+        await page.goto(BASE + u);
+        const k = await page.evaluate(() => ({ bg: getComputedStyle(document.body).backgroundColor, crumb: getComputedStyle(document.querySelector('nav.crumbs a')).color, pager: getComputedStyle(document.querySelector('.pager a')).color }));
+        ok(k.bg === HUES.hcd && ratio(hx(k.crumb), hx(k.bg)) >= 7 && ratio(hx(k.pager), hx(k.bg)) >= 7, `${u} in high contrast dark: breadcrumb ${ratio(hx(k.crumb), hx(k.bg)).toFixed(1)}:1 and pager ${ratio(hx(k.pager), hx(k.bg)).toFixed(1)}:1 (7 needed)`);
+      }
+      await page.evaluate(() => localStorage.removeItem('hue'));
     }
 
     // data failure message (its own errors are expected)
@@ -834,7 +927,7 @@ async function run(name, type) {
     { // meta data: one page of each type has its own title and description, the live canonical, JSON-LD that parses
       const LIVE = 'https://genrebranch.com';
       const DATA = JSON.parse(readFileSync(new URL('../data/taxonomy.json', import.meta.url), 'utf8'));
-      const types = { viewer: '/', genre: '/genre/techno.html', 'a-z': '/genre/', about: '/about.html', method: '/method.html', licence: '/licence.html', privacy: '/privacy.html', accessibility: '/accessibility.html', disclaimer: '/disclaimer.html' };
+      const types = { viewer: '/', genre: '/genre/techno.html', 'a-z': '/genre/', about: '/about.html', method: '/method.html', faq: '/faq.html', licence: '/licence.html', privacy: '/privacy.html', accessibility: '/accessibility.html', disclaimer: '/disclaimer.html' };
       const mp = await browser.newPage();
       const seen = { title: new Map(), description: new Map() };
       for (const [type, path] of Object.entries(types)) {

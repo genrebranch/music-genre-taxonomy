@@ -99,7 +99,10 @@ The viewer remembers your choice in the local storage of your browser. The genre
 
 - **Deep link:** add `?g=<key>` to the viewer address. The viewer opens that genre. Example: `?g=acid-house`.
 - **Genre page:** each genre has one static page at `genre/<key>.html`. These pages give search engines one address per genre.
-- **Information pages:** `about.html`, `method.html`, `licence.html`, `privacy.html`, `accessibility.html` and `disclaimer.html`. The viewer footer and the menu on every generated page link to them.
+- **Information pages:** `about.html`, `method.html`, `faq.html`, `licence.html`, `privacy.html`, `accessibility.html` and `disclaimer.html`. The viewer footer and the menu on every generated page link to them. `faq.html` answers common questions and links to the page or file that holds the detail.
+- **Breadcrumbs:** each generated page, except the 404 page, shows a path under the header. The last item is the current page and is not a link. A genre page shows Home, All genres A to Z, the parents and the genre.
+- **Back and next:** an information page ends with two buttons, in menu order. The first page goes back to the tree. The last page goes on to the A to Z page. A genre page has buttons for the genres before and after it in A to Z order, and a link to its letter on the A to Z page.
+- **Footer:** the generated pages show the same four link groups as the viewer footer. The list is in `tools/build_site.py`. The build stops if `site/index.html` has other links.
 
 ## Privacy
 
