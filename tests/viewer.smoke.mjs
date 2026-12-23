@@ -855,7 +855,13 @@ async function run(name, type) {
     ok(fh.length > 0 && fh.every((h) => h >= 24), `mobile: footer links are at least 24 px high (${Math.round(Math.min(...fh))})`);
     ok(await m.evaluate(() => { const f = document.querySelector('footer.foot'), n = f.querySelector('nav'), t = f.querySelector('.foot-top'); return f.scrollWidth > f.clientWidth && f.getBoundingClientRect().height < 56 && Math.abs(n.getBoundingClientRect().top - t.getBoundingClientRect().top) < 20 && n.getBoundingClientRect().left < t.getBoundingClientRect().left; }), 'mobile: the footer is one row that scrolls sideways, links first, then the counts');
     await m.setViewportSize({ width: 390, height: 664 });   // a phone with the browser bars shown
-    ok(await m.evaluate(() => { const c = document.getElementById('card'), d = c.querySelector('details'); if (d) d.open = false; return !c.hidden && c.scrollHeight <= c.clientHeight + 1; }), 'mobile: at 664 px high the closed card shows all of its links and actions with no scrolling');
+    await m.evaluate(() => { const d = document.querySelector('#card details'); if (d) d.open = false; });
+    await m.waitForFunction(() => !document.getElementById('card').classList.contains('wide'));
+    ok(await m.evaluate(() => { const c = document.getElementById('card'); return !c.hidden && c.scrollHeight <= c.clientHeight + 1; }), 'mobile: at 664 px high the closed card shows all of its links and actions with no scrolling');
+    await m.evaluate(() => { document.querySelector('#card details').open = true; });
+    await m.waitForFunction(() => document.getElementById('card').classList.contains('wide'));
+    ok(await m.evaluate(() => { const c = document.getElementById('card'), cv = document.querySelector('.canvas'); return c.getBoundingClientRect().height <= cv.clientHeight * 0.62 + 1; }), 'mobile: the open card takes at most 62% of the canvas, so the tree stays in view');
+    await m.evaluate(() => { document.querySelector('#card details').open = false; });
     await m.setViewportSize({ width: 390, height: 844 });
     ok(await m.evaluate(() => { const t = document.getElementById('meta').textContent; return t.length > 0 && getComputedStyle(document.getElementById('meta')).display !== 'none'; }), 'mobile: the counts line shows in the footer');
     await mctx.close();

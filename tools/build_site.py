@@ -47,8 +47,8 @@ header{padding-top:12px;padding-bottom:8px;display:flex;flex-wrap:wrap;align-ite
 .site>span{display:block;line-height:1.15}
 .site small{display:block;width:max-content;font-weight:400;color:var(--muted);font-size:.6em}   /* start value; the script fits it to the name width */
 nav.main{flex:1 1 100%}
-nav.main ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:0 2px}
-nav.main a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px;color:var(--text);text-decoration:none;border-bottom:2px solid transparent}
+nav.main ul{list-style:none;margin:0 -5px;padding:0;display:flex;flex-wrap:wrap;gap:0}
+nav.main a{display:inline-flex;align-items:center;min-height:44px;padding:0 5px;font-size:.88em;color:var(--text);text-decoration:none;border-bottom:2px solid transparent}
 nav.main a[aria-current]{border-bottom-color:var(--ink)}
 .nm,nav.main a,nav.crumbs a,.pager a,footer nav a{font-family:inherit;font-weight:700;letter-spacing:-.01em}   /* one link type, as the viewer footer */
 :root[data-space="wide"] nav.main a,:root[data-space="wide"] nav.crumbs a,:root[data-space="wide"] .pager a,:root[data-space="wide"] footer nav a{letter-spacing:.04em}

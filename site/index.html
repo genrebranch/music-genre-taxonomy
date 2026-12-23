@@ -300,7 +300,8 @@ body[data-mode="tree"] .only-cloud,body[data-mode="cloud"] .only-tree{display:no
   .tools .grp{flex-direction:column}
   .tools button + button{border-left:0;border-top:1px solid var(--line)}
   .legend{top:8px;bottom:auto;left:8px;max-width:calc(100% - 68px);max-height:calc(100% - 16px);overflow:auto}
-  #card{top:auto;bottom:0;left:0;right:0;width:auto;max-width:none;max-height:max(62%,min(304px,100% - 96px));border-radius:14px 14px 0 0;border-width:1px 0 0}
+  #card{top:auto;bottom:0;left:0;right:0;width:auto;max-width:none;max-height:calc(100% - 64px);border-radius:14px 14px 0 0;border-width:1px 0 0}
+  #card.wide{max-height:62%}   /* closed: the sheet is as high as its links and actions, in any font; open: the tree keeps 38% */
   .crumbs{padding:0 10px}
   .crumbs button,.crumbs b{padding:13px 6px}
   .foot{padding-left:10px;padding-right:10px}
@@ -1006,7 +1007,7 @@ function start(D){
     if (!keep) halt();
     sel = d; trail(d); draw(true);
     var n = d.data.ref;
-    card.hidden = false; card.textContent = '';
+    card.hidden = false; card.textContent = ''; card.classList.remove('wide');
     var x = el('button', '×', 'x'); x.type = 'button'; x.setAttribute('aria-label', 'Close details'); x.addEventListener('click', closeCard); card.append(x);
     var hd = el('div', null, 'head'); hd.append(el('h2', d.data.name)); card.append(hd);
     if (!n) { card.append(el('p', d.size.toLocaleString('en-US') + ' genres below.')); setUrl(null); return; }
@@ -1034,8 +1035,8 @@ function start(D){
     }).concat(far.length > 12 ? [el('span', 'and ' + (far.length - 12) + ' more', 'note')] : []));
     if (n.aka.length) row('Also known as', n.aka.slice(0, 8).join(', ') + (n.aka.length > 8 ? ', and ' + (n.aka.length - 8) + ' more' : ''));
     var more = el('details', null, 'more'), sm = el('summary', 'More info'), bd = el('div', null, 'body');
-    more.open = store('more') === '1';
-    more.addEventListener('toggle', function(){ store('more', more.open ? '1' : '0'); });
+    more.open = store('more') === '1'; card.classList.toggle('wide', more.open);   /* .wide: the phone sheet has its height limit only when the rows show */
+    more.addEventListener('toggle', function(){ store('more', more.open ? '1' : '0'); card.classList.toggle('wide', more.open); });
     bd.append(dl); more.append(sm, bd); card.append(more);
     var L = [], e = n.ext;
     if (e.wikidata_id) {
