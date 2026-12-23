@@ -132,6 +132,8 @@ button,select{cursor:pointer}
 /* Node marker. Size and the plus or minus sign: the genre has sub-genres. Fill colour: tag level. */
 .node{cursor:pointer;outline:none}
 .node .hit{fill:transparent}
+.node .tog{fill:transparent;display:none}
+.node.kids .tog{display:block}
 /* Stem and port: shown when the sub-genres of the genre are on the page. The plate keeps the stem behind the name. */
 .node .stem,.node .port,.node .spine{display:none}
 .node.fan .stem,.node.fan .port,.node.fan .spine{display:block}
@@ -348,19 +350,19 @@ body[data-mode="tree"] .only-cloud,body[data-mode="cloud"] .only-tree{display:no
 <main class="stage">
   <nav id="crumbs" class="crumbs" aria-label="Path to the selected genre" hidden></nav>
   <div class="tipbar" id="tip" hidden>
-    <span><b>Tip:</b> <span class="fine">click</span><span class="coarse">tap</span> a genre to open its sub-genres. Use the search box to go to a genre by name. <b>Key and help</b> explains the marks.</span>
+    <span><b>Tip:</b> <span class="fine">click</span><span class="coarse">tap</span> a plus mark to open the sub-genres. <span class="fine">Click</span><span class="coarse">Tap</span> a name to see its details. Use the search box to go to a genre by name. <b>Key and help</b> explains the marks.</span>
     <button type="button" id="tipOk">Got it</button>
   </div>
   <div class="canvas">
-    <svg id="svg" role="group" aria-label="Genre tree. Arrow keys move between genres. Enter selects a genre. The search box jumps to a genre."><g id="view"><g id="links"></g><g id="nodes"></g><g id="cloud"></g></g></svg>
+    <svg id="svg" role="group" aria-label="Genre tree. Arrow keys move between genres. Arrow Right opens a genre. Enter selects a genre. The search box jumps to a genre."><g id="view"><g id="links"></g><g id="nodes"></g><g id="cloud"></g></g></svg>
     <div class="legend" id="legend">
       <button type="button" id="keyBtn" aria-expanded="false" aria-controls="keyBody"><svg class="ico" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7"/><path d="M9 8v5M9 5.2v.1"/></svg>Key and help<svg class="ico chev" viewBox="0 0 18 18" aria-hidden="true"><path d="M5 11l4-4 4 4"/></svg></button>
       <div id="keyBody" hidden>
         <ul>
           <li class="only-tree"><svg class="k" viewBox="-9 -9 18 18" aria-hidden="true"><circle r="4" fill="var(--ink)"/></svg><span><b>Filled:</b> main genre, a good value for a file tag</span></li>
           <li class="only-tree"><svg class="k" viewBox="-9 -9 18 18" aria-hidden="true"><circle r="3.6" fill="var(--bg)" stroke="var(--muted)" stroke-width="1.4"/></svg><span><b>Hollow:</b> other genre</span></li>
-          <li class="only-tree"><svg class="k" viewBox="-9 -9 18 18" aria-hidden="true"><circle r="6" fill="var(--bg)" stroke="var(--muted)" stroke-width="1.4"/><path d="M-3 0H3M0 -3V3" stroke="var(--text)" stroke-width="1.6" stroke-linecap="round"/></svg><span><b>Plus:</b> has sub-genres, closed. The number is the count below</span></li>
-          <li class="only-tree"><svg class="k" viewBox="-9 -9 18 18" aria-hidden="true"><circle r="6" fill="var(--bg)" stroke="var(--muted)" stroke-width="1.4"/><path d="M-3 0H3" stroke="var(--text)" stroke-width="1.6" stroke-linecap="round"/></svg><span><b>Minus:</b> has sub-genres, open</span></li>
+          <li class="only-tree"><svg class="k" viewBox="-9 -9 18 18" aria-hidden="true"><circle r="6" fill="var(--bg)" stroke="var(--muted)" stroke-width="1.4"/><path d="M-3 0H3M0 -3V3" stroke="var(--text)" stroke-width="1.6" stroke-linecap="round"/></svg><span><b>Plus:</b> has sub-genres, closed. <span class="fine">Click</span><span class="coarse">Tap</span> the mark to open them. The number is the count below</span></li>
+          <li class="only-tree"><svg class="k" viewBox="-9 -9 18 18" aria-hidden="true"><circle r="6" fill="var(--bg)" stroke="var(--muted)" stroke-width="1.4"/><path d="M-3 0H3" stroke="var(--text)" stroke-width="1.6" stroke-linecap="round"/></svg><span><b>Minus:</b> has sub-genres, open. <span class="fine">Click</span><span class="coarse">Tap</span> the mark to close them</span></li>
           <li class="only-tree"><svg class="k" viewBox="-9 -9 18 18" aria-hidden="true"><path d="M-9 0H2" stroke="var(--muted)" stroke-width="1"/><circle cx="4" r="2.6" fill="var(--bg)" stroke="var(--muted)" stroke-width="1.1"/></svg><span><b>Small dot after a name:</b> the lines to its sub-genres start here</span></li>
           <li class="only-tree"><svg class="k" viewBox="-9 -9 18 18" aria-hidden="true"><circle r="3.6" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.4"/><circle r="8" fill="none" stroke="var(--ink)" stroke-width="2" opacity=".45"/></svg><span><b>Ring:</b> the selected genre</span></li>
           <li class="only-tree"><svg class="k" viewBox="0 0 18 18" aria-hidden="true"><path d="M0 9h18" stroke="var(--muted)" stroke-width="1.6"/></svg><span><b>Line:</b> parent from Wikidata or MusicBrainz</span></li>
@@ -374,8 +376,8 @@ body[data-mode="tree"] .only-cloud,body[data-mode="cloud"] .only-tree{display:no
         <ul>
           <li><svg class="ico" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2v14M2 9h14M9 2l-2 2M9 2l2 2M9 16l-2-2M9 16l2-2M2 9l2-2M2 9l2 2M16 9l-2-2M16 9l-2 2"/></svg><span>Drag to move the view</span></li>
           <li><svg class="ico" viewBox="0 0 18 18" aria-hidden="true"><circle cx="8" cy="8" r="5"/><path d="M12 12l4 4M6 8h4M8 6v4"/></svg><span><span class="fine">Scroll</span><span class="coarse">Pinch</span> to zoom</span></li>
-          <li><svg class="ico" viewBox="0 0 18 18" aria-hidden="true"><path d="M6 3l8 6-4 1 2 4-2 1-2-4-3 3z"/></svg><span><span class="fine">Click</span><span class="coarse">Tap</span> a genre to open it and see its details</span></li>
-          <li class="fine" style="display:flex"><svg class="ico" viewBox="0 0 18 18" aria-hidden="true"><rect x="2" y="5" width="14" height="8" rx="1.5"/><path d="M5 8h1M8.5 8h1M12 8h1M6 10.5h6"/></svg><span>Keyboard: arrow keys move, Enter selects</span></li>
+          <li><svg class="ico" viewBox="0 0 18 18" aria-hidden="true"><path d="M6 3l8 6-4 1 2 4-2 1-2-4-3 3z"/></svg><span><span class="fine">Click</span><span class="coarse">Tap</span> a name to select the genre and see its details</span></li>
+          <li class="fine" style="display:flex"><svg class="ico" viewBox="0 0 18 18" aria-hidden="true"><rect x="2" y="5" width="14" height="8" rx="1.5"/><path d="M5 8h1M8.5 8h1M12 8h1M6 10.5h6"/></svg><span>Keyboard: arrow keys move, Arrow Right opens, Enter selects</span></li>
         </ul>
       </div>
     </div>
@@ -621,7 +623,8 @@ function start(D){
     u.exit().classed('out', true).attr('tabindex', null).interrupt().transition().duration(dU).ease(d3.easeCubicIn)
       .style('opacity', 0).attr('transform', function(d){ return 'translate(' + (d.y - 10) + ',' + d.x + ')'; }).remove();
     var en = u.enter().append('g').attr('role', 'button').each(function(d){ d._n = true; })
-      .on('click', function(ev, d){ kb = d; flip(d); pick(d); follow(d); })
+      /* The plus or minus mark opens or closes the level and does not select. The name selects and does not open or close. */
+      .on('click', function(ev, d){ kb = d; if (d._kids && ev.target.classList && ev.target.classList.contains('tog')) { shutOrOpen(d); return; } pick(d); follow(d); })
       .on('focus', function(ev, d){ if (kb !== d) { kb = d; tabs(); } })
       .on('keydown', keys);
     en.append('rect').attr('class', 'hit').attr('x', -10);
@@ -634,6 +637,7 @@ function start(D){
     en.append('path').attr('class', 'pm h').attr('d', 'M-3,0H3');
     en.append('path').attr('class', 'pm v').attr('d', 'M0,-3V3');
     en.append('text').attr('x', TX).attr('dy', '0.34em');
+    en.append('circle').attr('class', 'tog');   /* touch and click area of the mark, larger than the mark */
     en.append('circle').attr('class', 'port').attr('r', 2.6);
     en.append('title');
     if (anim) en.style('opacity', 0).attr('transform', function(d){ return 'translate(' + (d.y - 12) + ',' + d.x + ')'; });
@@ -643,6 +647,7 @@ function start(D){
       .attr('aria-expanded', function(d){ return d._kids ? (d.children ? 'true' : 'false') : null; });
     tabs();
     g.select('circle.m').attr('r', function(d){ return d._kids ? 6 : 3.6; });
+    g.select('circle.tog').attr('r', Math.min(TX - 1, ROW / 2));
     g.select('line.stem').attr('x2', function(d){ return d.ye - d.y - 3; });
     g.select('circle.port').attr('cx', function(d){ return d.ye - d.y; });
     g.select('rect.plate').attr('y', -ROW / 2 + 2).attr('height', ROW - 4).attr('width', function(d){ return d.lw + 6; });
@@ -679,8 +684,10 @@ function start(D){
   function tabs(){ if (kb && !shown(kb)) kb = null; gn.selectAll('g.node:not(.out)').attr('tabindex', function(d){ return d === (kb || sel || root) ? 0 : -1; }); }
   function flip(d){ if (d._kids) d.children = d.children ? null : d._kids; }
   function toggle(d){ if (!d._kids) return; halt(); flip(d); draw(true); }
+  /* The mark: open or close one genre. A selection inside a branch that closes moves up to that genre, so the card never shows a hidden genre. */
+  function shutOrOpen(d){ var up = d.children && sel && sel !== d && sel.ancestors().indexOf(d) >= 0; halt(); flip(d); if (up) pick(d); else draw(true); }
   /* Keyboard. The tree is one tab stop. Up and Down move in the column, Right opens or goes to the first sub-genre,
-     Left closes or goes to the parent, Home and End go to the ends of the column, Enter or Space selects. */
+     Left goes to the parent, Home and End go to the ends of the column, Enter or Space selects and does not open. */
   var kb = null;
   function focusOn(d){
     if (!d) return;
@@ -691,7 +698,7 @@ function start(D){
   }
   function keys(ev, d){
     var k = ev.key, col, i;
-    if (k === 'Enter' || k === ' ') { ev.preventDefault(); flip(d); pick(d); follow(d); focusOn(d); return; }
+    if (k === 'Enter' || k === ' ') { ev.preventDefault(); pick(d); follow(d); focusOn(d); return; }   /* select only; Arrow Right opens */
     if (k === 'ArrowRight') { ev.preventDefault(); if (d._kids && !d.children) toggle(d); else if (d.children) focusOn(d.children[0]); return; }
     if (k === 'ArrowLeft') { ev.preventDefault(); focusOn(d.parent); return; }   /* the open levels stay open; Escape closes a level */
     if (k !== 'ArrowDown' && k !== 'ArrowUp' && k !== 'Home' && k !== 'End') return;

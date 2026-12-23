@@ -124,19 +124,44 @@ async function run(name, type) {
       await p6.goto(BASE + '/'); await p6.waitForFunction(() => window.__tree && window.__tree.ready); await p6.waitForTimeout(400);
       const closed = p6.locator('#nodes g.node.shut', { hasText: 'Rock' }).first();
       const n0 = await p6.locator('#nodes g.node:not(.out)').count();
-      await closed.dispatchEvent('click');
+      const sel0 = await p6.evaluate(() => d3.select('#nodes g.node.sel').datum().data.name);
+      await closed.locator('circle.tog').dispatchEvent('click');   // the mark opens the level
       const mid = await p6.evaluate(() => Array.from(document.querySelectorAll('#nodes g.node:not(.out)')).filter((g) => g.style.opacity === '0').length);
       await p6.waitForTimeout(1200);
       const end = await p6.evaluate(() => ({ n: document.querySelectorAll('#nodes g.node:not(.out)').length, hidden: Array.from(document.querySelectorAll('#nodes g.node')).filter((g) => g.style.opacity !== '').length,
         off: Array.from(document.querySelectorAll('#nodes g.node')).filter((g) => { const d = d3.select(g).datum(); const m = g.getAttribute('transform').match(/-?[\d.]+/g).map(Number); return Math.abs(m[0] - d.y) > 0.01 || Math.abs(m[1] - d.x) > 0.01; }).length }));
       ok(mid > 3 && end.n === n0 + mid, `open: ${mid} new sub-genres start hidden while the space opens`);
       ok(end.hidden === 0 && end.off === 0, 'open: at the end every genre is shown and is at its layout place');
-      const fan = await p6.evaluate(() => { const d = d3.select('#nodes g.node.sel').datum(), ids = new Set(d.children.map((c) => c.data.id));
+      ok((await p6.evaluate(() => d3.select('#nodes g.node.sel').datum().data.name)) === sel0 && sel0 !== 'Rock', `click split: the mark opens Rock and the selection stays on ${sel0}`);
+      const rock = p6.locator('#nodes g.node.open[aria-label^="Rock"]').first();
+      await rock.evaluate((g) => g.setAttribute('data-t', 'rock'));
+      const fan = await p6.evaluate(() => { const d = d3.select('#nodes g.node[data-t=rock]').datum(), ids = new Set(d.children.map((c) => c.data.id));
         const st = d3.selectAll('#links path:not(.out)').filter((l) => ids.has(l.target.data.id)).nodes().map((n) => n.getAttribute('d').match(/^M(-?[\d.]+),(-?[\d.]+)/).slice(1).map(Number));
-        return { n: ids.size, xs: new Set(st.map((a) => a[0])).size, ys: new Set(st.map((a) => a[1])).size, spine: (document.querySelector('#nodes g.node.sel path.spine').getAttribute('d') || '').length }; });
+        return { n: ids.size, xs: new Set(st.map((a) => a[0])).size, ys: new Set(st.map((a) => a[1])).size, spine: (document.querySelector('#nodes g.node[data-t=rock] path.spine').getAttribute('d') || '').length }; });
       ok(fan.xs === 1 && fan.ys === fan.n && fan.spine > 10, `lines: ${fan.n} sub-genres leave one spine at ${fan.ys} different heights, so no two lines overlap`);
-      await p6.locator('#nodes g.node.sel').dispatchEvent('click'); await p6.waitForTimeout(1200);
+      await rock.locator('circle.tog').dispatchEvent('click'); await p6.waitForTimeout(1200);
       ok((await p6.locator('#nodes g.node').count()) === n0, 'close: the sub-genres leave the page');
+      { // click split: the name selects and does not open; Enter selects and does not open; a closing branch takes the selection up
+        const st = () => p6.evaluate(() => { const s = d3.select('#nodes g.node.sel').datum(); return { sel: s.data.name, open: !!s.children, n: document.querySelectorAll('#nodes g.node:not(.out)').length }; });
+        const rk = p6.locator('#nodes g.node.shut[aria-label^="Rock"]').first();
+        await rk.locator('text').dispatchEvent('click'); await p6.waitForTimeout(900);
+        let s = await st();
+        ok(s.sel === 'Rock' && !s.open && s.n === n0 && (await cardName(p6)) === 'Rock', `click split: a click on the name selects Rock and does not open it (${s.n} genres shown)`);
+        await p6.locator('#nodes g.node.sel').focus(); await p6.keyboard.press('ArrowUp'); await p6.keyboard.press('Enter'); await p6.waitForTimeout(900);
+        s = await st();
+        ok(s.sel !== 'Rock' && !s.open && s.n === n0, `click split: Enter selects ${s.sel} and does not open it`);
+        await p6.keyboard.press('ArrowRight'); await p6.waitForTimeout(1200);
+        s = await st();
+        ok(s.open && s.n > n0, 'click split: Arrow Right opens the selected genre');
+        const par = s.sel;
+        await p6.keyboard.press('ArrowRight'); await p6.keyboard.press('Enter'); await p6.waitForTimeout(900);   // select its first sub-genre
+        const child = (await st()).sel;
+        await p6.locator('#nodes g.node.open[aria-label^="' + par + '"] circle.tog').first().dispatchEvent('click'); await p6.waitForTimeout(1200);
+        s = await st();
+        ok(child !== par && s.sel === par && !s.open && s.n === n0 && (await cardName(p6)) === par, `click split: closing ${par} moves the selection from ${child} up to ${par}`);
+        const tg = await p6.evaluate(() => { const k = document.querySelector('#nodes g.node.kids circle.tog'), l = document.querySelector('#nodes g.node:not(.kids) circle.tog'); return { r: +k.getAttribute('r'), kid: getComputedStyle(k).display, leaf: l ? getComputedStyle(l).display : 'none' }; });
+        ok(tg.r >= 10 && tg.kid !== 'none' && tg.leaf === 'none', `click split: the mark has a click area of radius ${tg.r} and a genre with no sub-genres has none`);
+      }
       await p6.close();
     }
 

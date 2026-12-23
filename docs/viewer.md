@@ -8,7 +8,8 @@ The viewer is a web page that draws the genre tree. Open it at [genrebranch.com]
 | --- | --- |
 | Drag | Move the tree |
 | Scroll or pinch | Zoom |
-| Click a name | Open or close its branch and show its detail card |
+| Click a name | Select the genre and show its detail card. The branch does not open or close |
+| Click a plus or minus mark | Open or close the branch of that genre. The selection does not change, unless it is in a branch that closes. Then it moves up to that genre |
 | Type in the search box | Find a genre. The view zooms out, goes to the genre one level at a time, opens three levels below it and zooms in |
 | Tree and Cloud buttons | Change between the tree and the point cloud. The point cloud shows each genre as one dot. A circle holds a genre and its sub-genres, and each large circle is one top genre. Names appear as you zoom in. Click a dot to show its detail card. Add `view=cloud` to the address to open it at the start The name of a top genre runs along the top of its circle. A name shows only when it is large enough to read, so zoom in to see more names |
 | Options button | Opens a panel with the theme, the text size, the order, Follow and Zoom |
@@ -41,7 +42,7 @@ The tree is one tab stop. Press Tab to reach it, then use these keys.
 | Arrow Right | Open the genre. If it is open, go to its first sub-genre |
 | Arrow Left | Go to the parent. The open levels stay open |
 | Home, End | Go to the first or last genre in the column |
-| Enter or Space | Select the genre and show its detail card |
+| Enter or Space | Select the genre and show its detail card. The branch does not open |
 | Escape | Close the Options panel or the search list. In the tree, close the deepest open level. Each press closes one more level. With no open level, clear the selection. At the top level the view zooms to show all |
 | Shift+Escape | Close each open genre that does not lead to the selected genre |
 

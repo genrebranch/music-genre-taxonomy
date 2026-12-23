@@ -35,6 +35,7 @@ All notable changes to the data, schema, documents and tools. The format follows
 - **Shift+Escape:** closes each open genre that does not lead to the selected genre.
 - **Arrow Left:** the key goes to the parent and no longer closes a level.
 - **Empty area:** a click on an empty part of the tree or the cloud clears the selection.
+- **Click split:** in the tree, a click on the plus or minus mark opens or closes the branch and does not select. A click on the name selects the genre and does not open or close the branch. Enter and Space select only. The mark has a larger click and touch area. The tip, the key and the viewer guide say this.
 - **Images:** `site/og.png` and `docs/viewer.png` show the new mark. `tools/shots.mjs` hides the first-use tip in both.
 - **Genre descriptions:** a genre that was added by hand says "Added by hand." and "Parent links from hand edits".
 - **Point cloud names:** a long name uses a shorter arc, so it stays clear of the next circle.
