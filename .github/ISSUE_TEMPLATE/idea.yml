@@ -1,0 +1,30 @@
+name: Idea or feedback
+description: The suggestion box. Tell the project what to add, change or explain better in the data, the viewer or the documents.
+title: "Idea: "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Data
+        - Viewer
+        - Documents
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea or feedback
+      description: Say what you want and why it helps. Rough text is fine.
+    validations:
+      required: true
+  - type: checkboxes
+    id: licence
+    attributes:
+      label: Licence
+      options:
+        - label: I agree that this text is published under CC BY 4.0.
+          required: true

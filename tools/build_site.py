@@ -221,6 +221,17 @@ def page(title: str, desc: str, canon: str, cur: str, rel: str, h1: str, body: s
             + f"<main id=\"main\">\n<h1>{h1}</h1>\n{body}</main>\n{foot(rel)}</body>\n</html>\n")
 
 
+# The issue forms, in one place: (template file, link text, what it is for). The About page lists them.
+FORMS = (
+    ("suggest-link.yml", "Suggest a link", "add or remove one parent link. An automatic check runs"),
+    ("suggest-source.yml", "Suggest a source", "give a public source that supports the data, speaks against it or adds a fact"),
+    ("wrong-link.yml", "Wrong link", "a parent is wrong or missing, and the case is not one parent link"),
+    ("missing-genre.yml", "Missing genre", "a genre or a name spelling is not in the data"),
+    ("research-note.yml", "Research note", "research on one or more genres, with sources, provenance and confidence"),
+    ("idea.yml", "Idea or feedback", "the suggestion box for the data, the viewer and the documents"),
+)
+
+
 def info_pages(doc: dict, nodes: dict, parents, kids) -> dict:
     """The five information pages: id -> (title, description, h1, body). Every count comes from the data."""
     f = lambda n: f"{n:,}"
@@ -245,8 +256,7 @@ def info_pages(doc: dict, nodes: dict, parents, kids) -> dict:
 <li>{a("./", "Explore the tree")} in the viewer.</li>
 <li>Open a genre page from the {a("genre/", "A to Z list")}.</li>
 <li>Download the data files. The list is below.</li>
-<li>{a(sug, "Suggest a link")}. You need a GitHub account.</li>
-<li>{a(REPO + "/issues/new?template=research-note.yml", "Send a research note")} with your sources.</li>
+<li>{a("#contribute", "Contribute")} a link, a source, research or an idea.</li>
 </ul>
 <h2>Data files</h2>
 <ul class="plain">
@@ -257,6 +267,10 @@ def info_pages(doc: dict, nodes: dict, parents, kids) -> dict:
 <h2>Open source</h2>
 <p>The data, the code and the history are in the {a(REPO, "GitHub repository")}. Read the {a("method.html", "method")} to see where the links come from.</p>
 <p>If the project helps you, {a(REPO, "a star on GitHub")} helps other people to find it.</p>
+<h2 id="contribute">Contribute</h2>
+<p>Each form opens on GitHub. You need a GitHub account. A maintainer reads each report.</p>
+<ul class="plain">
+{"".join(f'<li>{a(REPO + "/issues/new?template=" + t, n)}: {d}.</li>' + chr(10) for t, n, d in FORMS)}</ul>
 <h2>A request, not a condition</h2>
 <p>The licence asks for credit and nothing more. If you use the data and you find an error, a missing source or a better parent, tell the project. Then the next user gets the corrected data. The request is the same for a person and for a software tool that works for a person. You can ignore it. {a(REPO + "/blob/main/CONTRIBUTING.md#a-request-not-a-condition", "Read what a useful report holds")}.</p>
 """)

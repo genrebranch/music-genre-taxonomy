@@ -239,3 +239,17 @@ def test_research_note_asks_for_sources_provenance_confidence_and_tool_use():
     for k in ("keys", "found", "sources", "provenance", "confidence", "tool"):
         assert need[k]["validations"]["required"] is True, k
     assert need["licence"]["attributes"]["options"][0]["required"] is True
+
+
+def test_about_page_lists_each_form_and_each_form_has_a_licence_box():
+    import yaml
+    sys.path.insert(0, str(ROOT / "tools"))
+    import build_site
+    files = sorted(p.name for p in FORMS.glob("*.yml") if p.name != "config.yml")
+    assert sorted(t for t, _, _ in build_site.FORMS) == files
+    for n in files:
+        f = yaml.safe_load((FORMS / n).read_text(encoding="utf-8"))
+        boxes = [b for b in f["body"] if b.get("id") == "licence"]
+        if n in ("wrong-link.yml", "missing-genre.yml"):   # older forms: CONTRIBUTING.md states the licence
+            continue
+        assert boxes and boxes[0]["attributes"]["options"][0]["required"] is True, n

@@ -9,7 +9,11 @@ Use an issue form:
 - [Suggest a link](https://github.com/genrebranch/music-genre-taxonomy/issues/new?template=suggest-link.yml): add or remove one parent link for one genre. Each genre page and the viewer link to this form with the genre key filled in.
 - [Wrong link](https://github.com/genrebranch/music-genre-taxonomy/issues/new?template=wrong-link.yml): a genre has a parent that is wrong, or lacks one, and the case is not one parent link.
 - [Missing genre](https://github.com/genrebranch/music-genre-taxonomy/issues/new?template=missing-genre.yml): a genre or a name spelling is not in the data.
+- [Suggest a source](https://github.com/genrebranch/music-genre-taxonomy/issues/new?template=suggest-source.yml): a public source that supports the data, speaks against it or adds a fact.
 - [Research note](https://github.com/genrebranch/music-genre-taxonomy/issues/new?template=research-note.yml): research on one or more genres, with sources. A maintainer reads it. No automatic check runs.
+- [Idea or feedback](https://github.com/genrebranch/music-genre-taxonomy/issues/new?template=idea.yml): the suggestion box for the data, the viewer and the documents.
+
+Each form needs a GitHub account. The site has no form of its own, because it sends no data to a server.
 
 ## A request, not a condition
 

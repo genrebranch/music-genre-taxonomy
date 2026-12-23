@@ -1,0 +1,53 @@
+name: Suggest a source
+description: Give a public source for a genre or for a parent link that is in the data. A maintainer reads it. No automatic change.
+title: "Source: "
+labels: ["data"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form when the data is correct or doubtful and you know a public source that supports it or speaks against it.
+        To add or remove a parent link, use the "Suggest a link" form.
+  - type: input
+    id: key
+    attributes:
+      label: Genre key
+      description: The key shown under the genre name, for example acid-house.
+    validations:
+      required: true
+  - type: input
+    id: parent
+    attributes:
+      label: Parent key
+      description: Optional. Fill it in when the source is about one parent link, for example house.
+  - type: input
+    id: source
+    attributes:
+      label: Public source URL
+      description: A public https page. Do not use a closed source.
+    validations:
+      required: true
+  - type: textarea
+    id: states
+    attributes:
+      label: What the source states
+      description: Say in one or two sentences what the source states. Add a short quote if the licence of the source permits it.
+    validations:
+      required: true
+  - type: dropdown
+    id: effect
+    attributes:
+      label: Effect
+      options:
+        - The source supports the data
+        - The source speaks against the data
+        - The source adds a fact that is not in the data
+    validations:
+      required: true
+  - type: checkboxes
+    id: licence
+    attributes:
+      label: Licence
+      options:
+        - label: I agree that this source report is published under CC BY 4.0.
+          required: true

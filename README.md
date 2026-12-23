@@ -147,7 +147,7 @@ Use [`CITATION.cff`](CITATION.cff). GitHub shows a "Cite this repository" button
 
 ## Contribute
 
-Found a wrong link? Use the "Suggest a change" link on a genre page or in the viewer. For a missing genre, open an issue with the form. Read [CONTRIBUTING.md](CONTRIBUTING.md) first.
+Found a wrong link? Use the "Suggest a change" link on a genre page or in the viewer. For a missing genre, a source or an idea, open an issue with a form. Read [CONTRIBUTING.md](CONTRIBUTING.md) first.
 
 Did you use the data and find an error or a better source? Send a [research note](https://github.com/genrebranch/music-genre-taxonomy/issues/new?template=research-note.yml). This is [a request, not a condition](CONTRIBUTING.md#a-request-not-a-condition) of the licence.
 
