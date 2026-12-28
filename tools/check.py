@@ -78,6 +78,7 @@ def stats(doc):
         "proposals": len(doc.get("proposals", [])),
         "with_musicbrainz_id": sum(1 for n in nodes if ext(n, "musicbrainz_id")),
         "with_wikidata_id": sum(1 for n in nodes if ext(n, "wikidata_id")),
+        "with_wikipedia_title": sum(1 for n in nodes if ext(n, "wikipedia_title")),
         "with_discogs_name": sum(1 for n in nodes if ext(n, "discogs_name")),
     }
 

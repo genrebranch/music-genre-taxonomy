@@ -4,6 +4,8 @@ All notable changes to the data, schema, documents and tools. The format follows
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-28
+
 ### Added
 
 - **Data from Wikipedia leads:** three parent links (Regional Mexicano under Latin, Dark Cabaret under Darkwave, Benna under Calypso) and 13 aliases, such as "8-bit music" for Chiptune. A script lists leads from the English Wikipedia infoboxes; a person checks each one. Each reason cites the article revision, and the source where one exists. No Wikipedia text is taken.
@@ -172,6 +174,7 @@ First public release.
 
 `schema_version` 1.0.0, `version` 1.0.0, `tree_version` `47461e523d86`.
 
+[1.5.0]: https://github.com/genrebranch/music-genre-taxonomy/releases/tag/v1.5.0
 [1.4.0]: https://github.com/genrebranch/music-genre-taxonomy/releases/tag/v1.4.0
 [1.3.0]: https://github.com/genrebranch/music-genre-taxonomy/releases/tag/v1.3.0
 [1.2.0]: https://github.com/genrebranch/music-genre-taxonomy/releases/tag/v1.2.0

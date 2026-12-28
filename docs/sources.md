@@ -10,6 +10,8 @@ This page says where each row comes from, how the tree is built, what a person m
 | MusicBrainz core data dump | "Subgenre of" links (<!--count:links_musicbrainz-->1,603<!--/count-->), genre to Wikidata links | CC0 | [Data license](https://musicbrainz.org/doc/About/Data_License) | 2026-11-16 (dump 20261114-002230) |
 | Discogs data dumps | Genre and style names (<!--count:nodes_discogs-->766<!--/count--> nodes), co-occurrence links (<!--count:links_discogs-->1,093<!--/count-->), name aliases | CC0 | [Discogs data dumps](https://data.discogs.com/) | 2026-11-15 (dump stamp 20261101) |
 | Wikidata | "Subclass of" links (<!--count:links_wikidata-->2,036<!--/count-->), Wikidata ids | CC0 | [Wikidata:Licensing](https://www.wikidata.org/wiki/Wikidata:Licensing) | 2026-11-15; ancestor chains 2026-11-16 |
+| Wikidata sitelinks | English Wikipedia article titles (<!--count:with_wikipedia_title-->1,509<!--/count--> nodes) | CC0 | [Wikidata:Licensing](https://www.wikidata.org/wiki/Wikidata:Licensing) | 2026-12-27 |
+| English Wikipedia | Leads only: a script lists infobox subgenres and other names; a person checks each one and enters it as a hand link or alias that cites the article revision. No Wikipedia text is taken | CC BY-SA 4.0 (text not used) | [Wikipedia:Copyrights](https://en.wikipedia.org/wiki/Wikipedia:Copyrights) | 2026-12-27 |
 | This repo | Compilation, schema, hand aliases, hand nodes and hand links, documents | CC BY 4.0 | [LICENSE-docs](../LICENSE-docs) | 2026-11-15 |
 
 What each licence page says (read on 2026-11-15):
