@@ -20,7 +20,7 @@ from pathlib import Path
 import yaml
 
 SCHEMA_ID = "https://universalsyntropy.github.io/music-genre-taxonomy/schema/taxonomy.schema.json"
-SCHEMA_VERSION = "1.1.0"
+SCHEMA_VERSION = "1.2.0"
 REPO_URL = "https://github.com/UniversalSyntropy/music-genre-taxonomy"
 SPDX = {"CC0": "CC0-1.0"}
 SPDX_URL = {
@@ -74,6 +74,8 @@ def build(src: Path):
     dg = load_json(src / "data" / "inputs" / "discogs-genres.json")
     rel_path = src / "data" / "inputs" / "musicbrainz-relations.json"
     mb_wd = load_json(rel_path)["wikidata"] if rel_path.exists() else []
+    sl_path = src / "data" / "inputs" / "wikidata-sitelinks.json"
+    wp_title = load_json(sl_path)["sitelinks"] if sl_path.exists() else {}   # Wikidata id -> English Wikipedia title (CC0)
     prop_path = src / "data" / "proposals.yaml"
     props = (load_yaml(prop_path) or {}).get("proposals", []) if prop_path.exists() else []
     stats = defaultdict(int)
@@ -172,6 +174,8 @@ def build(src: Path):
             ext["musicbrainz_id"] = mb_id[k]
         if k in wd_id:
             ext["wikidata_id"] = wd_id[k]
+            if wd_id[k] in wp_title:
+                ext["wikipedia_title"] = wp_title[wd_id[k]]
         if k in disc_id:
             ext["discogs_name"], ext["discogs_kind"] = disc_id[k]
         nodes.append({"key": k, "name": n["name"], "tag_level": bool(n["tag_level"]), "source": n["source"],
@@ -285,11 +289,11 @@ def main():
         parents[l["child"]].append(l["parent"])
     write_csv(out / "nodes.csv",
               ["key", "name", "tag_level", "source", "licence", "seen_in", "musicbrainz_id", "wikidata_id",
-               "discogs_name", "discogs_kind", "parents"],
+               "discogs_name", "discogs_kind", "parents", "wikipedia_title"],   # new column last: old readers keep working
               [[n["key"], n["name"], "true" if n["tag_level"] else "false", n["source"], n["licence"],
                 "|".join(n["seen_in"]), n["external"].get("musicbrainz_id", ""), n["external"].get("wikidata_id", ""),
                 n["external"].get("discogs_name", ""), n["external"].get("discogs_kind", ""),
-                "|".join(sorted(set(parents[n["key"]])))] for n in d["nodes"]])
+                "|".join(sorted(set(parents[n["key"]]))), n["external"].get("wikipedia_title", "")] for n in d["nodes"]])
     link_cols = ("child", "parent", "relation", "source", "licence", "basis", "evidence", "confidence")   # new column last: old readers keep working
     write_csv(out / "links.csv", list(link_cols), [[l[c] for c in link_cols] for l in d["links"]])
     write_csv(out / "proposals.csv", PROPOSAL_COLS, [[r[c] for c in PROPOSAL_COLS] for r in d["proposals"]])
@@ -301,7 +305,7 @@ def main():
           f"tag_level {sum(n['tag_level'] for n in N)}  proposals {len(d['proposals'])}  version {version}")
     print(f"dropped: nodes {d['stats'].get('nodes_dropped', 0)}, links {d['stats'].get('links_dropped', 0)}, "
           f"aliases {d['stats'].get('aliases_dropped', 0)}")
-    for kind in ("musicbrainz_id", "wikidata_id", "discogs_name"):
+    for kind in ("musicbrainz_id", "wikidata_id", "wikipedia_title", "discogs_name"):
         c = sum(1 for n in N if kind in n["external"])
         print(f"with {kind}: {c} of {len(N)}")
     print(f"MusicBrainz genres with no node: {d['mb_unmatched']}")

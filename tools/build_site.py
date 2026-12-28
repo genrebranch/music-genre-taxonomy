@@ -126,11 +126,17 @@ def jld(obj) -> str:
     return s.replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
 
 
+def wiki_url(title: str) -> str:
+    """English Wikipedia article address: spaces to underscores, the rest percent-encoded."""
+    return "https://en.wikipedia.org/wiki/" + quote(title.replace(" ", "_"), safe="!'()*,-.:_~/")
+
+
 def ext_links(n: dict) -> list:
     e = n["external"]
     out = []
+    if e.get("wikipedia_title"):
+        out.append(("Wikipedia", wiki_url(e["wikipedia_title"])))
     if e.get("wikidata_id"):
-        out.append(("Wikipedia", "https://www.wikidata.org/wiki/Special:GoToLinkedPage/enwiki/" + e["wikidata_id"]))
         out.append(("Wikidata", "https://www.wikidata.org/wiki/" + e["wikidata_id"]))
     if e.get("musicbrainz_id"):
         out.append(("MusicBrainz", "https://musicbrainz.org/genre/" + e["musicbrainz_id"]))

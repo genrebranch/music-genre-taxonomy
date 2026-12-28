@@ -44,10 +44,11 @@ One node is one genre.
 | `seen_in` | array | Codes of every source that lists the genre |
 | `external.musicbrainz_id` | string | MusicBrainz genre id (UUID). Left out if unknown. |
 | `external.wikidata_id` | string | Wikidata item id, such as `Q341364`. Left out if unknown. |
+| `external.wikipedia_title` | string | Title of the English Wikipedia article on that Wikidata item, from the Wikidata sitelinks (CC0). Left out when there is no English article. Added in schema 1.2.0. |
 | `external.discogs_name` | string | Name in the Discogs data. Left out if unknown. |
 | `external.discogs_kind` | string | `genre` or `style`, as Discogs lists it |
 
-The `nodes.csv` file adds a `parents` column with the parent keys.
+The `nodes.csv` file adds a `parents` column with the parent keys, and a last column `wikipedia_title`.
 
 ## Links
 

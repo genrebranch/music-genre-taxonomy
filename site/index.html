@@ -1039,8 +1039,8 @@ function start(D){
     more.addEventListener('toggle', function(){ store('more', more.open ? '1' : '0'); card.classList.toggle('wide', more.open); });
     bd.append(dl); more.append(sm, bd); card.append(more);
     var L = [], e = n.ext;
+    if (e.wikipedia_title) L.push(['Wikipedia', 'https://en.wikipedia.org/wiki/' + encodeURIComponent(e.wikipedia_title.replace(/ /g, '_')).replace(/%3A/g, ':').replace(/%2F/g, '/').replace(/%2C/g, ',')]);
     if (e.wikidata_id) {
-      L.push(['Wikipedia', 'https://www.wikidata.org/wiki/Special:GoToLinkedPage/enwiki/' + e.wikidata_id]);
       L.push(['Wikidata', 'https://www.wikidata.org/wiki/' + e.wikidata_id]);
     }
     if (e.musicbrainz_id) L.push(['MusicBrainz', 'https://musicbrainz.org/genre/' + e.musicbrainz_id]);

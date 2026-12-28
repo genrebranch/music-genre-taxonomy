@@ -218,10 +218,11 @@ One node is one genre.
 | `seen_in` | array | Codes of every source that lists the genre |
 | `external.musicbrainz_id` | string | MusicBrainz genre id (UUID). Left out if unknown. |
 | `external.wikidata_id` | string | Wikidata item id, such as `Q341364`. Left out if unknown. |
+| `external.wikipedia_title` | string | Title of the English Wikipedia article on that Wikidata item, from the Wikidata sitelinks (CC0). Left out when there is no English article. Added in schema 1.2.0. |
 | `external.discogs_name` | string | Name in the Discogs data. Left out if unknown. |
 | `external.discogs_kind` | string | `genre` or `style`, as Discogs lists it |
 
-The `nodes.csv` file adds a `parents` column with the parent keys.
+The `nodes.csv` file adds a `parents` column with the parent keys, and a last column `wikipedia_title`.
 
 ## Links
 
@@ -837,6 +838,8 @@ All notable changes to the data, schema, documents and tools. The format follows
 
 ### Added
 
+- **Wikipedia title (schema 1.2.0):** `external.wikipedia_title` in `taxonomy.json` and a last column `wikipedia_title` in `nodes.csv`. It is the title of the English Wikipedia article on the genre's Wikidata item, from the Wikidata sitelinks (CC0). The field is left out when there is no English article.
+
 - **FAQ page:** `faq.html` answers 17 common questions: sources, main genres, more than one parent, confidence, reports, reuse and credit, files and versions, matching tags, changes over time, API, affiliation, tracking and LLM tools. Each answer links to the page or file that holds the detail. The page has `FAQPage` JSON-LD from the same list. It is in the menu, both footers and `sitemap.xml`.
 - **Accessibility options:** the Options panel has two high contrast themes, one colour-safe theme (blue and orange), a font menu (Atkinson Hyperlegible, self-hosted in `site/vendor/`), Wide spacing, a Motion menu (Match my device, Reduced, Full), Focus mode, Calm mode and a Reset options button. Each choice is stored, and the information and genre pages apply the theme, font, spacing, motion and calm choices. In the point cloud a main genre is also a larger dot. The Accessibility and Privacy pages list the options. Tests compute the contrast ratios.
 - **Meta data:** every page has its own title and description, `og:locale`, `og:image:alt`, a Twitter image alt and links to the JSON data file and `llms.txt`. Genre descriptions come from the data (parents, subgenres, aliases, link sources). The build fails on a duplicate title or description.
@@ -888,6 +891,7 @@ All notable changes to the data, schema, documents and tools. The format follows
 
 ### Fixed
 
+- **Wikipedia link:** genre pages and the viewer card now link straight to the English article, and only when one exists. Before, every genre with a Wikidata id showed the link, and for a genre with no English article it opened an error page.
 - **Phone, field zoom:** the search box and the Options menus use 16 px text on a touch screen. iOS Safari no longer zooms the page when a field gets the focus.
 - **Phone, detail card:** a genre name in a parent link no longer breaks in the middle of a word.
 - **Short window:** on a phone on its side, the open key scrolls inside the canvas and its button stays in view. The tools show icons only and the footer is one line.
