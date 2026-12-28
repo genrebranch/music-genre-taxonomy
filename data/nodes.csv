@@ -212,7 +212,7 @@ beneventan-chant,Beneventan Chant,false,musicbrainz,CC0-1.0,musicbrainz,26685717
 benga,Benga,false,musicbrainz,CC0-1.0,musicbrainz,cdf63035-2083-4520-9c20-84d540886ab3,Q6301761,,,,Benga music
 bengali-music,Bengali Music,false,discogs,CC0-1.0,discogs,,,Bengali Music,style,folk-world-and-country,
 beni,Beni,false,musicbrainz,CC0-1.0,musicbrainz,8c6a0ba9-7583-447d-b50c-a158708bdc58,Q55605210,,,marching-band,Beni (music)
-benna,Benna,false,musicbrainz,CC0-1.0,musicbrainz,7e0254b5-a8c1-4ec2-9684-872c416f2902,Q4889602,,,,Benna (genre)
+benna,Benna,false,musicbrainz,CC0-1.0,musicbrainz,7e0254b5-a8c1-4ec2-9684-872c416f2902,Q4889602,,,calypso,Benna (genre)
 beompae,Beompae,false,musicbrainz,CC0-1.0,musicbrainz,d73b2574-c62a-4239-a032-54edb66cf60e,Q4371786,,,,Beompae
 berlin-school,Berlin-School,false,discogs,CC0-1.0,discogs|musicbrainz,ae93e318-c563-4bb7-9a48-eb2f4e4df96f,Q530750,Berlin-School,style,electronic|progressive-electronic,Berlin School of electronic music
 bećarac,Bećarac,false,discogs,CC0-1.0,discogs,,,Bećarac,style,folk-world-and-country,
@@ -594,7 +594,7 @@ danzon,Danzon,false,discogs,CC0-1.0,discogs,,,Danzon,style,latin,
 danzón,Danzón,false,musicbrainz,CC0-1.0,musicbrainz,3351a42f-2565-455c-9509-82560e98c1f1,Q1165358,,,,Danzón
 dariacore,Dariacore,false,musicbrainz,CC0-1.0,musicbrainz,5ea0841e-dd9b-46cd-85fc-b01373fa7b55,Q120484427,,,edm,Dariacore
 dark-ambient,Dark Ambient,true,discogs,CC0-1.0,discogs|musicbrainz,01ecf8e4-7f7a-4145-ae97-504d3109633d,Q756956,Dark Ambient,style,ambient|electronic|post-industrial,Dark ambient
-dark-cabaret,Dark Cabaret,false,musicbrainz,CC0-1.0,musicbrainz,66e222b5-4a1f-4626-90c6-d0f7029d7dec,Q1166158,,,,Dark cabaret
+dark-cabaret,Dark Cabaret,false,musicbrainz,CC0-1.0,musicbrainz,66e222b5-4a1f-4626-90c6-d0f7029d7dec,Q1166158,,,dark-wave,Dark cabaret
 dark-disco,Dark Disco,false,musicbrainz,CC0-1.0,musicbrainz,cbea6078-eff4-42e9-ad94-8a1a049ca5c5,Q109873537,,,edm,
 dark-electro,Dark Electro,false,discogs,CC0-1.0,discogs|musicbrainz,24db3574-7c54-4d9b-b238-8d17eb7e8d63,Q4155078,Dark Electro,style,ebm|electro-industrial|electronic,Dark electro
 dark-folk,Dark Folk,false,musicbrainz,CC0-1.0,musicbrainz,16103855-c0f1-4221-81d8-eafc53b1b41c,Q106621114,,,neofolk,
@@ -1872,7 +1872,7 @@ reggae-panameño,Reggae Panameño,false,musicbrainz,CC0-1.0,musicbrainz,6c7936c1
 reggae-pop,Reggae-Pop,false,discogs,CC0-1.0,discogs|musicbrainz,125f8214-a25d-4047-a96e-0fee46d30716,Q98528253,Reggae-Pop,style,electronic|pop|reggae,Reggae pop
 reggae-rock,Reggae Rock,false,musicbrainz,CC0-1.0,musicbrainz,fab69fe7-de95-43f7-9629-67e520dfbebb,Q7308175,,,rock,Reggae rock
 reggaeton,Reggaeton,false,discogs,CC0-1.0,discogs|musicbrainz,bb14fb18-af6b-4547-9130-47fc4b208f48,Q202930,Reggaeton,style,hip-hop|latin|pop,Reggaeton
-regional-mexicano,Regional Mexicano,false,musicbrainz,CC0-1.0,musicbrainz,c5c255f9-a93d-4940-9c17-223ac887958e,Q7309098,,,,Regional Mexican music
+regional-mexicano,Regional Mexicano,false,musicbrainz,CC0-1.0,musicbrainz,c5c255f9-a93d-4940-9c17-223ac887958e,Q7309098,,,latin,Regional Mexican music
 religious,Religious,false,discogs,CC0-1.0,discogs,,,Religious,style,classical|folk-world-and-country|non-music,
 renaissance,Renaissance,false,discogs,CC0-1.0,discogs|musicbrainz,54a4ff47-c153-4337-8a0c-c6e3a4ee9aa9,Q201405,Renaissance,style,classical|western-classical,Renaissance music
 reparto,Reparto,false,musicbrainz,CC0-1.0,musicbrainz,7d261844-0aa2-481a-b573-3e467133e886,Q124713283,,,cubatón,

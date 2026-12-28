@@ -2,6 +2,8 @@ name,normal,node,source,licence
 2-step,2step,2-step,musicbrainz,CC0-1.0
 2 tone,2tone,2-tone,musicbrainz,CC0-1.0
 3-step,3step,3-step,musicbrainz,CC0-1.0
+8-bit metalcore,8bitmetalcore,nintendocore,hand,CC-BY-4.0
+8-bit music,8bitmusic,chiptune,hand,CC-BY-4.0
 aak,aak,aak,musicbrainz,CC0-1.0
 abhang,abhang,abhang,musicbrainz,CC0-1.0
 aboio,aboio,aboio,musicbrainz,CC0-1.0
@@ -16,6 +18,7 @@ Acid House,acidhouse,acid-house,discogs,CC0-1.0
 acid house,acidhouse,acid-house,musicbrainz,CC0-1.0
 Acid Jazz,acidjazz,acid-jazz,discogs,CC0-1.0
 acid jazz,acidjazz,acid-jazz,musicbrainz,CC0-1.0
+Acid pop,acidpop,psychedelic-pop,hand,CC-BY-4.0
 Acid Rock,acidrock,acid-rock,discogs,CC0-1.0
 acid rock,acidrock,acid-rock,musicbrainz,CC0-1.0
 acid techno,acidtechno,acid-techno,musicbrainz,CC0-1.0
@@ -47,6 +50,7 @@ afro trap,afrotrap,afro-trap,musicbrainz,CC0-1.0
 afro-zouk,afrozouk,afro-zouk,musicbrainz,CC0-1.0
 agbadza,agbadza,agbadza,musicbrainz,CC0-1.0
 agbekor,agbekor,agbekor,musicbrainz,CC0-1.0
+Aggrepo,aggrepo,ebm,hand,CC-BY-4.0
 aggrotech,aggrotech,aggrotech,musicbrainz,CC0-1.0
 agronejo,agronejo,agronejo,musicbrainz,CC0-1.0
 Aguinaldo,aguinaldo,aguinaldo,discogs,CC0-1.0
@@ -70,9 +74,11 @@ alternative metal,alternativemetal,alternative-metal,musicbrainz,CC0-1.0
 alternative pop,alternativepop,alternative-pop,musicbrainz,CC0-1.0
 alternative punk,alternativepunk,alternative-punk,musicbrainz,CC0-1.0
 alternative r&b,alternativerandb,alternative-r-and-b,musicbrainz,CC0-1.0
+Alternative rap,alternativerap,alternative-hip-hop,hand,CC-BY-4.0
 Alternative Rock,alternativerock,alternative-rock,discogs,CC0-1.0
 alternative rock,alternativerock,alternative-rock,musicbrainz,CC0-1.0
 Alt-Pop,altpop,alt-pop,discogs,CC0-1.0
+Alt-R&B,altrandb,alternative-r-and-b,hand,CC-BY-4.0
 alté,alté,alté,musicbrainz,CC0-1.0
 Amapiano,amapiano,amapiano,discogs,CC0-1.0
 amapiano,amapiano,amapiano,musicbrainz,CC0-1.0
@@ -92,7 +98,9 @@ ambrosian chant,ambrosianchant,ambrosian-chant,musicbrainz,CC0-1.0
 americana,americana,americana,musicbrainz,CC0-1.0
 american gamelan,americangamelan,american-gamelan,musicbrainz,CC0-1.0
 american primitive guitar,americanprimitiveguitar,american-primitive-guitar,musicbrainz,CC0-1.0
+American primitivism,americanprimitivism,american-primitive-guitar,hand,CC-BY-4.0
 amigacore,amigacore,amigacore,musicbrainz,CC0-1.0
+Anarchist punk,anarchistpunk,anarcho-punk,hand,CC-BY-4.0
 Anarcho-Punk,anarchopunk,anarcho-punk,discogs,CC0-1.0
 anarcho-punk,anarchopunk,anarcho-punk,musicbrainz,CC0-1.0
 Anatolian Rock,anatolianrock,anatolian-rock,discogs,CC0-1.0
@@ -109,6 +117,7 @@ anti-folk,antifolk,anti-folk,musicbrainz,CC0-1.0
 AOR,aor,aor,discogs,CC0-1.0
 aor,aor,aor,musicbrainz,CC0-1.0
 apala,apala,apala,musicbrainz,CC0-1.0
+Apocalyptic folk,apocalypticfolk,neofolk,hand,CC-BY-4.0
 appalachian folk,appalachianfolk,appalachian-folk,musicbrainz,CC0-1.0
 Appalachian Music,appalachianmusic,appalachian-music,discogs,CC0-1.0
 aquacrunk,aquacrunk,aquacrunk,musicbrainz,CC0-1.0
@@ -131,6 +140,7 @@ Art Rock,artrock,art-rock,discogs,CC0-1.0
 art rock,artrock,art-rock,musicbrainz,CC0-1.0
 Art Song,artsong,art-song,discogs,CC0-1.0
 art song,artsong,art-song,musicbrainz,CC0-1.0
+Art techno,arttechno,idm,hand,CC-BY-4.0
 ashkenazi cantorial music,ashkenazicantorialmusic,ashkenazi-cantorial-music,musicbrainz,CC0-1.0
 asian rock,asianrock,asian-rock,musicbrainz,CC0-1.0
 asmr,asmr,asmr,musicbrainz,CC0-1.0
@@ -141,6 +151,7 @@ atmospheric drum and bass,atmosphericdrumandbass,atmospheric-drum-and-bass,music
 atmospheric sludge metal,atmosphericsludgemetal,atmospheric-sludge-metal,musicbrainz,CC0-1.0
 Atonal,atonal,atonal,discogs,CC0-1.0
 Audiobook,audiobook,audiobook,discogs,CC0-1.0
+Audio Collage,audiocollage,sound-collage,hand,CC-BY-4.0
 audio documentary,audiodocumentary,audio-documentary,musicbrainz,CC0-1.0
 audio drama,audiodrama,audio-drama,musicbrainz,CC0-1.0
 autonomic,autonomic,autonomic,musicbrainz,CC0-1.0
@@ -151,7 +162,9 @@ Avant-garde Jazz,avantgardejazz,avant-garde-jazz,discogs,CC0-1.0
 avant-garde jazz,avantgardejazz,avant-garde-jazz,musicbrainz,CC0-1.0
 avant-garde metal,avantgardemetal,avant-garde-metal,musicbrainz,CC0-1.0
 avant-garde pop,avantgardepop,avant-garde-pop,musicbrainz,CC0-1.0
+Avant-jazz,avantjazz,avant-garde-jazz,hand,CC-BY-4.0
 avant-prog,avantprog,avant-prog,musicbrainz,CC0-1.0
+Avant-rock,avantrock,experimental-rock,hand,CC-BY-4.0
 avanzada,avanzada,avanzada,musicbrainz,CC0-1.0
 avtorskaya pesnya,avtorskayapesnya,avtorskaya-pesnya,musicbrainz,CC0-1.0
 Axé,axé,axé,discogs,CC0-1.0

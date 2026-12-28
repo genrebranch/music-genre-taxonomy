@@ -6,6 +6,8 @@ All notable changes to the data, schema, documents and tools. The format follows
 
 ### Added
 
+- **Data from Wikipedia leads:** three parent links (Regional Mexicano under Latin, Dark Cabaret under Darkwave, Benna under Calypso) and 13 aliases, such as "8-bit music" for Chiptune. A script lists leads from the English Wikipedia infoboxes; a person checks each one. Each reason cites the article revision, and the source where one exists. No Wikipedia text is taken.
+- **Counts:** <!--count:nodes-->2,472<!--/count--> genres, <!--count:links-->4,801<!--/count--> links, <!--count:aliases-->3,051<!--/count--> aliases.
 - **Wikipedia title (schema 1.2.0):** `external.wikipedia_title` in `taxonomy.json` and a last column `wikipedia_title` in `nodes.csv`. It is the title of the English Wikipedia article on the genre's Wikidata item, from the Wikidata sitelinks (CC0). The field is left out when there is no English article.
 
 - **FAQ page:** `faq.html` answers 17 common questions: sources, main genres, more than one parent, confidence, reports, reuse and credit, files and versions, matching tags, changes over time, API, affiliation, tracking and LLM tools. Each answer links to the page or file that holds the detail. The page has `FAQPage` JSON-LD from the same list. It is in the menu, both footers and `sitemap.xml`.
@@ -76,7 +78,7 @@ All notable changes to the data, schema, documents and tools. The format follows
   - Under Psy-Trance: Experimental Psytrance, Natural Trance and UK Psychedelic.
 - **Eight aliases:** "Darkpsy" for Dark Psytrance; "Forest Psy" for Forest Psytrance; "Psyprog", "Prog Psy" and "Psygressive" for Progressive Psytrance; "Psytech", "Psytechno" and "Psytek" for Psychedelic Techno.
 - **Source:** the genre pages of Psytrance Connection (`psytranceconnection.com`). The data holds each genre name, its parent and the page address. It holds no text from the pages. One source states each of these links.
-- **Counts:** <!--count:nodes-->2,472<!--/count--> genres, <!--count:links-->4,798<!--/count--> links, <!--count:aliases-->3,038<!--/count--> aliases.
+- **Counts:** 2,472 genres, 4,798 links, 3,038 aliases.
 - **Method:** a script fetched each cited page and read its "Part of" line. Tree `b33228d9338d`.
 
 ## [1.3.0] - 2026-12-22

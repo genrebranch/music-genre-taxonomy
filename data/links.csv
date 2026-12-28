@@ -403,6 +403,7 @@ beneventan-chant,plainchant,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q40837
 bengali-music,folk-world-and-country,subgenre_of,discogs,CC0-1.0,derived,co-occurrence 1.00 of 2177 releases,low
 beni,marching-band,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz 8c6a0ba9-7583-447d-b50c-a158708bdc58 subgenre of 28810f27-a1b7-4719-abce-368d6261385a,high
 beni,marching-band,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q55605210 subclass of Q110592786,high
+benna,calypso,subgenre_of,hand,CC-BY-4.0,sourced,https://en.wikipedia.org/w/index.php?title=Calypso_music&oldid=1392265749 names benna of Antigua and Barbuda among the genres of the calypso family (checked 2026-12-28; Wikipedia only),high
 berlin-school,electronic,subgenre_of,discogs,CC0-1.0,derived,co-occurrence 1.00 of 21178 releases,low
 berlin-school,progressive-electronic,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz ae93e318-c563-4bb7-9a48-eb2f4e4df96f subgenre of 2d069613-cd1b-4ce8-ad90-d0925e4ff9c9,high
 berlin-school,progressive-electronic,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q530750 subclass of Q79784514,high
@@ -1139,6 +1140,7 @@ dariacore,edm,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q120484427 subclass 
 dark-ambient,ambient,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q756956 subclass of Q193207,high
 dark-ambient,electronic,subgenre_of,discogs,CC0-1.0,derived,co-occurrence 0.99 of 91713 releases,low
 dark-ambient,post-industrial,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q756956 subclass of Q936942,high
+dark-cabaret,dark-wave,subgenre_of,hand,CC-BY-4.0,sourced,https://en.wikipedia.org/w/index.php?title=Dark_wave&oldid=1391082856 names dark cabaret as a strand of dark wave (checked 2026-12-28; Wikipedia only),high
 dark-disco,edm,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz cbea6078-eff4-42e9-ad94-8a1a049ca5c5 subgenre of 3976e9ba-16d0-461d-b732-99408a0374ba,high
 dark-disco,edm,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q109873537 subclass of Q851213,high
 dark-electro,ebm,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q4155078 subclass of Q372103,high
@@ -3716,6 +3718,7 @@ reggae-rock,rock,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q7308175 subclass
 reggaeton,hip-hop,subgenre_of,discogs,CC0-1.0,derived,co-occurrence 0.36 of 12407 releases,low
 reggaeton,latin,subgenre_of,discogs,CC0-1.0,derived,co-occurrence 0.97 of 12407 releases,low
 reggaeton,pop,subgenre_of,discogs,CC0-1.0,derived,co-occurrence 0.26 of 12407 releases,low
+regional-mexicano,latin,subgenre_of,hand,CC-BY-4.0,sourced,"https://en.wikipedia.org/w/index.php?title=Latin_music&oldid=1389999966 counts Regional Mexican as a part of Latin music; its source, a Billboard issue (https://books.google.com/books?id=CxAEAAAAMBAJ&pg=PA4), splits the Latin charts into Latin pop, Regional Mexican and tropical (checked 2026-12-28)",high
 religious,classical,subgenre_of,discogs,CC0-1.0,derived,co-occurrence 0.28 of 90795 releases,low
 religious,folk-world-and-country,subgenre_of,discogs,CC0-1.0,derived,co-occurrence 0.46 of 90795 releases,low
 religious,non-music,subgenre_of,discogs,CC0-1.0,derived,co-occurrence 0.27 of 90795 releases,low
