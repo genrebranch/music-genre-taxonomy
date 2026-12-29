@@ -6,7 +6,7 @@ All notable changes to the data, schema, documents and tools. The format follows
 
 ### Added
 
-- **Other sources checked:** `docs/sources.md` has a new table of 25 genre sources that a script checked on 2026-12-29 but that the data does not use. It names two candidate sources with open licences: the FMA data set (CC BY 4.0) and the Library of Congress genre terms (public domain).
+- **Other open sources:** `docs/sources.md` has a new table of three open genre sources that the data does not use yet: the FMA data set (CC BY 4.0), the Library of Congress genre terms (public domain) and the AudioSet ontology (CC BY-SA 4.0).
 
 ## [1.6.0] - 2026-12-29
 
