@@ -20,6 +20,29 @@ What each licence page says (read on 2026-11-15):
 - **Discogs:** "This data is made available under the CC0 No Rights Reserved license."
 - **Wikidata:** "All structured data (i.e. the main, Property, Lexeme, and EntitySchema namespaces) is released into the public domain." Wikidata describes this as CC0.
 
+## Other sources checked
+
+These sources were checked on 2026-12-29 and are not used. A script read each page, its terms page and its `robots.txt`. The table states only what the script found. A source moves into the source table only after its own design and a new data version.
+
+| Source | What it holds | What the check found | Possible use |
+| --- | --- | --- | --- |
+| [Free Music Archive (FMA) data set](https://github.com/mdeff/fma) | 163 genres, with name and parent | Metadata is CC BY 4.0, as the README states | Candidate source: same licence as this data |
+| [LC Genre/Form Terms](https://id.loc.gov/download/) | Library of Congress genre and form terms, with bulk downloads | The about page calls the linked data a public domain data set. The genre page refused the script (HTTP 403) | Candidate source, mainly for art, folk and classical music |
+| [AudioSet ontology](https://research.google.com/audioset/ontology/music_genre_1.html) | A genre tree for sound labels | The ontology is CC BY-SA 4.0 (download page and GitHub README) | Leads only: share-alike, as for Wikipedia |
+| [Variations3 form, genre and style list](https://dlib.indiana.edu/projects/variations3/metadata/guide/controlVocabs/fgsAlpha.html) | A library list of forms, genres and styles, alphabetical and in a hierarchy | No licence statement found. The page names Library of Congress Subject Headings, Grove Music Online, Allmusic Guide and Amazon as its references | Leads only, until the licence is known |
+| Fandom wikis ([Aesthetics](https://aesthetics.fandom.com/wiki/Category:Music_Genres), [Culture](https://culture.fandom.com/wiki/List_of_music_genres_and_styles)) | Genre lists | The pages, the licence page and `robots.txt` refused the script (HTTP 403). Licence not checked | Not checked |
+| [Rate Your Music](https://rateyourmusic.com/genres/), [AllMusic](https://www.allmusic.com/genres), [Album of the Year](https://www.albumoftheyear.org/genre/list.php) | Genre databases with hierarchies | Each page refused the script (HTTP 403). `robots.txt` of Rate Your Music forbids automated access without permission; the files of the other two hold `Disallow: /` lines | None |
+| [Musicmap](https://musicmap.info/) | A genealogy of popular music genres | "All rights reserved." The notice forbids reproduction or reuse without the written consent of the creator | None |
+| [Every Noise at Once](https://everynoise.com/) | A map of genre names | No licence statement found | None |
+| [Music Genres List](https://www.musicgenreslist.com/) (site and PDF) | A long list of genres and subgenres | "All rights reserved." | None |
+| [Muuts](https://muuts.net/genres/) | Genres by main genre | The terms forbid copying text beyond quotation | None |
+| [List Challenges](https://www.listchallenges.com/music-genres-and-sub-genres) | A user list | The terms forbid copying or publishing any part of the site | None |
+| [mukken](https://www.mukken.com/genres) | Genres A to Z | "All rights reserved." The terms forbid reuse of content | None |
+| [Chosic](https://www.chosic.com/list-of-music-genres/), [Muros de absenta](https://murosdeabsenta.com/en/music-genres/), [Enchanted Learning](https://www.enchantedlearning.com/wordlist/music-genres.shtml), [qntm](https://qntm.org/genres), [bliss](https://www.blisshq.com/music-library-management-blog/2011/01/25/fundamental-music-genre-list/) | Genre lists by one author or site | A copyright notice, or no licence statement | None |
+| [Epidemic Sound](https://www.epidemicsound.com/music/genres/), [Tracklib](https://www.tracklib.com/songs/genres), [Viberate](https://www.viberate.com/music-genres/), [zig-zag](https://www.zig-zag.fm/genres), [Identity Music](https://support.identitymusic.com/en/articles/5553449-genre-sub-genre-list) | Genre lists of music services | No open licence found. The terms pages of some load by script only in part | None |
+
+"None" means no data is taken. A page in this table can still help a person who checks a lead by hand.
+
 ## Attribution
 
 CC0 asks for no credit. This repo gives credit anyway. If you reuse this data, use this line:
