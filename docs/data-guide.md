@@ -76,7 +76,7 @@ Confidence rule. The value follows from `source` and `basis` only. It does not c
 
 | Confidence | Links | Rule |
 | --- | --- | --- |
-| `high` | <!--count:links_high-->3,556<!--/count--> | A source states the link: Wikidata one step, MusicBrainz "subgenre of", or a hand link that cites the page |
+| `high` | <!--count:links_high-->3,577<!--/count--> | A source states the link: Wikidata one step, MusicBrainz "subgenre of", or a hand link that cites the page |
 | `medium` | <!--count:links_medium-->152<!--/count--> | A chain of two Wikidata "subclass of" statements |
 | `low` | <!--count:links_low-->1,093<!--/count--> | A statistic: Discogs co-occurrence. Co-occurrence does not state a hierarchy |
 
@@ -215,7 +215,7 @@ The function returns `None` when no ancestor is tag-level.
 
 ## DAG caveats
 
-- **Many parents:** <!--count:multi_parent-->865<!--/count--> genres have two or more distinct parents. A tree drawing shows each genre once, under one parent. The viewer picks the nearest parent. The data keeps all parents.
+- **Many parents:** <!--count:multi_parent-->872<!--/count--> genres have two or more distinct parents. A tree drawing shows each genre once, under one parent. The viewer picks the nearest parent. The data keeps all parents.
 - **Roots:** <!--count:roots-->304<!--/count--> genres have no parent. <!--count:isolated-->255<!--/count--> of them have no child either.
 - **No cycles:** `tools/check.py` tests that the graph has no cycle.
 - **Duplicate rows:** a pair from two sources has two rows. Use a set of parents.

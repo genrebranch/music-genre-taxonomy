@@ -108,7 +108,7 @@ ars-antiqua,Ars Antiqua,false,musicbrainz,CC0-1.0,musicbrainz,196a8a7b-c7c8-4e5f
 ars-nova,Ars Nova,false,musicbrainz,CC0-1.0,musicbrainz,6de58694-aabd-4600-9cd8-095e724a86c8,Q210854,,,medieval,Ars nova
 ars-subtilior,Ars Subtilior,false,musicbrainz,CC0-1.0,musicbrainz,5954523f-8847-4ccf-91e6-504cd090b1cd,Q704073,,,medieval,Ars subtilior
 art-pop,Art Pop,false,musicbrainz,CC0-1.0,musicbrainz,930ef127-3653-4677-9b95-ecc90c7c1a14,Q25094849,,,pop,Art pop
-art-punk,Art Punk,false,musicbrainz,CC0-1.0,musicbrainz,6e105daf-c06d-431e-8e33-1b8da3e48f7e,Q659599,,,punk,Art punk
+art-punk,Art Punk,false,musicbrainz,CC0-1.0,musicbrainz,6e105daf-c06d-431e-8e33-1b8da3e48f7e,Q659599,,,punk|punk-rock,Art punk
 art-rock,Art Rock,true,discogs,CC0-1.0,discogs|musicbrainz,b7ef058e-6d83-4ca4-8123-9724bff4648b,Q217467,Art Rock,style,rock,Art rock
 art-song,Art Song,false,discogs,CC0-1.0,discogs|musicbrainz,a93d203b-7399-4bcb-8600-579a508698d9,Q4797274,Art Song,style,classical|western-classical,Art song
 artcore,Artcore,false,musicbrainz,CC0-1.0,musicbrainz,a9207ed8-8173-420d-a8d7-5add746d7304,Q111442385,,,edm,
@@ -222,7 +222,7 @@ bhavageethe,Bhavageethe,false,musicbrainz,CC0-1.0,musicbrainz,800943f2-5076-464c
 bhojpuri-pop,Bhojpuri Pop,false,musicbrainz,CC0-1.0,musicbrainz,6181a758-eda0-487f-85b0-ed4758485936,Q134589204,,,indian-pop,
 big-band,Big Band,false,discogs,CC0-1.0,discogs|musicbrainz,e7bb9a21-9556-4b85-bc78-5f69a3d0577d,Q105756581,Big Band,style,jazz,
 big-beat,Big Beat,true,discogs,CC0-1.0,discogs|musicbrainz,aac07ae0-8acf-4249-b5c0-2762b53947a2,Q858579,Big Beat,style,breakbeat|electronic,Big beat
-big-room-house,Big Room House,false,musicbrainz,CC0-1.0,musicbrainz,d4b71a23-7dc0-4291-9a8d-a27d5dbbf9f2,Q15300817,,,house,Big room house
+big-room-house,Big Room House,false,musicbrainz,CC0-1.0,musicbrainz,d4b71a23-7dc0-4291-9a8d-a27d5dbbf9f2,Q15300817,,,electro-house|house,Big room house
 big-room-trance,Big Room Trance,false,musicbrainz,CC0-1.0,musicbrainz,302123f6-aaa4-4dd1-91aa-aeb622536329,Q108831582,,,trance,
 biguine,Biguine,false,musicbrainz,CC0-1.0,musicbrainz,4f9519f9-6bbc-4f2e-a279-c4fdf216a2f3,Q814402,,,latin,Biguine
 bikutsi,Bikutsi,false,musicbrainz,CC0-1.0,musicbrainz,d7db2674-0b59-4650-a518-87f7f7f4c4fc,Q860196,,,,Bikutsi
@@ -430,7 +430,7 @@ chinese-opera,Chinese Opera,false,musicbrainz,CC0-1.0,musicbrainz,f369323a-f515-
 chinese-revolutionary-opera,Chinese Revolutionary Opera,false,musicbrainz,CC0-1.0,musicbrainz,bc79ed3b-dca7-41e0-9bee-8d3188fddfeb,Q756324,,,beijing-opera,Revolutionary opera
 chipmunk-soul,Chipmunk Soul,false,musicbrainz,CC0-1.0,musicbrainz,cec1580a-ef3c-4928-b302-58015335c7b0,Q1074569,,,hip-hop,Chipmunk soul
 chiptune,Chiptune,true,discogs,CC0-1.0,discogs|musicbrainz,103a65bb-35d9-4d27-9c9b-f35a458621ba,Q135637,Chiptune,style,bit-music|electronic,Chiptune
-chopped-and-screwed,Chopped And Screwed,false,musicbrainz,CC0-1.0,musicbrainz,8a2e8d9c-3402-4e83-b35d-a23e8016461a,Q2261628,,,hip-hop,Chopped and screwed
+chopped-and-screwed,Chopped And Screwed,false,musicbrainz,CC0-1.0,musicbrainz,8a2e8d9c-3402-4e83-b35d-a23e8016461a,Q2261628,,,hip-hop|southern-hip-hop,Chopped and screwed
 chopper,Chopper,false,musicbrainz,CC0-1.0,musicbrainz,44c86fca-a84b-4967-abea-a3b5757c19b7,Q3791697,,,hardcore-hip-hop,Chopper (rap)
 choral,Choral,false,discogs,CC0-1.0,discogs,,,Choral,style,classical,
 choral-symphony,Choral Symphony,false,musicbrainz,CC0-1.0,musicbrainz,e691c13f-22a4-466b-99e1-0d9983e58f67,Q2142754,,,symphony,Choral symphony
@@ -451,7 +451,7 @@ cilokaq,Cilokaq,false,musicbrainz,CC0-1.0,musicbrainz,5f22c051-37b6-4bf0-b231-e0
 cinematic-classical,Cinematic Classical,false,musicbrainz,CC0-1.0,musicbrainz,23b490c7-69f9-418c-8e63-32f1a683dcf1,Q106594706,,,contemporary-classical|western-classical,
 ciranda,Ciranda,false,musicbrainz,CC0-1.0,musicbrainz,e9d8ba12-8ea7-4a74-92cb-90339765402b,Q504476,,,coco,
 circus-march,Circus March,false,musicbrainz,CC0-1.0,musicbrainz,6ce17d02-4aa7-4463-abb9-899abc44a9a2,Q7438911,,,march,Screamer (march)
-city-pop,City Pop,false,discogs,CC0-1.0,discogs|musicbrainz,5fef47af-772b-48e2-8e49-855f7d999e81,Q11307326,City Pop,style,electronic|funk-soul|pop|rock,City pop
+city-pop,City Pop,false,discogs,CC0-1.0,discogs|musicbrainz,5fef47af-772b-48e2-8e49-855f7d999e81,Q11307326,City Pop,style,electronic|funk-soul|j-pop|pop|rock,City pop
 classic-blues,Classic Blues,false,musicbrainz,CC0-1.0,musicbrainz,15f9b448-6f2d-45a4-b11b-1fcdf45be203,Q1309336,,,blues|vaudeville,Classic female blues
 classic-country,Classic Country,false,musicbrainz,CC0-1.0,musicbrainz,9cc9ea3b-e189-4def-9e47-86e9dc643eee,Q5128236,,,country,Classic country
 classic-goa,Classic Goa,false,hand,CC-BY-4.0,hand,,,,,goa-trance,
@@ -471,7 +471,7 @@ cocktail-nation,Cocktail Nation,false,musicbrainz,CC0-1.0,musicbrainz,5d86d992-3
 coco,Coco,false,musicbrainz,CC0-1.0,musicbrainz,e348168e-24f8-4d6a-87ed-b9389934a14a,Q502448,,,,Coco (music)
 coke-rap,Coke Rap,false,musicbrainz,CC0-1.0,musicbrainz,caca7aa8-7c7f-47e0-b2a2-40dd55340b48,Q137541541,,,gangsta-rap,
 coladeira,Coladeira,false,musicbrainz,CC0-1.0,musicbrainz,b5a9b721-6fbd-46ae-a229-ddd5ca8487d7,Q2982341,,,,Coladeira
-coldwave,Coldwave,false,discogs,CC0-1.0,discogs|musicbrainz,6f411023-a59f-4546-b8a3-ae8127911cec,Q2343562,Coldwave,style,electronic|new-wave|post-punk|rock,Cold wave (music)
+coldwave,Coldwave,false,discogs,CC0-1.0,discogs|musicbrainz,6f411023-a59f-4546-b8a3-ae8127911cec,Q2343562,Coldwave,style,dark-wave|electronic|new-wave|post-punk|rock,Cold wave (music)
 colindă,Colindă,false,musicbrainz,CC0-1.0,musicbrainz,ef7e40c5-e00f-487b-a86c-0228e63fea57,Q331810,,,christmas-music,Colindă
 colour-bass,Colour Bass,false,musicbrainz,CC0-1.0,musicbrainz,6352a404-ef81-4b5a-afad-299606027903,Q108197774,,,brostep,Colour bass
 comedy,Comedy,true,discogs,CC0-1.0,discogs|musicbrainz,119ecf69-7d87-4f63-bc83-2959a0111a55,Q5151495,Comedy,style,non-music,Comedy music
@@ -534,7 +534,7 @@ crossover-jazz,Crossover Jazz,false,musicbrainz,CC0-1.0,musicbrainz,af1040cf-d8b
 crossover-prog,Crossover Prog,false,musicbrainz,CC0-1.0,musicbrainz,eee90717-3eee-41bd-b463-003c180544bd,Q65937817,,,progressive-rock,
 crossover-thrash,Crossover Thrash,false,discogs,CC0-1.0,discogs|musicbrainz,9f7c0c5a-9a5e-4bbc-bf98-036d2d98bbe3,Q932977,Crossover Thrash,style,hardcore-punk|rock|thrash-metal,Crossover thrash
 cruise,Cruise,false,musicbrainz,CC0-1.0,musicbrainz,6abf434f-9122-4150-a21c-cb87d67df462,Q117198196,,,edm,
-crunk,Crunk,false,discogs,CC0-1.0,discogs|musicbrainz,44c375ed-1041-4aa7-a2a0-05fb28135da3,Q936573,Crunk,style,hip-hop,Crunk
+crunk,Crunk,false,discogs,CC0-1.0,discogs|musicbrainz,44c375ed-1041-4aa7-a2a0-05fb28135da3,Q936573,Crunk,style,hip-hop|southern-hip-hop,Crunk
 crunkcore,Crunkcore,false,musicbrainz,CC0-1.0,musicbrainz,03ea79fb-02a5-46e3-914b-49ca5dd67a86,Q2426383,,,crunk|post-hardcore,Crunkcore
 crust,Crust,false,discogs,CC0-1.0,discogs,,,Crust,style,rock,
 crust-punk,Crust Punk,false,musicbrainz,CC0-1.0,musicbrainz,f66d7266-eb3d-4ef3-b4d8-b7cd992f918b,Q825769,,,hardcore-punk,Crust punk
@@ -579,7 +579,7 @@ d-beat,D-beat,false,musicbrainz,CC0-1.0,musicbrainz,ad41288f-0803-4e2e-859f-148e
 dabke,Dabke,false,discogs,CC0-1.0,discogs|musicbrainz,4ef0ff22-6dc7-416a-855c-a84de5b7637a,Q1156570,Dabke,style,folk-world-and-country,Dabke
 dance,Dance,false,musicbrainz,CC0-1.0,musicbrainz,e5bba957-8c91-496a-a675-c6d0c6b51c33,Q11787389,,,,Club music
 dance-pop,Dance-pop,false,discogs,CC0-1.0,discogs|musicbrainz,b739a895-85ed-4ad3-8717-4e9ef5387dd8,Q211756,Dance-pop,style,club|dance|electronic|pop,Dance-pop
-dance-punk,Dance-punk,false,musicbrainz,CC0-1.0,musicbrainz,509c006f-67c2-4c54-a568-d2b415cb0642,Q1643549,,,post-punk,Dance-punk
+dance-punk,Dance-punk,false,musicbrainz,CC0-1.0,musicbrainz,509c006f-67c2-4c54-a568-d2b415cb0642,Q1643549,,,electronic-rock|post-punk,Dance-punk
 dance-punk-revival,Dance-punk Revival,false,musicbrainz,CC0-1.0,musicbrainz,c988e593-ee53-4b23-a99f-7a9b75d58acd,Q133501932,,,dance-punk|post-punk-revival,
 dance-rock,Dance-rock,false,musicbrainz,CC0-1.0,musicbrainz,2c473395-9cd5-465d-8d85-c308de067c04,Q2281409,,,club|dance|rock,Dance-rock
 dancefloor-drum-and-bass,Dancefloor Drum And Bass,false,musicbrainz,CC0-1.0,musicbrainz,5af8f19f-ea20-44cb-b6a3-05d5ed8b19a9,Q107332291,,,drum-and-bass,
@@ -603,7 +603,7 @@ dark-jazz,Dark Jazz,false,discogs,CC0-1.0,discogs|musicbrainz,fd7b5582-e69c-40ad
 dark-plugg,Dark Plugg,false,musicbrainz,CC0-1.0,musicbrainz,e7471575-4d36-462e-8649-b1c9facdddca,Q116679787,,,plugg,
 dark-progressive,Dark Progressive,false,hand,CC-BY-4.0,hand,,,,,progressive-psytrance,
 dark-psytrance,Dark Psytrance,false,musicbrainz,CC0-1.0,musicbrainz,9e70bec0-18b3-4bcd-b96c-1a607661f3b8,Q2452152,,,psytrance,
-dark-wave,Darkwave,false,discogs,CC0-1.0,discogs|musicbrainz,c4a72fcd-e291-43c8-a546-9ce1764ff31b,Q3840596,Darkwave,style,electronic|post-punk|rock,Dark wave
+dark-wave,Darkwave,false,discogs,CC0-1.0,discogs|musicbrainz,c4a72fcd-e291-43c8-a546-9ce1764ff31b,Q3840596,Darkwave,style,electronic|new-wave|post-punk|rock,Dark wave
 darkcore,Darkcore,false,musicbrainz,CC0-1.0,musicbrainz,74e08062-3737-4744-9177-873d8c1eb6ac,Q11693017,,,breakbeat-hardcore,Darkcore
 darkcore-edm,Darkcore Edm,false,musicbrainz,CC0-1.0,musicbrainz,011feba0-d7a5-4441-bb28-5ce3b16aaa11,Q123543092,,,hardcore-techno,
 darkstep,Darkstep,false,musicbrainz,CC0-1.0,musicbrainz,8a51f0fd-1c24-4938-8e6a-e70c6e95b629,Q1166321,,,drum-and-bass,Darkstep
@@ -677,12 +677,12 @@ doomgaze,Doomgaze,false,musicbrainz,CC0-1.0,musicbrainz,f1437f4a-94b8-4828-9770-
 doskpop,Doskpop,false,musicbrainz,CC0-1.0,musicbrainz,d9ca03bf-e5b8-47f2-a0b2-d9951ba34559,Q108297232,,,bit-music|spacesynth,
 downtempo,Downtempo,true,discogs,CC0-1.0,discogs|musicbrainz,cc38aba3-48ed-439a-83b9-f81a34a66598,Q251192,Downtempo,style,chillout|electronic,Downtempo
 downtempo-deathcore,Downtempo Deathcore,false,musicbrainz,CC0-1.0,musicbrainz,d2ad44ce-1a19-4a69-a5f1-d06f83eccb99,Q110121422,,,metalcore,
-dream-pop,Dream Pop,true,discogs,CC0-1.0,discogs|musicbrainz,6242615b-5620-465b-b6fb-2e593e90cbad,Q592330,Dream Pop,style,alternative-rock|electronic|indie-rock|pop|rock,Dream pop
+dream-pop,Dream Pop,true,discogs,CC0-1.0,discogs|musicbrainz,6242615b-5620-465b-b6fb-2e593e90cbad,Q592330,Dream Pop,style,alternative-rock|electronic|indie-rock|neo-psychedelia|pop|rock,Dream pop
 dream-trance,Dream Trance,false,musicbrainz,CC0-1.0,musicbrainz,f32ff972-f3ea-41a4-80ae-650fe317abfc,Q1339027,,,trance,Dream trance
 dreampunk,Dreampunk,false,musicbrainz,CC0-1.0,musicbrainz,8c8caf98-9744-4073-b4ad-9c226163f9e5,Q106583068,,,vaporwave,Dreampunk
 dreamwave,Dreamwave,false,musicbrainz,CC0-1.0,musicbrainz,6fc0962d-52b9-4b38-ae43-26bd4b6af749,Q140005978,,,synthwave,
 drift-phonk,Drift Phonk,false,musicbrainz,CC0-1.0,musicbrainz,5a401ed0-7024-40e5-981d-4aed335fe2f4,Q112997482,,,electronic,Drift phonk
-drill,Drill,false,discogs,CC0-1.0,discogs|musicbrainz,1e5e18e5-4e70-4a73-942a-c6c79c1aefe2,Q15697534,Drill,style,hip-hop|trap,Drill music
+drill,Drill,false,discogs,CC0-1.0,discogs|musicbrainz,1e5e18e5-4e70-4a73-942a-c6c79c1aefe2,Q15697534,Drill,style,gangsta-rap|hip-hop|trap,Drill music
 drill-and-bass,Drill And Bass,false,musicbrainz,CC0-1.0,musicbrainz,6732427a-0d04-4a15-b9e5-b4b5b9532f8f,Q1259016,,,drum-and-bass|idm,Drill 'n' bass
 drinking-song,Drinking Song,false,musicbrainz,CC0-1.0,musicbrainz,ee7acd50-498e-4d20-b6b5-eb66875c9428,Q2165184,,,folk,Drinking song
 drone,Drone,false,discogs,CC0-1.0,discogs|musicbrainz,75c5866f-0212-4c02-9650-de475dda157e,Q650316,Drone,style,electronic|experimental,Drone music
@@ -733,7 +733,7 @@ electro-latino,Electro Latino,false,musicbrainz,CC0-1.0,musicbrainz,904c0b6b-800
 electro-swing,Electro Swing,false,discogs,CC0-1.0,discogs|musicbrainz,9b1af4d0-2196-43d4-bbca-845a2e02d962,Q602561,Electro Swing,style,edm|electronic|jazz,Electro swing
 electro-trance,Electro Trance,false,musicbrainz,CC0-1.0,musicbrainz,cabec35a-16d0-47ff-9c89-398cc481c029,Q11877639,,,trance,
 electroacoustic,Electroacoustic,false,discogs,CC0-1.0,discogs|musicbrainz,463066ef-ac54-4dae-9c83-73824c2c8432,Q1326777,Electroacoustic,style,contemporary-classical|electronic|experimental|experimental-electronic,Electroacoustic music
-electroclash,Electroclash,true,discogs,CC0-1.0,discogs|musicbrainz,cae57e98-c939-4b0e-ae49-8e0cb1bdc91d,Q861823,Electroclash,style,edm|electronic|rock,Electroclash
+electroclash,Electroclash,true,discogs,CC0-1.0,discogs|musicbrainz,cae57e98-c939-4b0e-ae49-8e0cb1bdc91d,Q861823,Electroclash,style,edm|electronic|electronic-rock|rock,Electroclash
 electronic,Electronic,false,discogs,CC0-1.0,discogs|musicbrainz,89255676-1f14-4dd8-bbad-fca839d6aff4,Q9778,Electronic,genre,,Electronic music
 electronic-rock,Electronic Rock,false,musicbrainz,CC0-1.0,musicbrainz,c4a69842-f891-4569-9506-1882aa5db433,Q325504,,,electronic|rock,Electronic rock
 electronica,Electronica,true,musicbrainz,CC0-1.0,musicbrainz,53a3cea3-17af-4421-a07a-5824b540aeb5,Q817138,,,electronic,Electronica
@@ -866,7 +866,7 @@ funk-carioca,Funk Carioca,false,musicbrainz,CC0-1.0,musicbrainz,62619990-1f83-40
 funk-consciente,Funk Consciente,false,musicbrainz,CC0-1.0,musicbrainz,541c4682-6b8e-47c9-8496-bef08400764b,Q138314537,,,funk-brasileiro,
 funk-de-bh,Funk De Bh,false,musicbrainz,CC0-1.0,musicbrainz,e97cea9c-9cc8-48fa-a20f-d05540a31311,Q119580609,,,funk-brasileiro,
 funk-mandelão,Funk Mandelão,false,musicbrainz,CC0-1.0,musicbrainz,a9f57c3b-fede-4e59-b3fa-15cc036b210d,Q107010629,,,funk-brasileiro,
-funk-melody,Funk Melody,false,musicbrainz,CC0-1.0,musicbrainz,7682b943-d17e-4465-a383-2643db9bfa57,Q10286515,,,dance-pop|funk-brasileiro,Funk melody
+funk-melody,Funk Melody,false,musicbrainz,CC0-1.0,musicbrainz,7682b943-d17e-4465-a383-2643db9bfa57,Q10286515,,,dance-pop|funk-brasileiro|funk-carioca,Funk melody
 funk-metal,Funk Metal,false,discogs,CC0-1.0,discogs|musicbrainz,0caaa092-27c4-413e-841c-7c4deeec57a7,Q667659,Funk Metal,style,alternative-metal|funk-rock|rock,Funk metal
 funk-ostentação,Funk Ostentação,false,musicbrainz,CC0-1.0,musicbrainz,de77774c-b254-4597-896a-257cbe04e84a,Q15893013,,,funk-brasileiro|funk-carioca,Funk ostentação
 funk-proibidão,Funk Proibidão,false,musicbrainz,CC0-1.0,musicbrainz,e16c5953-fcbf-4d5d-b344-1e0a9d43d4a4,Q10354439,,,funk-brasileiro|funk-carioca,Proibidão
@@ -965,7 +965,7 @@ gothic-rock,Gothic Rock,true,musicbrainz,CC0-1.0,musicbrainz,d9858aef-25bf-478b-
 gqom,Gqom,false,discogs,CC0-1.0,discogs|musicbrainz,51183839-ce7a-4d3b-9e04-78bd9de8c8d5,Q29973057,Gqom,style,electronic|house,Gqom
 grand-opera,Grand Opera,false,discogs,CC0-1.0,discogs|musicbrainz,998ba72a-443a-47c7-9490-3996387906ff,Q599099,Grand Opera,style,classical|opera|romantic-classical,Grand opera
 graphical-sound,Graphical Sound,false,musicbrainz,CC0-1.0,musicbrainz,f5ebef72-89dc-4c1e-a099-5917bf1abeb3,Q5597175,,,electronic|experimental,Graphical sound
-grebo,Grebo,false,musicbrainz,CC0-1.0,musicbrainz,b9c9a69d-5fc2-4317-b25d-5a96c8c9478a,Q1987105,,,alternative-dance|alternative-rock,Grebo (music)
+grebo,Grebo,false,musicbrainz,CC0-1.0,musicbrainz,b9c9a69d-5fc2-4317-b25d-5a96c8c9478a,Q1987105,,,alternative-dance|alternative-rock|indie-rock,Grebo (music)
 gregorian-chant,Gregorian Chant,false,musicbrainz,CC0-1.0,musicbrainz,711668e0-53bd-4268-8db0-92cfdd255eda,Q26473,,,plainchant,Gregorian chant
 grime,Grime,false,discogs,CC0-1.0,discogs|musicbrainz,51cfaac4-6696-480b-8f1b-27cfc789109c,Q1166726,Grime,style,edm|electronic|hip-hop,Grime music
 grindcore,Grindcore,true,discogs,CC0-1.0,discogs|musicbrainz,093149ea-d1bc-4f93-bd5a-8fdcd055ea2f,Q188534,Grindcore,style,hardcore-punk|rock,Grindcore
@@ -992,7 +992,7 @@ guoyue,Guoyue,false,musicbrainz,CC0-1.0,musicbrainz,5a63dc51-a5b1-445d-bb22-3f9e
 gusle,Gusle,false,discogs,CC0-1.0,discogs,,,Gusle,style,folk-world-and-country,
 gwo-ka,Gwo Ka,false,discogs,CC0-1.0,discogs|musicbrainz,08965af5-99e4-49f1-a531-9003c72746c9,Q2915789,Gwo Ka,style,folk-world-and-country,Gwo ka
 gypsy-jazz,Gypsy Jazz,false,discogs,CC0-1.0,discogs|musicbrainz,f9f0bdd7-47aa-447a-80a9-578655bf721b,Q844245,Gypsy Jazz,style,folk-world-and-country|jazz,Gypsy jazz
-gypsy-punk,Gypsy Punk,false,musicbrainz,CC0-1.0,musicbrainz,4ab0dfbd-1c0b-45e6-8cb8-3acf78a3bd77,Q2715283,,,punk-rock,Gypsy punk
+gypsy-punk,Gypsy Punk,false,musicbrainz,CC0-1.0,musicbrainz,4ab0dfbd-1c0b-45e6-8cb8-3acf78a3bd77,Q2715283,,,folk-punk|punk-rock,Gypsy punk
 género-chico,Género Chico,false,musicbrainz,CC0-1.0,musicbrainz,22ce4afd-cb2d-4f7a-a1a7-3475dcbfa02f,Q583236,,,zarzuela,Género chico
 género-grande,Género Grande,false,musicbrainz,CC0-1.0,musicbrainz,61542e4b-d943-4ae3-b3a7-594c41d575d0,Q120031006,,,zarzuela,
 għana,Għana,false,discogs,CC0-1.0,discogs|musicbrainz,70f46762-7b18-44b9-8d37-1dd3ad08a169,Q1452401,Għana,style,folk-world-and-country,Għana (folk music)
@@ -1390,7 +1390,7 @@ melodic-metalcore,Melodic Metalcore,false,musicbrainz,CC0-1.0,musicbrainz,4f2cd7
 melodic-techno,Melodic Techno,false,musicbrainz,CC0-1.0,musicbrainz,7fc914c1-a44e-43fd-ace8-63a2c6550057,Q110185782,,,techno,Melodic techno
 melodic-trance,Melodic Trance,false,musicbrainz,CC0-1.0,musicbrainz,13e409d0-fe4a-4dd4-a957-6e06462b085f,Q1136765,,,trance,Uplifting trance
 memphis-blues,Memphis Blues,false,discogs,CC0-1.0,discogs,,,Memphis Blues,style,blues,
-memphis-rap,Memphis Rap,false,discogs,CC0-1.0,discogs|musicbrainz,2f38ceb3-0ed0-475d-9ebd-bee14a2ca28e,Q6010117,Memphis Rap,style,hardcore-hip-hop|hip-hop,Memphis rap
+memphis-rap,Memphis Rap,false,discogs,CC0-1.0,discogs|musicbrainz,2f38ceb3-0ed0-475d-9ebd-bee14a2ca28e,Q6010117,Memphis Rap,style,hardcore-hip-hop|hip-hop|southern-hip-hop,Memphis rap
 mento,Mento,false,discogs,CC0-1.0,discogs|musicbrainz,ce41a887-cdb3-4c52-bbce-604287d74573,Q1262697,Mento,style,folk-world-and-country|reggae,Mento
 menzuma,Menzuma,false,musicbrainz,CC0-1.0,musicbrainz,5a8404e6-b00e-4503-bc74-2a2fed24e11f,Q39046042,,,islamic-religious-music,Menzuma
 merecumbé,Merecumbé,false,musicbrainz,CC0-1.0,musicbrainz,74e9b856-a463-42ff-9b18-e80e80fd8bab,Q9031739,,,cumbia|merengue,
@@ -1424,7 +1424,7 @@ minimal-drum-and-bass,Minimal Drum And Bass,false,musicbrainz,CC0-1.0,musicbrain
 minimal-progressive-psy,Minimal Progressive Psy,false,hand,CC-BY-4.0,hand,,,,,progressive-psytrance,
 minimal-synth,Minimal Synth,false,musicbrainz,CC0-1.0,musicbrainz,ada97e23-fc67-462e-ae4f-dc24a93d723a,Q98528171,,,minimal-wave,
 minimal-techno,Minimal Techno,true,discogs,CC0-1.0,discogs|musicbrainz,c1313278-b276-4a79-9fc1-770dd62a8b83,Q1430587,Minimal Techno,style,electronic|techno,Minimal techno
-minimal-wave,Minimal Wave,false,musicbrainz,CC0-1.0,musicbrainz,556be6ff-df60-4bb1-bd88-3ec7c69dfa28,Q6865341,,,electronic,Minimal wave
+minimal-wave,Minimal Wave,false,musicbrainz,CC0-1.0,musicbrainz,556be6ff-df60-4bb1-bd88-3ec7c69dfa28,Q6865341,,,electronic|new-wave,Minimal wave
 minimalism,Minimalism,false,discogs,CC0-1.0,discogs|musicbrainz,8d9a00db-0b8b-41ff-9af7-d0f96793bdc5,Q572901,Minimalism,style,classical|modern-classical,Minimal music
 minneapolis-sound,Minneapolis Sound,false,discogs,CC0-1.0,discogs|musicbrainz,c78afd93-92ee-4330-b9bd-3c610c37c8df,Q6868046,Minneapolis Sound,style,funk-rock|funk-soul|pop|rock|synth-funk,Minneapolis sound
 minnesang,Minnesang,false,musicbrainz,CC0-1.0,musicbrainz,9aee6637-2f65-4652-b5b7-c96689b32f64,Q830634,,,medieval-lyric-poetry,Minnesang
@@ -1530,7 +1530,7 @@ neoclassical-metal,Neo-Classical Metal,false,discogs,CC0-1.0,discogs|musicbrainz
 neoclassical-new-age,Neoclassical New Age,false,musicbrainz,CC0-1.0,musicbrainz,27f6e0f8-8d02-4f15-ac9f-45c5798978b7,Q613874,,,new-age,Neoclassical new-age music
 neoclassicism,Neoclassicism,false,musicbrainz,CC0-1.0,musicbrainz,25a86f18-e17e-46af-9633-01133b2cf042,Q106576145,,,modern-classical|western-classical,
 neocrust,Neocrust,false,musicbrainz,CC0-1.0,musicbrainz,1520e87c-040e-4c62-892e-3ce2c71badf7,Q112628069,,,crust-punk,Neocrust
-neofolk,Neofolk,false,discogs,CC0-1.0,discogs|musicbrainz,e94c28db-21a2-43de-9e58-8113fba2c732,Q775614,Neofolk,style,contemporary-folk|electronic|folk-world-and-country|rock,Neofolk
+neofolk,Neofolk,false,discogs,CC0-1.0,discogs|musicbrainz,e94c28db-21a2-43de-9e58-8113fba2c732,Q775614,Neofolk,style,contemporary-folk|dark-wave|electronic|folk-world-and-country|rock,Neofolk
 neofolklore,Neofolklore,false,musicbrainz,CC0-1.0,musicbrainz,91e20746-d8a5-449b-8f45-6fb102fdc5ef,Q6040713,,,contemporary-folk,
 neon-pop-punk,Neon Pop Punk,false,musicbrainz,CC0-1.0,musicbrainz,2228bcbf-78ca-424a-bf37-9cfa1566d82e,Q25099691,,,electronic-rock|pop-punk|pop-rock,Neon pop-punk
 neopagan,Neopagan,false,discogs,CC0-1.0,discogs,,,Neopagan,style,electronic|folk-world-and-country|rock,
@@ -1552,7 +1552,7 @@ new-jazz,New Jazz,false,musicbrainz,CC0-1.0,musicbrainz,4311c12a-ff5c-4099-b10e-
 new-mexico-music,New Mexico Music,false,musicbrainz,CC0-1.0,musicbrainz,ace16f38-882c-4175-9643-bcb658430600,Q18217098,,,folk|latin,New Mexico music
 new-orleans-blues,New Orleans Blues,false,musicbrainz,CC0-1.0,musicbrainz,126b5875-8fe4-4e0f-b33a-580aacf40601,Q516568,,,blues|louisiana-blues,New Orleans blues
 new-orleans-r-and-b,New Orleans R&b,false,musicbrainz,CC0-1.0,musicbrainz,5e869f9e-b7f8-4380-9d03-379ecf68f85c,Q3658336,,,r-and-b,New Orleans rhythm and blues
-new-rave,New Rave,false,musicbrainz,CC0-1.0,musicbrainz,041b2388-b2d7-4fd9-a3cd-fa49e3195089,Q1995980,,,alternative-dance|indie-rock,New rave
+new-rave,New Rave,false,musicbrainz,CC0-1.0,musicbrainz,041b2388-b2d7-4fd9-a3cd-fa49e3195089,Q1995980,,,alternative-dance|electronic-rock|indie-rock,New rave
 new-romantic,New Romantic,false,musicbrainz,CC0-1.0,musicbrainz,391a797d-50d7-46df-b380-39ccacd52a09,Q597240,,,new-wave,New Romantic
 new-wave,New Wave,true,discogs,CC0-1.0,discogs|musicbrainz,56407f9d-3398-4bf3-bbbd-ea372fa5adeb,Q187760,New Wave,style,electronic|pop|rock,New wave music
 new-york-drill,New York Drill,false,musicbrainz,CC0-1.0,musicbrainz,803ee1ab-e961-434e-a53f-424a405f6342,Q126281100,,,drill,
@@ -2018,7 +2018,7 @@ shidaiqu,Shidaiqu,false,discogs,CC0-1.0,discogs|musicbrainz,b1611387-c581-41a4-a
 shima-uta,Shima-uta,false,musicbrainz,CC0-1.0,musicbrainz,4c3e1630-a1c6-458b-b135-fe8440e8fc6b,Q2278881,,,folk,Shima-uta
 shinkyoku,Shinkyoku,false,discogs,CC0-1.0,discogs|musicbrainz,4f022b0d-6194-4fa1-a1e9-24d8e2f16263,Q7497655,Shinkyoku,style,folk-world-and-country|jazz,Shinkyoku
 shitgaze,Shitgaze,false,musicbrainz,CC0-1.0,musicbrainz,72d66485-56c1-4b6a-8618-0aabad9bcd52,Q120867282,,,noise-rock|slacker-rock,Shitgaze
-shoegaze,Shoegaze,true,discogs,CC0-1.0,discogs|musicbrainz,a4012b2e-5c27-4f81-8781-9ae5998d882c,Q272167,Shoegaze,style,alternative-rock|electronic|rock,Shoegaze
+shoegaze,Shoegaze,true,discogs,CC0-1.0,discogs|musicbrainz,a4012b2e-5c27-4f81-8781-9ae5998d882c,Q272167,Shoegaze,style,alternative-rock|electronic|indie-rock|neo-psychedelia|rock,Shoegaze
 shomyo,Shomyo,false,discogs,CC0-1.0,discogs,,,Shomyo,style,folk-world-and-country|non-music,
 shoor,Shoor,false,musicbrainz,CC0-1.0,musicbrainz,7204cef3-6608-4696-af7e-bd40db94e569,Q135840551,,,maddahi,
 shōmyō,Shōmyō,false,musicbrainz,CC0-1.0,musicbrainz,66d59e9f-d88e-4cf1-9e4f-8b6d448d0aff,Q1760256,,,japanese-classical,Shōmyō
@@ -2286,7 +2286,7 @@ trance,Trance,true,discogs,CC0-1.0,discogs|musicbrainz,2afc2320-384f-43a4-a71e-1
 trance-2-0,Trance 2.0,false,musicbrainz,CC0-1.0,musicbrainz,21326c45-a01b-4438-ac08-fed83d87c423,Q139807789,,,trance,
 trance-metal,Trance Metal,false,musicbrainz,CC0-1.0,musicbrainz,a12fb710-1420-4e81-a24b-d82c7210c00f,Q5690120,,,metal,
 trancestep,Trancestep,false,musicbrainz,CC0-1.0,musicbrainz,63d216d7-1a9a-4863-87f8-906541de801a,Q646165,,,drum-and-bass,
-trap,Trap,false,discogs,CC0-1.0,discogs|musicbrainz,9a339aa8-a0e5-450c-95a7-b11517bb508f,Q2913982,Trap,style,electronic|hip-hop,Trap music
+trap,Trap,false,discogs,CC0-1.0,discogs|musicbrainz,9a339aa8-a0e5-450c-95a7-b11517bb508f,Q2913982,Trap,style,electronic|hip-hop|southern-hip-hop,Trap music
 trap-dancehall,Trap Dancehall,false,musicbrainz,CC0-1.0,musicbrainz,b71946b0-fabf-4e02-a00b-ea95ea68ff47,Q137441533,,,dancehall,
 trap-edm,Trap Edm,false,musicbrainz,CC0-1.0,musicbrainz,a21ea484-efba-4119-8120-429b26f98728,Q47781397,,,edm,EDM trap music
 trap-latino,Trap Latino,false,musicbrainz,CC0-1.0,musicbrainz,2e4f4062-4d77-4d35-934b-a2c3ed44328b,Q54329757,,,trap,Latin trap

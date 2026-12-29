@@ -88,15 +88,15 @@ More recipes (children, all ancestors, alias lookup rules) are in the [data guid
 | Item | Count |
 | --- | --- |
 | Genres (nodes) | <!--count:nodes-->2,472<!--/count--> |
-| Parent links | <!--count:links-->4,801<!--/count--> |
-| Name aliases | <!--count:aliases-->3,051<!--/count--> |
+| Parent links | <!--count:links-->4,822<!--/count--> |
+| Name aliases | <!--count:aliases-->3,086<!--/count--> |
 | Tag-level genres | <!--count:tag_level-->136<!--/count--> |
 | Genres with no parent (roots) | <!--count:roots-->304<!--/count--> |
 | Genres with no parent and no child | <!--count:isolated-->255<!--/count--> |
-| Genres with two or more different parents | <!--count:multi_parent-->865<!--/count--> |
+| Genres with two or more different parents | <!--count:multi_parent-->872<!--/count--> |
 | Names from MusicBrainz / Discogs | <!--count:nodes_musicbrainz-->1,684<!--/count--> / <!--count:nodes_discogs-->766<!--/count--> |
 | Links from Wikidata / MusicBrainz / Discogs | <!--count:links_wikidata-->2,036<!--/count--> / <!--count:links_musicbrainz-->1,603<!--/count--> / <!--count:links_discogs-->1,093<!--/count--> |
-| Links with confidence high / medium / low | <!--count:links_high-->3,556<!--/count--> / <!--count:links_medium-->152<!--/count--> / <!--count:links_low-->1,093<!--/count--> |
+| Links with confidence high / medium / low | <!--count:links_high-->3,577<!--/count--> / <!--count:links_medium-->152<!--/count--> / <!--count:links_low-->1,093<!--/count--> |
 | Genres with a MusicBrainz id / Wikidata id / Discogs name | <!--count:with_musicbrainz_id-->2,221<!--/count--> / <!--count:with_wikidata_id-->2,216<!--/count--> / <!--count:with_discogs_name-->766<!--/count--> |
 
 ## Sources and licences

@@ -96,15 +96,15 @@ More recipes (children, all ancestors, alias lookup rules) are in the [data guid
 | Item | Count |
 | --- | --- |
 | Genres (nodes) | <!--count:nodes-->2,472<!--/count--> |
-| Parent links | <!--count:links-->4,801<!--/count--> |
-| Name aliases | <!--count:aliases-->3,051<!--/count--> |
+| Parent links | <!--count:links-->4,822<!--/count--> |
+| Name aliases | <!--count:aliases-->3,086<!--/count--> |
 | Tag-level genres | <!--count:tag_level-->136<!--/count--> |
 | Genres with no parent (roots) | <!--count:roots-->304<!--/count--> |
 | Genres with no parent and no child | <!--count:isolated-->255<!--/count--> |
-| Genres with two or more different parents | <!--count:multi_parent-->865<!--/count--> |
+| Genres with two or more different parents | <!--count:multi_parent-->872<!--/count--> |
 | Names from MusicBrainz / Discogs | <!--count:nodes_musicbrainz-->1,684<!--/count--> / <!--count:nodes_discogs-->766<!--/count--> |
 | Links from Wikidata / MusicBrainz / Discogs | <!--count:links_wikidata-->2,036<!--/count--> / <!--count:links_musicbrainz-->1,603<!--/count--> / <!--count:links_discogs-->1,093<!--/count--> |
-| Links with confidence high / medium / low | <!--count:links_high-->3,556<!--/count--> / <!--count:links_medium-->152<!--/count--> / <!--count:links_low-->1,093<!--/count--> |
+| Links with confidence high / medium / low | <!--count:links_high-->3,577<!--/count--> / <!--count:links_medium-->152<!--/count--> / <!--count:links_low-->1,093<!--/count--> |
 | Genres with a MusicBrainz id / Wikidata id / Discogs name | <!--count:with_musicbrainz_id-->2,221<!--/count--> / <!--count:with_wikidata_id-->2,216<!--/count--> / <!--count:with_discogs_name-->766<!--/count--> |
 
 ## Sources and licences
@@ -250,7 +250,7 @@ Confidence rule. The value follows from `source` and `basis` only. It does not c
 
 | Confidence | Links | Rule |
 | --- | --- | --- |
-| `high` | <!--count:links_high-->3,556<!--/count--> | A source states the link: Wikidata one step, MusicBrainz "subgenre of", or a hand link that cites the page |
+| `high` | <!--count:links_high-->3,577<!--/count--> | A source states the link: Wikidata one step, MusicBrainz "subgenre of", or a hand link that cites the page |
 | `medium` | <!--count:links_medium-->152<!--/count--> | A chain of two Wikidata "subclass of" statements |
 | `low` | <!--count:links_low-->1,093<!--/count--> | A statistic: Discogs co-occurrence. Co-occurrence does not state a hierarchy |
 
@@ -389,7 +389,7 @@ The function returns `None` when no ancestor is tag-level.
 
 ## DAG caveats
 
-- **Many parents:** <!--count:multi_parent-->865<!--/count--> genres have two or more distinct parents. A tree drawing shows each genre once, under one parent. The viewer picks the nearest parent. The data keeps all parents.
+- **Many parents:** <!--count:multi_parent-->872<!--/count--> genres have two or more distinct parents. A tree drawing shows each genre once, under one parent. The viewer picks the nearest parent. The data keeps all parents.
 - **Roots:** <!--count:roots-->304<!--/count--> genres have no parent. <!--count:isolated-->255<!--/count--> of them have no child either.
 - **No cycles:** `tools/check.py` tests that the graph has no cycle.
 - **Duplicate rows:** a pair from two sources has two rows. Use a set of parents.
@@ -489,8 +489,8 @@ Then run `python tools/check.py` and `python tools/build_site.py`. The check too
 
 | Item | What |
 | --- | --- |
-| Hand aliases | <!--count:aliases_hand-->61<!--/count--> aliases, source code `hand`, for example `Goa` to `goa-trance` and `Drum n Bass` to `drum-and-bass`. |
-| Hand links | <!--count:links_hand-->69<!--/count--> parent links, source code `hand`. Each reason names the public page that states the link: Wikipedia, Wikidata or a page on the genre. |
+| Hand aliases | <!--count:aliases_hand-->96<!--/count--> aliases, source code `hand`, for example `Goa` to `goa-trance` and `Drum n Bass` to `drum-and-bass`. |
+| Hand links | <!--count:links_hand-->90<!--/count--> parent links, source code `hand`. Each reason names the public page that states the link: Wikipedia, Wikidata or a page on the genre. |
 | An ignore list | A list of source entries that the pipeline skips. It lives in the private pipeline input. |
 | The tag-level rule | A person decided which genres are tag-level. <!--count:tag_level-->136<!--/count--> nodes carry the mark. |
 
@@ -838,12 +838,19 @@ All notable changes to the data, schema, documents and tools. The format follows
 
 ## [Unreleased]
 
+## [1.6.0] - 2026-12-29
+
+### Added
+
+- **More data from Wikipedia leads:** 21 parent links and 35 aliases. Examples: Big Room House under Electro House, Drill under Gangsta Rap, Crunk and Trap under Southern Hip Hop, and "Baile funk" for Funk Carioca. Each link cites the article revision whose text states the relation. Leads where only the infobox names the genre, or where the tree already implies the link, are left out.
+- **Counts:** <!--count:nodes-->2,472<!--/count--> genres, <!--count:links-->4,822<!--/count--> links, <!--count:aliases-->3,086<!--/count--> aliases.
+
 ## [1.5.0] - 2026-12-28
 
 ### Added
 
 - **Data from Wikipedia leads:** three parent links (Regional Mexicano under Latin, Dark Cabaret under Darkwave, Benna under Calypso) and 13 aliases, such as "8-bit music" for Chiptune. A script lists leads from the English Wikipedia infoboxes; a person checks each one. Each reason cites the article revision, and the source where one exists. No Wikipedia text is taken.
-- **Counts:** <!--count:nodes-->2,472<!--/count--> genres, <!--count:links-->4,801<!--/count--> links, <!--count:aliases-->3,051<!--/count--> aliases.
+- **Counts:** 2,472 genres, 4,801 links, 3,051 aliases.
 - **Wikipedia title (schema 1.2.0):** `external.wikipedia_title` in `taxonomy.json` and a last column `wikipedia_title` in `nodes.csv`. It is the title of the English Wikipedia article on the genre's Wikidata item, from the Wikidata sitelinks (CC0). The field is left out when there is no English article.
 
 - **FAQ page:** `faq.html` answers 17 common questions: sources, main genres, more than one parent, confidence, reports, reuse and credit, files and versions, matching tags, changes over time, API, affiliation, tracking and LLM tools. Each answer links to the page or file that holds the detail. The page has `FAQPage` JSON-LD from the same list. It is in the menu, both footers and `sitemap.xml`.
@@ -1008,6 +1015,7 @@ First public release.
 
 `schema_version` 1.0.0, `version` 1.0.0, `tree_version` `47461e523d86`.
 
+[1.6.0]: https://github.com/genrebranch/music-genre-taxonomy/releases/tag/v1.6.0
 [1.5.0]: https://github.com/genrebranch/music-genre-taxonomy/releases/tag/v1.5.0
 [1.4.0]: https://github.com/genrebranch/music-genre-taxonomy/releases/tag/v1.4.0
 [1.3.0]: https://github.com/genrebranch/music-genre-taxonomy/releases/tag/v1.3.0

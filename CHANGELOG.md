@@ -4,12 +4,19 @@ All notable changes to the data, schema, documents and tools. The format follows
 
 ## [Unreleased]
 
+## [1.6.0] - 2026-12-29
+
+### Added
+
+- **More data from Wikipedia leads:** 21 parent links and 35 aliases. Examples: Big Room House under Electro House, Drill under Gangsta Rap, Crunk and Trap under Southern Hip Hop, and "Baile funk" for Funk Carioca. Each link cites the article revision whose text states the relation. Leads where only the infobox names the genre, or where the tree already implies the link, are left out.
+- **Counts:** <!--count:nodes-->2,472<!--/count--> genres, <!--count:links-->4,822<!--/count--> links, <!--count:aliases-->3,086<!--/count--> aliases.
+
 ## [1.5.0] - 2026-12-28
 
 ### Added
 
 - **Data from Wikipedia leads:** three parent links (Regional Mexicano under Latin, Dark Cabaret under Darkwave, Benna under Calypso) and 13 aliases, such as "8-bit music" for Chiptune. A script lists leads from the English Wikipedia infoboxes; a person checks each one. Each reason cites the article revision, and the source where one exists. No Wikipedia text is taken.
-- **Counts:** <!--count:nodes-->2,472<!--/count--> genres, <!--count:links-->4,801<!--/count--> links, <!--count:aliases-->3,051<!--/count--> aliases.
+- **Counts:** 2,472 genres, 4,801 links, 3,051 aliases.
 - **Wikipedia title (schema 1.2.0):** `external.wikipedia_title` in `taxonomy.json` and a last column `wikipedia_title` in `nodes.csv`. It is the title of the English Wikipedia article on the genre's Wikidata item, from the Wikidata sitelinks (CC0). The field is left out when there is no English article.
 
 - **FAQ page:** `faq.html` answers 17 common questions: sources, main genres, more than one parent, confidence, reports, reuse and credit, files and versions, matching tags, changes over time, API, affiliation, tracking and LLM tools. Each answer links to the page or file that holds the detail. The page has `FAQPage` JSON-LD from the same list. It is in the menu, both footers and `sitemap.xml`.
@@ -174,6 +181,7 @@ First public release.
 
 `schema_version` 1.0.0, `version` 1.0.0, `tree_version` `47461e523d86`.
 
+[1.6.0]: https://github.com/genrebranch/music-genre-taxonomy/releases/tag/v1.6.0
 [1.5.0]: https://github.com/genrebranch/music-genre-taxonomy/releases/tag/v1.5.0
 [1.4.0]: https://github.com/genrebranch/music-genre-taxonomy/releases/tag/v1.4.0
 [1.3.0]: https://github.com/genrebranch/music-genre-taxonomy/releases/tag/v1.3.0

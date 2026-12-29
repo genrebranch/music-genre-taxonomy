@@ -209,6 +209,7 @@ art-pop,pop,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz 930ef127-3653-46
 art-pop,pop,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q25094849 subclass of Q37073,high
 art-punk,punk,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz 6e105daf-c06d-431e-8e33-1b8da3e48f7e subgenre of 8cc9b280-230b-4a3a-b1e2-8acab0744dd3,high
 art-punk,punk,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q659599 subclass of Q25554481,high
+art-punk,punk-rock,subgenre_of,hand,CC-BY-4.0,sourced,https://en.wikipedia.org/w/index.php?title=Punk_rock&oldid=1393450245 names art punk among the subgenres that punk rock grew into (checked 2026-12-28; Wikipedia only),high
 art-rock,rock,subgenre_of,discogs,CC0-1.0,derived,co-occurrence 1.00 of 93976 releases,low
 art-rock,rock,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz b7ef058e-6d83-4ca4-8123-9724bff4648b subgenre of 0e3fc579-2d24-4f20-9dae-736e1ec78798,high
 art-rock,rock,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q217467 subclass of Q11399,high
@@ -418,6 +419,7 @@ big-band,jazz,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q105756581 subclass 
 big-beat,breakbeat,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz aac07ae0-8acf-4249-b5c0-2762b53947a2 subgenre of 3b8f3f65-6caa-47c8-b076-fa59dfb69c43,high
 big-beat,breakbeat,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q858579 subclass of Q663519,high
 big-beat,electronic,subgenre_of,discogs,CC0-1.0,derived,co-occurrence 1.00 of 21708 releases,low
+big-room-house,electro-house,subgenre_of,hand,CC-BY-4.0,sourced,https://en.wikipedia.org/w/index.php?title=Electro_house&oldid=1393247266 calls big room a type of electro house from the early 2010s (checked 2026-12-28; Wikipedia only),high
 big-room-house,house,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz d4b71a23-7dc0-4291-9a8d-a27d5dbbf9f2 subgenre of a2782cb6-1cd0-477c-a61d-b3f8b42dd1b3,high
 big-room-house,house,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q15300817 subclass of Q20502,high
 big-room-trance,trance,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz 302123f6-aaa4-4dd1-91aa-aeb622536329 subgenre of 2afc2320-384f-43a4-a71e-1b763c485045,high
@@ -821,6 +823,7 @@ chiptune,bit-music,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q135637 subclas
 chiptune,electronic,subgenre_of,discogs,CC0-1.0,derived,co-occurrence 1.00 of 23209 releases,low
 chopped-and-screwed,hip-hop,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz 8a2e8d9c-3402-4e83-b35d-a23e8016461a subgenre of 52faa157-6bad-4d86-a0ab-d4dec7d2513c,high
 chopped-and-screwed,hip-hop,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q2261628 subclass of Q11401,high
+chopped-and-screwed,southern-hip-hop,subgenre_of,hand,CC-BY-4.0,sourced,https://en.wikipedia.org/w/index.php?title=Southern_hip-hop&oldid=1391303935 names the Houston chopped and screwed style as part of Southern hip-hop (checked 2026-12-28; Wikipedia only),high
 chopper,hardcore-hip-hop,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz 44c86fca-a84b-4967-abea-a3b5757c19b7 subgenre of 12b013ff-cf03-4fa0-8e1b-c9b7f5d27f90,high
 chopper,hardcore-hip-hop,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q3791697 subclass of Q966564,high
 choral,classical,subgenre_of,discogs,CC0-1.0,derived,co-occurrence 0.87 of 66530 releases,low
@@ -853,6 +856,7 @@ circus-march,march,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz 6ce17d02-
 circus-march,march,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q7438911 subclass of Q211025,high
 city-pop,electronic,subgenre_of,discogs,CC0-1.0,derived,co-occurrence 0.31 of 14586 releases,low
 city-pop,funk-soul,subgenre_of,discogs,CC0-1.0,derived,co-occurrence 0.61 of 14586 releases,low
+city-pop,j-pop,subgenre_of,hand,CC-BY-4.0,sourced,https://en.wikipedia.org/w/index.php?title=J-pop&oldid=1393039815 names city pop as a style of Japanese pop music of the 1970s and 1980s (checked 2026-12-28; Wikipedia only),high
 city-pop,pop,subgenre_of,discogs,CC0-1.0,derived,co-occurrence 0.99 of 14586 releases,low
 city-pop,pop,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz 5fef47af-772b-48e2-8e49-855f7d999e81 subgenre of 911c7bbb-172d-4df8-9478-dbff4296e791,high
 city-pop,pop,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q11307326 subclass of Q37073,high
@@ -889,6 +893,7 @@ cocktail-nation,easy-listening,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrai
 cocktail-nation,easy-listening,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q108297218 subclass of Q848399,high
 coke-rap,gangsta-rap,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz caca7aa8-7c7f-47e0-b2a2-40dd55340b48 subgenre of bc8c2f79-dcea-43f3-962b-f0663868d42c,high
 coke-rap,gangsta-rap,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q137541541 subclass of Q753679,high
+coldwave,dark-wave,subgenre_of,hand,CC-BY-4.0,sourced,https://en.wikipedia.org/w/index.php?title=Dark_wave&oldid=1391082856 names cold wave among the styles under the dark wave umbrella term (checked 2026-12-28; Wikipedia only),high
 coldwave,electronic,subgenre_of,discogs,CC0-1.0,derived,co-occurrence 0.61 of 9624 releases,low
 coldwave,new-wave,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q2343562 subclass of Q187760,high
 coldwave,post-punk,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz 6f411023-a59f-4546-b8a3-ae8127911cec subgenre of f6d8cadd-6a5e-4ec9-9c2b-996b5332a639,high
@@ -1030,6 +1035,7 @@ cruise,edm,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q117198196 subclass of 
 crunk,hip-hop,subgenre_of,discogs,CC0-1.0,derived,co-occurrence 0.99 of 4972 releases,low
 crunk,hip-hop,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz 44c375ed-1041-4aa7-a2a0-05fb28135da3 subgenre of 52faa157-6bad-4d86-a0ab-d4dec7d2513c,high
 crunk,hip-hop,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q936573 subclass of Q11401,high
+crunk,southern-hip-hop,subgenre_of,hand,CC-BY-4.0,sourced,https://en.wikipedia.org/w/index.php?title=Southern_hip-hop&oldid=1391303935 names crunk as a Southern hip-hop subgenre (checked 2026-12-28; Wikipedia only),high
 crunkcore,crunk,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q2426383 subclass of Q936573,high
 crunkcore,post-hardcore,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q2426383 subclass of Q377910,high
 crust,rock,subgenre_of,discogs,CC0-1.0,derived,co-occurrence 1.00 of 19282 releases,low
@@ -1109,6 +1115,7 @@ dance-pop,electronic,subgenre_of,discogs,CC0-1.0,derived,co-occurrence 0.97 of 9
 dance-pop,pop,subgenre_of,discogs,CC0-1.0,derived,co-occurrence 0.69 of 95639 releases,low
 dance-pop,pop,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz b739a895-85ed-4ad3-8717-4e9ef5387dd8 subgenre of 911c7bbb-172d-4df8-9478-dbff4296e791,high
 dance-pop,pop,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q211756 subclass of Q37073,high
+dance-punk,electronic-rock,subgenre_of,hand,CC-BY-4.0,sourced,https://en.wikipedia.org/w/index.php?title=Electronic_rock&oldid=1392300788 names dance-punk as a subgenre that electronic rock led to (checked 2026-12-28; Wikipedia only),high
 dance-punk,post-punk,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz 509c006f-67c2-4c54-a568-d2b415cb0642 subgenre of f6d8cadd-6a5e-4ec9-9c2b-996b5332a639,high
 dance-punk,post-punk,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q1643549 subclass of Q598929,high
 dance-punk-revival,dance-punk,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz c988e593-ee53-4b23-a99f-7a9b75d58acd subgenre of 509c006f-67c2-4c54-a568-d2b415cb0642,high
@@ -1161,6 +1168,7 @@ dark-progressive,progressive-psytrance,subgenre_of,hand,CC-BY-4.0,sourced,https:
 dark-psytrance,psytrance,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz 9e70bec0-18b3-4bcd-b96c-1a607661f3b8 subgenre of b3cccf71-e843-4546-87fa-728055ba3147,high
 dark-psytrance,psytrance,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q2452152 subclass of Q622871,high
 dark-wave,electronic,subgenre_of,discogs,CC0-1.0,derived,co-occurrence 0.98 of 46307 releases,low
+dark-wave,new-wave,subgenre_of,hand,CC-BY-4.0,sourced,https://en.wikipedia.org/w/index.php?title=New_wave_music&oldid=1393598693 names darkwave as a subgenre that new wave led to; the sentence cites Cateforis 2011 (not opened) (checked 2026-12-28),high
 dark-wave,post-punk,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q3840596 subclass of Q598929,high
 dark-wave,rock,subgenre_of,discogs,CC0-1.0,derived,co-occurrence 0.42 of 46307 releases,low
 darkcore,breakbeat-hardcore,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz 74e08062-3737-4744-9177-873d8c1eb6ac subgenre of 1c5db6d3-9ce6-48c0-9bff-e29f7d7cb1af,high
@@ -1315,6 +1323,7 @@ downtempo-deathcore,metalcore,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q110
 dream-pop,alternative-rock,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz 6242615b-5620-465b-b6fb-2e593e90cbad subgenre of ceeaa283-5d7b-4202-8d1d-e25d116b2a18,high
 dream-pop,electronic,subgenre_of,discogs,CC0-1.0,derived,co-occurrence 0.30 of 17380 releases,low
 dream-pop,indie-rock,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q592330 subclass of Q183504,high
+dream-pop,neo-psychedelia,subgenre_of,hand,CC-BY-4.0,sourced,https://en.wikipedia.org/w/index.php?title=Neo-psychedelia&oldid=1393338568 says a 1980s neo-psychedelic wave gave rise to dream pop (checked 2026-12-28; Wikipedia only),high
 dream-pop,pop,subgenre_of,discogs,CC0-1.0,derived,co-occurrence 0.46 of 17380 releases,low
 dream-pop,rock,subgenre_of,discogs,CC0-1.0,derived,co-occurrence 0.92 of 17380 releases,low
 dream-trance,trance,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz f32ff972-f3ea-41a4-80ae-650fe317abfc subgenre of 2afc2320-384f-43a4-a71e-1b763c485045,high
@@ -1325,6 +1334,7 @@ dreamwave,synthwave,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz 6fc0962d
 dreamwave,synthwave,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q140005978 subclass of Q19938910,high
 drift-phonk,electronic,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz 5a401ed0-7024-40e5-981d-4aed335fe2f4 subgenre of 89255676-1f14-4dd8-bbad-fca839d6aff4,high
 drift-phonk,electronic,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q112997482 subclass of Q9778,high
+drill,gangsta-rap,subgenre_of,hand,CC-BY-4.0,sourced,https://en.wikipedia.org/w/index.php?title=Gangsta_rap&oldid=1387895329 calls drill a form of gangsta rap from the Midwest in the 2010s (checked 2026-12-28; Wikipedia only),high
 drill,hip-hop,subgenre_of,discogs,CC0-1.0,derived,co-occurrence 0.99 of 1879 releases,low
 drill,hip-hop,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q15697534 subclass of Q11401,high
 drill,trap,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz 1e5e18e5-4e70-4a73-942a-c6c79c1aefe2 subgenre of 9a339aa8-a0e5-450c-95a7-b11517bb508f,high
@@ -1457,6 +1467,7 @@ electroacoustic,experimental-electronic,subgenre_of,musicbrainz,CC0-1.0,sourced,
 electroclash,edm,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz cae57e98-c939-4b0e-ae49-8e0cb1bdc91d subgenre of 3976e9ba-16d0-461d-b732-99408a0374ba,high
 electroclash,edm,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q861823 subclass of Q851213,high
 electroclash,electronic,subgenre_of,discogs,CC0-1.0,derived,co-occurrence 1.00 of 4452 releases,low
+electroclash,electronic-rock,subgenre_of,hand,CC-BY-4.0,sourced,https://en.wikipedia.org/w/index.php?title=Electronic_rock&oldid=1392300788 names electroclash as a subgenre that electronic rock led to (checked 2026-12-28; Wikipedia only),high
 electroclash,rock,subgenre_of,discogs,CC0-1.0,derived,co-occurrence 0.25 of 4452 releases,low
 electronic-rock,electronic,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q325504 subclass of Q9778,high
 electronic-rock,rock,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q325504 subclass of Q11399,high
@@ -1739,6 +1750,7 @@ funk-mandelão,funk-brasileiro,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q10
 funk-melody,dance-pop,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q10286515 subclass of Q211756,high
 funk-melody,funk-brasileiro,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz 7682b943-d17e-4465-a383-2643db9bfa57 subgenre of dfdf3e46-3b2b-417e-9346-86f9a5bac360,high
 funk-melody,funk-brasileiro,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q10286515 subclass of Q117745223,high
+funk-melody,funk-carioca,subgenre_of,hand,CC-BY-4.0,sourced,https://en.wikipedia.org/w/index.php?title=Funk_carioca&oldid=1387524397 gives funk melody a section among the funk carioca subgenres (checked 2026-12-28; Wikipedia only),high
 funk-metal,alternative-metal,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q667659 subclass of Q20378,high
 funk-metal,funk-rock,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q667659 subclass of Q835891,high
 funk-metal,rock,subgenre_of,discogs,CC0-1.0,derived,co-occurrence 1.00 of 12991 releases,low
@@ -1954,6 +1966,7 @@ graphical-sound,electronic,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q559717
 graphical-sound,experimental,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q5597175 subclass of Q1640319,high
 grebo,alternative-dance,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q1987105 subclass of Q2187392,high
 grebo,alternative-rock,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz b9c9a69d-5fc2-4317-b25d-5a96c8c9478a subgenre of ceeaa283-5d7b-4202-8d1d-e25d116b2a18,high
+grebo,indie-rock,subgenre_of,hand,CC-BY-4.0,sourced,https://en.wikipedia.org/w/index.php?title=Indie_rock&oldid=1393147887 calls grebo the Stourbridge and Leicester take on indie rock (checked 2026-12-28; Wikipedia only),high
 gregorian-chant,plainchant,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz 711668e0-53bd-4268-8db0-92cfdd255eda subgenre of f1934903-1841-42bf-90e7-302359efeb30,high
 gregorian-chant,plainchant,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q26473 subclass of Q2707688,high
 grime,edm,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz 51cfaac4-6696-480b-8f1b-27cfc789109c subgenre of 3976e9ba-16d0-461d-b732-99408a0374ba,high
@@ -2006,6 +2019,7 @@ gypsy-jazz,folk-world-and-country,subgenre_of,discogs,CC0-1.0,derived,co-occurre
 gypsy-jazz,jazz,subgenre_of,discogs,CC0-1.0,derived,co-occurrence 0.95 of 8020 releases,low
 gypsy-jazz,jazz,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz f9f0bdd7-47aa-447a-80a9-578655bf721b subgenre of a715278f-1580-409f-8078-4ffbc800e08b,high
 gypsy-jazz,jazz,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q844245 subclass of Q8341,high
+gypsy-punk,folk-punk,subgenre_of,hand,CC-BY-4.0,sourced,https://en.wikipedia.org/w/index.php?title=Folk_punk&oldid=1388530041 names gypsy punk as a subgenre of folk punk (checked 2026-12-28; Wikipedia only),high
 gypsy-punk,punk-rock,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz 4ab0dfbd-1c0b-45e6-8cb8-3acf78a3bd77 subgenre of bd7e1d40-43b1-4ba5-97b3-05b891466962,high
 gypsy-punk,punk-rock,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q2715283 subclass of Q3071,high
 género-chico,zarzuela,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz 22ce4afd-cb2d-4f7a-a1a7-3475dcbfa02f subgenre of 0d82a4bc-f775-48ae-a5cc-73ff2aa5510f,high
@@ -2751,6 +2765,7 @@ memphis-blues,blues,subgenre_of,discogs,CC0-1.0,derived,co-occurrence 0.99 of 16
 memphis-rap,hardcore-hip-hop,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz 2f38ceb3-0ed0-475d-9ebd-bee14a2ca28e subgenre of 12b013ff-cf03-4fa0-8e1b-c9b7f5d27f90,high
 memphis-rap,hip-hop,subgenre_of,discogs,CC0-1.0,derived,co-occurrence 1.00 of 1349 releases,low
 memphis-rap,hip-hop,subgenre_of,wikidata,CC0-1.0,derived,wikidata Q6010117 subclass of Q3135787 subclass of Q11401,medium
+memphis-rap,southern-hip-hop,subgenre_of,hand,CC-BY-4.0,sourced,https://en.wikipedia.org/w/index.php?title=Southern_hip-hop&oldid=1391303935 names Memphis rap as a Southern hip-hop subgenre (checked 2026-12-28; Wikipedia only),high
 mento,folk-world-and-country,subgenre_of,discogs,CC0-1.0,derived,co-occurrence 0.31 of 1057 releases,low
 mento,reggae,subgenre_of,discogs,CC0-1.0,derived,co-occurrence 0.88 of 1057 releases,low
 menzuma,islamic-religious-music,subgenre_of,wikidata,CC0-1.0,derived,wikidata Q39046042 subclass of Q1755959 subclass of Q1482325,medium
@@ -2817,6 +2832,7 @@ minimal-techno,techno,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz c13132
 minimal-techno,techno,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q1430587 subclass of Q170611,high
 minimal-wave,electronic,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz 556be6ff-df60-4bb1-bd88-3ec7c69dfa28 subgenre of 89255676-1f14-4dd8-bbad-fca839d6aff4,high
 minimal-wave,electronic,subgenre_of,wikidata,CC0-1.0,derived,wikidata Q6865341 subclass of Q141085413 subclass of Q9778,medium
+minimal-wave,new-wave,subgenre_of,hand,CC-BY-4.0,sourced,https://en.wikipedia.org/w/index.php?title=New_wave_music&oldid=1393598693 names minimal wave as a subgenre that new wave led to; the sentence cites Cateforis 2011 (not opened) (checked 2026-12-28),high
 minimalism,classical,subgenre_of,discogs,CC0-1.0,derived,co-occurrence 0.92 of 509 releases,low
 minimalism,modern-classical,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz 8d9a00db-0b8b-41ff-9af7-d0f96793bdc5 subgenre of e328c306-8e35-46d2-93c3-623412ec7c13,high
 minimalism,modern-classical,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q572901 subclass of Q65937946,high
@@ -3013,6 +3029,7 @@ neocrust,crust-punk,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz 1520e87c
 neocrust,crust-punk,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q112628069 subclass of Q825769,high
 neofolk,contemporary-folk,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz e94c28db-21a2-43de-9e58-8113fba2c732 subgenre of c11e4253-a888-4a2a-adde-c274b748d0b3,high
 neofolk,contemporary-folk,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q775614 subclass of Q106298881,high
+neofolk,dark-wave,subgenre_of,hand,CC-BY-4.0,sourced,https://en.wikipedia.org/w/index.php?title=Dark_wave&oldid=1391082856 names neofolk among the styles under the dark wave umbrella term (checked 2026-12-28; Wikipedia only),high
 neofolk,electronic,subgenre_of,discogs,CC0-1.0,derived,co-occurrence 0.57 of 19311 releases,low
 neofolk,folk-world-and-country,subgenre_of,discogs,CC0-1.0,derived,co-occurrence 0.38 of 19311 releases,low
 neofolk,rock,subgenre_of,discogs,CC0-1.0,derived,co-occurrence 0.63 of 19311 releases,low
@@ -3069,6 +3086,7 @@ new-orleans-r-and-b,r-and-b,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz 
 new-orleans-r-and-b,r-and-b,subgenre_of,wikidata,CC0-1.0,derived,wikidata Q3658336 subclass of Q114907417 subclass of Q45981,medium
 new-rave,alternative-dance,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz 041b2388-b2d7-4fd9-a3cd-fa49e3195089 subgenre of 8301f73c-9166-4108-bfeb-4fd22dc19083,high
 new-rave,alternative-dance,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q1995980 subclass of Q2187392,high
+new-rave,electronic-rock,subgenre_of,hand,CC-BY-4.0,sourced,https://en.wikipedia.org/w/index.php?title=Electronic_rock&oldid=1392300788 names new rave as a subgenre of electronic rock; the sentence cites The Rough Guide to Rock (not opened) (checked 2026-12-28),high
 new-rave,indie-rock,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q1995980 subclass of Q183504,high
 new-romantic,new-wave,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz 391a797d-50d7-46df-b380-39ccacd52a09 subgenre of 56407f9d-3398-4bf3-bbbd-ea372fa5adeb,high
 new-romantic,new-wave,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q597240 subclass of Q187760,high
@@ -3980,6 +3998,8 @@ shitgaze,slacker-rock,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q120867282 s
 shoegaze,alternative-rock,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz a4012b2e-5c27-4f81-8781-9ae5998d882c subgenre of ceeaa283-5d7b-4202-8d1d-e25d116b2a18,high
 shoegaze,alternative-rock,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q272167 subclass of Q11366,high
 shoegaze,electronic,subgenre_of,discogs,CC0-1.0,derived,co-occurrence 0.27 of 51888 releases,low
+shoegaze,indie-rock,subgenre_of,hand,CC-BY-4.0,sourced,https://en.wikipedia.org/w/index.php?title=Indie_rock&oldid=1393147887 calls shoegaze the London take on indie rock (checked 2026-12-28; Wikipedia only),high
+shoegaze,neo-psychedelia,subgenre_of,hand,CC-BY-4.0,sourced,https://en.wikipedia.org/w/index.php?title=Neo-psychedelia&oldid=1393338568 says a 1980s neo-psychedelic wave gave rise to shoegaze (checked 2026-12-28; Wikipedia only),high
 shoegaze,rock,subgenre_of,discogs,CC0-1.0,derived,co-occurrence 0.98 of 51888 releases,low
 shomyo,folk-world-and-country,subgenre_of,discogs,CC0-1.0,derived,co-occurrence 1.00 of 43 releases,low
 shomyo,non-music,subgenre_of,discogs,CC0-1.0,derived,co-occurrence 0.26 of 43 releases,low
@@ -4503,6 +4523,7 @@ trap,electronic,subgenre_of,discogs,CC0-1.0,derived,co-occurrence 0.35 of 47498 
 trap,hip-hop,subgenre_of,discogs,CC0-1.0,derived,co-occurrence 0.89 of 47498 releases,low
 trap,hip-hop,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz 9a339aa8-a0e5-450c-95a7-b11517bb508f subgenre of 52faa157-6bad-4d86-a0ab-d4dec7d2513c,high
 trap,hip-hop,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q2913982 subclass of Q11401,high
+trap,southern-hip-hop,subgenre_of,hand,CC-BY-4.0,sourced,https://en.wikipedia.org/w/index.php?title=Southern_hip-hop&oldid=1391303935 names trap as a Southern hip-hop subgenre (checked 2026-12-28; Wikipedia only),high
 trap-dancehall,dancehall,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz b71946b0-fabf-4e02-a00b-ea95ea68ff47 subgenre of 6c3503e3-bae3-42de-9e4c-7861f2053fbe,high
 trap-dancehall,dancehall,subgenre_of,wikidata,CC0-1.0,sourced,wikidata Q137441533 subclass of Q474027,high
 trap-edm,edm,subgenre_of,musicbrainz,CC0-1.0,sourced,musicbrainz a21ea484-efba-4119-8120-429b26f98728 subgenre of 3976e9ba-16d0-461d-b732-99408a0374ba,high

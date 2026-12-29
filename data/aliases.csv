@@ -1,7 +1,9 @@
 name,normal,node,source,licence
 2-step,2step,2-step,musicbrainz,CC0-1.0
 2 tone,2tone,2-tone,musicbrainz,CC0-1.0
+3ball,3ball,tribal-guarachero,hand,CC-BY-4.0
 3-step,3step,3-step,musicbrainz,CC0-1.0
+'60s punk,60spunk,garage-rock,hand,CC-BY-4.0
 8-bit metalcore,8bitmetalcore,nintendocore,hand,CC-BY-4.0
 8-bit music,8bitmusic,chiptune,hand,CC-BY-4.0
 aak,aak,aak,musicbrainz,CC0-1.0
@@ -14,11 +16,13 @@ acholitronix,acholitronix,acholitronix,musicbrainz,CC0-1.0
 Acid,acid,acid,discogs,CC0-1.0
 acid breaks,acidbreaks,acid-breaks,musicbrainz,CC0-1.0
 acidcore,acidcore,acidcore,musicbrainz,CC0-1.0
+Acid folk,acidfolk,psychedelic-folk,hand,CC-BY-4.0
 Acid House,acidhouse,acid-house,discogs,CC0-1.0
 acid house,acidhouse,acid-house,musicbrainz,CC0-1.0
 Acid Jazz,acidjazz,acid-jazz,discogs,CC0-1.0
 acid jazz,acidjazz,acid-jazz,musicbrainz,CC0-1.0
 Acid pop,acidpop,psychedelic-pop,hand,CC-BY-4.0
+Acid punk,acidpunk,neo-psychedelia,hand,CC-BY-4.0
 Acid Rock,acidrock,acid-rock,discogs,CC0-1.0
 acid rock,acidrock,acid-rock,musicbrainz,CC0-1.0
 acid techno,acidtechno,acid-techno,musicbrainz,CC0-1.0
@@ -34,6 +38,8 @@ adhunik geet,adhunikgeet,adhunik-geet,musicbrainz,CC0-1.0
 afoxê,afoxê,afoxê,musicbrainz,CC0-1.0
 African,african,african,discogs,CC0-1.0
 african blues,africanblues,african-blues,musicbrainz,CC0-1.0
+AfroBashment,afrobashment,afroswing,hand,CC-BY-4.0
+Afrobbean,afrobbean,afroswing,hand,CC-BY-4.0
 Afrobeat,afrobeat,afrobeat,discogs,CC0-1.0
 afrobeat,afrobeat,afrobeat,musicbrainz,CC0-1.0
 afrobeats,afrobeats,afrobeats,musicbrainz,CC0-1.0
@@ -47,6 +53,7 @@ afropiano,afropiano,afropiano,musicbrainz,CC0-1.0
 afro rock,afrorock,afro-rock,musicbrainz,CC0-1.0
 afroswing,afroswing,afroswing,musicbrainz,CC0-1.0
 afro trap,afrotrap,afro-trap,musicbrainz,CC0-1.0
+Afrowave,afrowave,afroswing,hand,CC-BY-4.0
 afro-zouk,afrozouk,afro-zouk,musicbrainz,CC0-1.0
 agbadza,agbadza,agbadza,musicbrainz,CC0-1.0
 agbekor,agbekor,agbekor,musicbrainz,CC0-1.0
@@ -79,6 +86,7 @@ Alternative Rock,alternativerock,alternative-rock,discogs,CC0-1.0
 alternative rock,alternativerock,alternative-rock,musicbrainz,CC0-1.0
 Alt-Pop,altpop,alt-pop,discogs,CC0-1.0
 Alt-R&B,altrandb,alternative-r-and-b,hand,CC-BY-4.0
+Alt-rock,altrock,alternative-rock,hand,CC-BY-4.0
 alté,alté,alté,musicbrainz,CC0-1.0
 Amapiano,amapiano,amapiano,discogs,CC0-1.0
 amapiano,amapiano,amapiano,musicbrainz,CC0-1.0
@@ -89,6 +97,7 @@ ambient americana,ambientamericana,ambient-americana,musicbrainz,CC0-1.0
 ambient dub,ambientdub,ambient-dub,musicbrainz,CC0-1.0
 Ambient House,ambienthouse,ambient-house,discogs,CC0-1.0
 ambient house,ambienthouse,ambient-house,musicbrainz,CC0-1.0
+Ambient industrial,ambientindustrial,dark-ambient,hand,CC-BY-4.0
 ambient noise wall,ambientnoisewall,ambient-noise-wall,musicbrainz,CC0-1.0
 ambient plugg,ambientplugg,ambient-plugg,musicbrainz,CC0-1.0
 ambient pop,ambientpop,ambient-pop,musicbrainz,CC0-1.0
@@ -126,6 +135,7 @@ arabesk rap,arabeskrap,arabesk-rap,musicbrainz,CC0-1.0
 Arabic Pop,arabicpop,arabic-pop,discogs,CC0-1.0
 Arena Rock,arenarock,arena-rock,discogs,CC0-1.0
 arena rock,arenarock,arena-rock,musicbrainz,CC0-1.0
+Armadillo country,armadillocountry,outlaw-country,hand,CC-BY-4.0
 arrocha,arrocha,arrocha,musicbrainz,CC0-1.0
 arrochadeira,arrochadeira,arrochadeira,musicbrainz,CC0-1.0
 arrocha funk,arrochafunk,arrocha-funk,musicbrainz,CC0-1.0
@@ -162,23 +172,28 @@ Avant-garde Jazz,avantgardejazz,avant-garde-jazz,discogs,CC0-1.0
 avant-garde jazz,avantgardejazz,avant-garde-jazz,musicbrainz,CC0-1.0
 avant-garde metal,avantgardemetal,avant-garde-metal,musicbrainz,CC0-1.0
 avant-garde pop,avantgardepop,avant-garde-pop,musicbrainz,CC0-1.0
+Avant-garde rock,avantgarderock,experimental-rock,hand,CC-BY-4.0
 Avant-jazz,avantjazz,avant-garde-jazz,hand,CC-BY-4.0
+Avant-metal,avantmetal,avant-garde-metal,hand,CC-BY-4.0
 avant-prog,avantprog,avant-prog,musicbrainz,CC0-1.0
 Avant-rock,avantrock,experimental-rock,hand,CC-BY-4.0
 avanzada,avanzada,avanzada,musicbrainz,CC0-1.0
 avtorskaya pesnya,avtorskayapesnya,avtorskaya-pesnya,musicbrainz,CC0-1.0
 Axé,axé,axé,discogs,CC0-1.0
 axé,axé,axé,musicbrainz,CC0-1.0
+Axé funk,axéfunk,rasteirinha,hand,CC-BY-4.0
 Azonto,azonto,azonto,discogs,CC0-1.0
 bacardi,bacardi,bacardi,musicbrainz,CC0-1.0
 Bachata,bachata,bachata,discogs,CC0-1.0
 bachata,bachata,bachata,musicbrainz,CC0-1.0
 bachatón,bachatón,bachatón,musicbrainz,CC0-1.0
+Bachelor pad music,bachelorpadmusic,space-age-pop,hand,CC-BY-4.0
 bagad,bagad,bagad,musicbrainz,CC0-1.0
 bagatelle,bagatelle,bagatelle,musicbrainz,CC0-1.0
 baguala,baguala,baguala,musicbrainz,CC0-1.0
 Baila,baila,baila,discogs,CC0-1.0
 baila,baila,baila,musicbrainz,CC0-1.0
+Baile funk,bailefunk,funk-carioca,hand,CC-BY-4.0
 baisha xiyue,baishaxiyue,baisha-xiyue,musicbrainz,CC0-1.0
 baithak gana,baithakgana,baithak-gana,musicbrainz,CC0-1.0
 Baião,baião,baião,discogs,CC0-1.0
@@ -216,6 +231,7 @@ Barbershop,barbershop,barbershop,discogs,CC0-1.0
 barbershop,barbershop,barbershop,musicbrainz,CC0-1.0
 bardcore,bardcore,bardcore,musicbrainz,CC0-1.0
 bard rock,bardrock,bard-rock,musicbrainz,CC0-1.0
+Bard song,bardsong,avtorskaya-pesnya,hand,CC-BY-4.0
 Baroque,baroque,baroque,discogs,CC0-1.0
 baroque,baroque,baroque,musicbrainz,CC0-1.0
 Baroque Pop,baroquepop,baroque-pop,discogs,CC0-1.0
@@ -238,6 +254,7 @@ batuque,batuque,batuque,musicbrainz,CC0-1.0
 baul gaan,baulgaan,baul-gaan,musicbrainz,CC0-1.0
 Bayou Funk,bayoufunk,bayou-funk,discogs,CC0-1.0
 beach music,beachmusic,beach-music,musicbrainz,CC0-1.0
+Beach pop,beachpop,beach-music,hand,CC-BY-4.0
 Beat,beat,beat,discogs,CC0-1.0
 beat bolha,beatbolha,beat-bolha,musicbrainz,CC0-1.0
 Beatbox,beatbox,beatbox,discogs,CC0-1.0
@@ -296,7 +313,9 @@ black metal,blackmetal,black-metal,musicbrainz,CC0-1.0
 black midi,blackmidi,black-midi,musicbrainz,CC0-1.0
 black noise,blacknoise,black-noise,musicbrainz,CC0-1.0
 black 'n' roll,blacknroll,black-n-roll,musicbrainz,CC0-1.0
+Black prog,blackprog,progressive-soul,hand,CC-BY-4.0
 Bleep,bleep,bleep,discogs,CC0-1.0
+Bleep and bass,bleepandbass,bleep-techno,hand,CC-BY-4.0
 bleep techno,bleeptechno,bleep-techno,musicbrainz,CC0-1.0
 blue-eyed soul,blueeyedsoul,blue-eyed-soul,musicbrainz,CC0-1.0
 Bluegrass,bluegrass,bluegrass,discogs,CC0-1.0
@@ -306,6 +325,9 @@ Blues,blues,blues,discogs,CC0-1.0
 blues,blues,blues,musicbrainz,CC0-1.0
 Blues Rock,bluesrock,blues-rock,discogs,CC0-1.0
 blues rock,bluesrock,blues-rock,musicbrainz,CC0-1.0
+Bmore,bmore,baltimore-club,hand,CC-BY-4.0
+Bmore club,bmoreclub,baltimore-club,hand,CC-BY-4.0
+Bmore house,bmorehouse,baltimore-club,hand,CC-BY-4.0
 bocet,bocet,bocet,musicbrainz,CC0-1.0
 boduberu,boduberu,boduberu,musicbrainz,CC0-1.0
 boedra,boedra,boedra,musicbrainz,CC0-1.0
@@ -342,6 +364,7 @@ bouncy techno,bouncytechno,bouncy-techno,musicbrainz,CC0-1.0
 bouyon,bouyon,bouyon,musicbrainz,CC0-1.0
 boyfriend country,boyfriendcountry,boyfriend-country,musicbrainz,CC0-1.0
 bozlak,bozlak,bozlak,musicbrainz,CC0-1.0
+Braindance,braindance,idm,hand,CC-BY-4.0
 Brass & Military,brassandmilitary,brass-and-military,discogs,CC0-1.0
 Brass Band,brassband,brass-band,discogs,CC0-1.0
 brass band,brassband,brass-band,musicbrainz,CC0-1.0
@@ -363,6 +386,7 @@ Brega,brega,brega,discogs,CC0-1.0
 brega,brega,brega,musicbrainz,CC0-1.0
 brega calypso,bregacalypso,brega-calypso,musicbrainz,CC0-1.0
 brega funk,bregafunk,brega-funk,musicbrainz,CC0-1.0
+Brick City club,brickcityclub,jersey-club,hand,CC-BY-4.0
 briddim,briddim,briddim,musicbrainz,CC0-1.0
 brill building,brillbuilding,brill-building,musicbrainz,CC0-1.0
 Britcore,britcore,britcore,discogs,CC0-1.0
@@ -380,13 +404,16 @@ Broken Beat,brokenbeat,broken-beat,discogs,CC0-1.0
 broken beat,brokenbeat,broken-beat,musicbrainz,CC0-1.0
 broken transmission,brokentransmission,broken-transmission,musicbrainz,CC0-1.0
 brostep,brostep,brostep,musicbrainz,CC0-1.0
+Bruk,bruk,broken-beat,hand,CC-BY-4.0
 Brutal Death Metal,brutaldeathmetal,brutal-death-metal,discogs,CC0-1.0
 brutal death metal,brutaldeathmetal,brutal-death-metal,musicbrainz,CC0-1.0
+Brutal hardcore,brutalhardcore,beatdown-hardcore,hand,CC-BY-4.0
 brutal prog,brutalprog,brutal-prog,musicbrainz,CC0-1.0
 Bubblegum,bubblegum,bubblegum,discogs,CC0-1.0
 bubblegum bass,bubblegumbass,bubblegum-bass,musicbrainz,CC0-1.0
 bubblegum dance,bubblegumdance,bubblegum-dance,musicbrainz,CC0-1.0
 bubblegum pop,bubblegumpop,bubblegum-pop,musicbrainz,CC0-1.0
+Bubblegum rock,bubblegumrock,bubblegum-pop,hand,CC-BY-4.0
 Bubbling,bubbling,bubbling,discogs,CC0-1.0
 bubbling,bubbling,bubbling,musicbrainz,CC0-1.0
 bubbling house,bubblinghouse,bubbling-house,musicbrainz,CC0-1.0
@@ -429,10 +456,13 @@ canción melódica,canciónmelódica,canción-melódica,musicbrainz,CC0-1.0
 Candombe,candombe,candombe,discogs,CC0-1.0
 candombe,candombe,candombe,musicbrainz,CC0-1.0
 candombe beat,candombebeat,candombe-beat,musicbrainz,CC0-1.0
+Cantares ao Desafio,cantaresaodesafio,desgarrada,hand,CC-BY-4.0
 Cantata,cantata,cantata,discogs,CC0-1.0
 cantata,cantata,cantata,musicbrainz,CC0-1.0
 cante alentejano,cantealentejano,cante-alentejano,musicbrainz,CC0-1.0
 canterbury scene,canterburyscene,canterbury-scene,musicbrainz,CC0-1.0
+Cantigas ao Desafio,cantigasaodesafio,desgarrada,hand,CC-BY-4.0
+Cantigas à Desgarrada,cantigasàdesgarrada,desgarrada,hand,CC-BY-4.0
 canto a lo poeta,cantoalopoeta,canto-a-lo-poeta,musicbrainz,CC0-1.0
 canto cardenche,cantocardenche,canto-cardenche,musicbrainz,CC0-1.0
 canto degli alpini,cantodeglialpini,canto-degli-alpini,musicbrainz,CC0-1.0
@@ -459,6 +489,7 @@ carimbó,carimbó,carimbó,musicbrainz,CC0-1.0
 Carnatic,carnatic,carnatic,discogs,CC0-1.0
 carnatic classical,carnaticclassical,carnatic-classical,musicbrainz,CC0-1.0
 carnavalito,carnavalito,carnavalito,musicbrainz,CC0-1.0
+Carolina beach music,carolinabeachmusic,beach-music,hand,CC-BY-4.0
 carranga,carranga,carranga,musicbrainz,CC0-1.0
 Catalan Music,catalanmusic,catalan-music,discogs,CC0-1.0
 ca trù,catrù,ca-trù,musicbrainz,CC0-1.0
@@ -501,6 +532,7 @@ chap hop,chaphop,chap-hop,musicbrainz,CC0-1.0
 character piece,characterpiece,character-piece,musicbrainz,CC0-1.0
 Charanga,charanga,charanga,discogs,CC0-1.0
 charanga,charanga,charanga,musicbrainz,CC0-1.0
+Chatnee,chatnee,chutney,hand,CC-BY-4.0
 chazzanut,chazzanut,chazzanut,musicbrainz,CC0-1.0
 Chicago Blues,chicagoblues,chicago-blues,discogs,CC0-1.0
 chicago blues,chicagoblues,chicago-blues,musicbrainz,CC0-1.0
@@ -514,6 +546,7 @@ chicha,chicha,chicha,musicbrainz,CC0-1.0
 Children's,childrens,children-s,discogs,CC0-1.0
 children's music,childrensmusic,children-s-music,musicbrainz,CC0-1.0
 chilena,chilena,chilena,musicbrainz,CC0-1.0
+Chillhop,chillhop,lo-fi-hip-hop,hand,CC-BY-4.0
 chillout,chillout,chillout,musicbrainz,CC0-1.0
 chillstep,chillstep,chillstep,musicbrainz,CC0-1.0
 chillsynth,chillsynth,chillsynth,musicbrainz,CC0-1.0
@@ -527,6 +560,7 @@ chinese literati music,chineseliteratimusic,chinese-literati-music,musicbrainz,C
 chinese opera,chineseopera,chinese-opera,musicbrainz,CC0-1.0
 chinese revolutionary opera,chineserevolutionaryopera,chinese-revolutionary-opera,musicbrainz,CC0-1.0
 chipmunk soul,chipmunksoul,chipmunk-soul,musicbrainz,CC0-1.0
+Chip music,chipmusic,chiptune,hand,CC-BY-4.0
 Chiptune,chiptune,chiptune,discogs,CC0-1.0
 chiptune,chiptune,chiptune,musicbrainz,CC0-1.0
 chopped and screwed,choppedandscrewed,chopped-and-screwed,musicbrainz,CC0-1.0
@@ -979,6 +1013,7 @@ fantasia,fantasia,fantasia,musicbrainz,CC0-1.0
 fantezi,fantezi,fantezi,musicbrainz,CC0-1.0
 Favela Funk,favelafunk,favela-funk,discogs,CC0-1.0
 festejo,festejo,festejo,musicbrainz,CC0-1.0
+Festejo afroperuano,festejoafroperuano,festejo,hand,CC-BY-4.0
 festival progressive house,festivalprogressivehouse,festival-progressive-house,musicbrainz,CC0-1.0
 festival trap,festivaltrap,festival-trap,musicbrainz,CC0-1.0
 fidget house,fidgethouse,fidget-house,musicbrainz,CC0-1.0
